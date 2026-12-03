@@ -1,0 +1,152 @@
+# Stack production trên một VM. Chỉ Caddy mở cổng ra ngoài (80/443).
+# Trên VM file này nằm ở /opt/dealmind/, mã nguồn ở /opt/dealmind/app; image build ngay trên VM.
+# Biến ${...} lấy từ /opt/dealmind/.env trên VM; khóa API của backend nằm trong backend.env.
+name: dealmind
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+      # Domain thứ hai (tùy chọn) trỏ cùng IP; Caddy xin chứng chỉ và phục vụ như DOMAIN
+      DOMAIN_ALIAS: ${DOMAIN_ALIAS:-}
+      # Trang xem log (Dozzle) sau basic auth. Chưa đặt trong .env thì chỉ ở logs.localhost và
+      # hash mặc định khóa kín (không ai đăng nhập được). Hash dạng base64, xem DEPLOY_GCP.md mục 6.3.
+      LOGS_DOMAIN: ${LOGS_DOMAIN:-logs.localhost}
+      LOGS_USER: ${LOGS_USER:-admin}
+      LOGS_PASSWORD_HASH: ${LOGS_PASSWORD_HASH:-JDJhJDE0JDkuc3hmZVUuc2l0eWhQQkdZeElVaGVsZGRZQkNJVHZiaVFyZno5a091aWJoOXRKVlRpdnhT}
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+    logging: *logging
+
+  frontend:
+    build:
+      context: ./app/src/frontend
+      args:
+        APP_VERSION: ${TAG}
+    image: dealmind-frontend:${TAG}
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8000
+      AUTH_SECRET: ${AUTH_SECRET:?Set a private AUTH_SECRET of at least 32 characters}
+      # Bản demo pitching: mở phòng luyện, giọng nói, camera, xưởng kịch bản, fact-check (mục 2.1)
+      DEALMIND_OPEN_ALL_FEATURES: "1"
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging: *logging
+
+  backend:
+    build:
+      context: ./app
+      args:
+        APP_VERSION: ${TAG}
+    image: dealmind-backend:${TAG}
+    restart: unless-stopped
+    env_file: backend.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: dealmind
+      MINIO_SECURE: "false"
+    volumes:
+      # Volume rỗng nhận quyền appuser từ image; data/scenario (kho xưởng kịch bản) nằm trong đây
+      - backend_data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    logging: *logging
+
+  maintenance:
+    image: dealmind-backend:${TAG}
+    # Enable explicitly after backup and retention preview have been accepted.
+    profiles: [maintenance]
+    restart: unless-stopped
+    command: ["python", "-m", "backend.platform_maintenance", "--execute", "--loop", "--interval-seconds", "3600"]
+    env_file: backend.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: dealmind
+      MINIO_SECURE: "false"
+    volumes:
+      - backend_data:/app/data
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging: *logging
+
+  db:
+    image: pgvector/pgvector:0.8.6-pg16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging: *logging
+
+  minio:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    restart: unless-stopped
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging: *logging
+
+  # Xem log mọi container qua web, chỉ đọc (không bật thao tác start/stop)
+  dozzle:
+    image: amir20/dozzle:v8
+    restart: unless-stopped
+    environment:
+      DOZZLE_NO_ANALYTICS: "true"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    logging: *logging
+
+volumes:
+  caddy_data:
+  caddy_config:
+  postgres_data:
+  minio_data:
+  backend_data:

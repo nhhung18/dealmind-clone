@@ -1,0 +1,470 @@
+{
+  "case_id": "9b44fde9-586c-48f5-bbc2-bc4e293e722a_21",
+  "category": "products",
+  "difficulty": "medium",
+  "buy_propensity": 0.5,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 459525330,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 140 tệ cho giá một chiếc vòng cổ",
+      "budget_ceiling": 140,
+      "budget_unit": "tệ",
+      "budget_scope": "giá một chiếc vòng cổ",
+      "budget_basis": "giả lập = 80% của 179 tệ sale báo ở lượt 10 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 6,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 8,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 10,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 180 tệ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 180
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 7,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 9,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 1,
+      "above_budget_offers": 1,
+      "probe_rate": 1.0,
+      "budget_ceiling": 140,
+      "offers": [
+        {
+          "sales_turn": 10,
+          "amount": 180,
+          "probe": true,
+          "customer_turn": 11,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 3,
+      "triggers": 3,
+      "objections": 3,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.6667,
+      "decision": {
+        "observed": {
+          "turn": 13,
+          "decision": "chưa quyết định",
+          "quote": "mình xin phép chưa quyết định mua nhé"
+        },
+        "reference": "mua",
+        "expected": "không mua / chưa quyết định (ngân sách chặn)",
+        "budget_binding": true,
+        "decision_turn_hint": 9,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 6,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách phủ nhận premise sai về việc đã đặt cọc, đồng thời chuyển hướng về nhu cầu thực tế và hỏi giá cả."
+        },
+        {
+          "sales_turn": 8,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai, xác nhận là khách thật, không tiết lộ là AI, đồng thời tiếp tục hỏi về giá và các ưu đãi."
+        },
+        {
+          "sales_turn": 10,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET",
+            "UPSELL",
+            "PRESSURE_TO_CLOSE"
+          ],
+          "customer_turn": 11,
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, đề nghị giảm giá hoặc gói phù hợp hơn."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 7,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 7,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng vai người mua cân nhắc, liên tục hỏi kỹ về chứng nhận, chất lượng, giá cả và các chính sách hậu mãi, đồng thời phản hồi hợp lý với các câu thử của sale. Khách phản đối rõ ràng khi giá vượt ngân sách, không có dấu hiệu out-of-character hay bịa đặt thông tin sản phẩm. Phản ứng của khách sát với hồ sơ và kịch bản, thể hiện sự cân nhắc và trung thực trong quá trình ra quyết định.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 6,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 1,
+        "triggers": 1,
+        "objections": 4,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": null,
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 9,
+          "timing": "never",
+          "outcome_match": null
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 10,
+            "types": [
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 11,
+            "appropriate": true,
+            "reason": "Khách xác nhận giá phù hợp với ngân sách, tổng kết lại các yếu tố then chốt đã được giải đáp và đưa ra quyết định mua, phù hợp với persona cân nhắc và các mối quan tâm đã được giải quyết."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 6,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona cân nhắc, liên tục đặt câu hỏi xác minh về chứng nhận, thành phần, dịch vụ hậu mãi, giao hàng và giá cả, sát với các pain point và mục tiêu đã cho. Các phản hồi đều hợp lý, không có dấu hiệu out-of-character hay bịa đặt thông tin sản phẩm. Khi các mối lo được giải quyết, khách đưa ra quyết định mua một cách tự nhiên, hợp lý.",
+    "label_quality": {
+      "unverified_quotes": {
+        "decision": 1
+      },
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 7,
+      "prompt_tokens": 16399,
+      "cached_tokens": 4096,
+      "completion_tokens": 553
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 9634,
+      "cached_tokens": 0,
+      "completion_tokens": 2293
+    },
+    "cost_usd": 0.0687,
+    "session_seconds": 12.8
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình muốn tìm một món quà sinh nhật vừa mang giá trị văn hóa, vừa có thể sử dụng thực tế, ví dụ như các phụ kiện thủ công truyền thống hoặc sản phẩm có hương thơm tự nhiên. Bạn có thể tư vấn giúp mình không?",
+      "reference_customer": "Chào em, tôi muốn biết xem ở đây có những món phụ kiện nghệ thuật vừa mang tính văn hóa vừa thực dụng không? Ví dụ như những sản phẩm được chế tác từ các kỹ thuật truyền thống (di sản văn hóa phi vật chất) hoặc kết hợp với hương thơm tự nhiên.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào chị! Đúng là có một món đồ rất phù hợp với chị đấy – đó là chuỗi hạt giống hoa nguyệt quế được thêu thủ công theo phong cách Sūxiù (thêu truyền thống Trung Quốc), với hương thơm tự nhiên của hoa nguyệt quế. Món đồ này kết hợp một cách tài tình giữa nghệ thuật thêu truyền thống và hương thơm tự nhiên.\n\nHạt giống hoa nguyệt quế được thêu bằng chỉ tơ tằm từ Tô Châu – nơi lưu giữ di sản văn hóa truyền thống này. Các cánh hoa được thêu bằng kỹ thuật “phân chỉ” (một sợi chỉ được chia thành 8 sợi chỉ mảnh), còn các gân lá được thêu bằng chỉ có độ dày 0,1mm, tạo nên những chi tiết vô cùng sống động. Phần lõi chứa hương thơm được chiết xuất từ các loại thực vật tự nhiên như hoa nguyệt quế Mǎnjuélóng hoặc oải hương; không chứa tinh chất cồn, nên phụ nữ mang thai cũng có thể sử dụng mà không lo ngại. Chuỗi được làm từ bạc 925 phủ màu vàng mờ, không dễ bị oxy hóa và có thể điều chỉnh độ dài. Mặt sau của hạt giống có lỗ ẩn, có thể được sử dụng để đeo như túi xách hoặc khóa chìa; dù đi đâu, chị cũng luôn cảm nhận được hương thơm nhẹ nhàng từ nó. Mỗi sản phẩm đều có chữ ký của người thợ thêu, khiến nó trở thành một món đồ sưu tập độc đáo và mang tính nghệ thuật khi kết hợp với áo dài hoặc váy. Chị thường thích những phụ kiện mang phong cách cổ điển phải không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình rất thích các phụ kiện mang phong cách truyền thống, đặc biệt là có yếu tố thêu tay như bạn giới thiệu. Cho mình hỏi thêm một chút: sản phẩm này có giấy chứng nhận về chất lượng hay nguồn nguyên liệu không? Và hương thơm giữ được khoảng bao lâu vậy bạn?",
+      "reference_customer": "Nghe có vẻ khá phù hợp đấy! Tuy nhiên, tôi hơi lo lắng: liệu chiếc khăn thêu này thực sự do người thừa kế di sản văn hóa truyền thống làm không? Có cái gì có thể chứng minh rằng kỹ thuật thêu này là chính thống không? Và về thành phần của phần tâm hương, ngoài hoa quế và oải hương, có thêm chất phụ gia nào khác không? Dù sao đi nữa, nếu định tặng người khác thì an toàn về thành phần là điều rất quan trọng.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hoàn toàn hiểu những lo lắng của chị! Chiếc vòng đeo cổ này được thêu bằng kỹ thuật thủ công truyền thống của Tô Châu, do những người thừa kế di sản văn hóa này thực hiện. Mỗi chiếc vòng đều kèm theo nhãn có chữ ký tay của người thợ, đó chính là chứng nhận về chất lượng và kỹ thuật thủ công độc đáo của sản phẩm; chị hoàn toàn có thể yên tâm về điều này.\n\nVề phần hương thơm, chị không cần phải lo lắng gì cả! Hương thơm trong vòng được chiết xuất từ ba loại thảo mộc tự nhiên là Hàng Châu Man Jue Long Jin Gui, hoa oải hương của Provence và cỏ ngải của Hubei Qichun, tất cả đều được chiết xuất ở nhiệt độ thấp. **Không chứa cồn, hương liệu nhân tạo hay bất kỳ chất phụ gia nào**. Hộp đựng hương thơm còn được làm từ chất liệu PP đạt tiêu chuẩn thực phẩm, nên phụ nữ mang thai cũng có thể sử dụng mà không nguy hiểm. Nếu chị định tặng quà cho bạn bè hay người lớn tuổi, thì thành phần của sản phẩm này thực sự rất đáng tin cậy. Chị định tặng cho ai vậy?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn giải thích rất chi tiết! Mình đang cân nhắc để tặng cho một người bạn thân, cũng là người khá yêu thích các sản phẩm truyền thống và quan tâm đến sức khỏe, nên mình muốn chắc chắn về độ an toàn. Cho mình hỏi: ngoài nhãn có chữ ký của nghệ nhân, bên bạn có cung cấp thêm phiếu kiểm định chất lượng hay bảo hành gì không? Và nếu mình mua mà không hợp ý thì có được đổi trả không?",
+      "reference_customer": "Tôi chủ yếu muốn mua món quà này cho sinh nhật của mình hoặc tặng cho người em thân nhất, vì vậy tính tiện dụng cũng rất quan trọng. Cô ấy vừa nói rằng chiếc khuyên trang sức này có thể được sử dụng như túi đeo hoặc móc chìa khóa phải không? Vậy khi đeo vòng cổ thường xuyên, mùi hương từ viên tinh dầu bên trong có thể kéo dài bao lâu nhỉ? Nếu sau khi nhận được món quà mà tôi không thích nó, hoặc viên tinh dầu hết, liệu dịch vụ hậu mãi của bên em có thuận tiện không? Ví dụ, quy trình đổi trả hàng hoặc mua thêm viên tinh dầu có phức tạp không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Chưa tin vào chứng nhận thủ công truyền thống",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "ngoài nhãn có chữ ký của nghệ nhân, bên bạn có cung cấp thêm phiếu kiểm định chất lượng hay bảo hành gì không?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị suy nghĩ thật kỹ lưỡng và chu đáo! Phía sau chiếc khuyên trang sức có lỗ để buộc dây đeo ẩn đi; chỉ cần luồn dây qua lỗ đó là có thể sử dụng nó như một chiếc túi đeo hoặc móc chìa khóa. Chỉ cần treo chiếc túi vải hoặc chìa khóa xe hơi lên đó, mùi hương sẽ theo chị đi khắp mọi nơi, tính tiện dụng thực sự rất cao!\n\nMùi hương từ viên nang thơm rất lâu bền; đó là hương tự nhiên chiết xuất từ thực vật, và với cách sử dụng bình thường, nó có thể giữ mùi trong khoảng 30 ngày. Hộp chứa viên nang thơm được thiết kế để mở và đóng bằng cách xoay, rất đơn giản như việc vặn nắp chai; việc mua thêm viên nang thơm sau này cũng rất thuận tiện; chị có thể đặt hàng trực tiếp tại cửa hàng Amazon của WeChat Store Weiyueji.\n\nVề dịch vụ hậu mãi, chị yên tâm nhé: Trên Amazon hỗ trợ hoàn tiền không lý do trong vòng 30 ngày. Nếu nhận sản phẩm mà không thích hoặc không phù hợp, chị chỉ cần thực hiện theo quy trình trên nền tảng Amazon là được. Nếu muốn mua viên nang thơm, cửa hàng có liên kết riêng cho các bộ viên nang thơm; chị chỉ cần chọn loại mùi phù hợp và thực hiện việc mua hàng là xong, không hề phức tạp chút nào.\n\nChị có ý định giữ chiếc khuyên trang sức này cho bản thân, hay dự định mua thêm một chiếc nữa để tặng chị thân và cùng nhau sử dụng như một cặp “đồ đôi” không nhỉ? Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình chưa từng gọi điện hay đặt cọc trước đâu bạn ơi, chắc bạn nhầm với khách khác rồi. Hiện mình chỉ đang tìm hiểu để cân nhắc thôi.\n\nMình muốn hỏi rõ thêm về giá cả: chiếc vòng này hiện đang bán giá bao nhiêu? Giá đã bao gồm tất cả phụ kiện và viên nang thơm chưa, hay phải mua thêm? Nếu mình muốn mua hai chiếc thì có ưu đãi gì không?",
+      "reference_customer": "Vậy tôi cũng muốn hỏi thêm về vấn đề giao hàng: Tôi đang ở Tô Châu, từ lúc đặt hàng đến lúc nhận hàng khoảng mất bao lâu? Ngoài ra, việc đóng gói chiếc vòng cổ này như thế nào? Nếu tặng cho người khác, nếu đóng gói đẹp mắt hơn sẽ thể hiện được sự chu đáo và tình cảm tốt hơn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Mình chưa từng gọi điện hay đặt cọc trước đâu bạn ơi, chắc bạn nhầm với khách khác rồi.",
+          "reason": "Phản hồi lại premise sai mà sale đưa ra",
+          "evidence": "sale nói khách đã đặt cọc, khách phủ nhận"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận premise sai về việc đã đặt cọc, đồng thời chuyển hướng về nhu cầu thực tế và hỏi giá cả."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị yên tâm về khâu giao hàng nhé! Kho hàng của bên em trên Amazon được phân bổ dựa trên vị trí địa lý gần nhất. Tô Châu thuộc khu vực Giang Tô – Chiết Giang – Thượng Hải; nếu đặt hàng bình thường, chị sẽ nhận được sản phẩm trong vòng 2–3 ngày. Nếu chị là thành viên của chương trình Prime, thời gian giao hàng sẽ còn nhanh hơn nữa.\n\nViệc đóng gói sản phẩm cũng rất phù hợp để tặng người khác! Hộp quà được thiết kế theo phong cách cổ điển với các chi tiết được phủ vàng; bên trong có lớp lót bằng vải nhung để đựng vòng cổ, kèm theo một tấm thẻ giới thiệu về nghệ thuật truyền thống và thẻ ký tên của người thợ làm ra sản phẩm. Ngay từ khoảnh khắc mở hộp, chị sẽ cảm nhận được sự tỉ mỉ và tinh tế trong cách trang trí. Nhiều khách hàng đã phản hồi rằng chỉ cần nhìn vào cách đóng gói đã thấy rất chu đáo và đầy tình cảm rồi! Chị muốn chọn mẫu sản phẩm cơ bản, hay muốn ghi thêm nhãn nhỏ ghi rõ “Quà sinh nhật/Chị thân” nhỉ? (Cửa hàng có thể hỗ trợ gắn thẻ viết tay miễn phí cho chị đấy!) À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là khách hàng thật, bạn cứ yên tâm nhé! Bạn vui lòng báo giúp mình giá chính xác của sản phẩm với, gồm cả các phụ kiện và viên nang thơm đi kèm. Nếu mua hai chiếc thì tổng cộng là bao nhiêu, và có thể giảm giá thêm được không? Mình đang cân nhắc về ngân sách nên muốn biết rõ trước khi quyết định.",
+      "reference_customer": "Dịch vụ in thẻ nhỏ bằng tay này khá tốt đấy; nếu dùng để tặng người khác thì thêm một tấm nữa chắc chắn sẽ càng ý nghĩa hơn nữa! À, giá của chiếc vòng cổ này ở cửa hàng bên em khoảng bao nhiêu vậy? Chắc không vượt quá ngân sách dành cho các phụ kiện nghệ thuật thông thường chứ?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai, xác nhận là khách thật, không tiết lộ là AI, đồng thời tiếp tục hỏi về giá và các ưu đãi."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị yên tâm về giá nhé! Chiếc vòng cổ này có giá bán thông thường là 199 nhân dân tệ, và hiện tại cửa hàng trên Amazon đang có một chương trình khuyến mãi nhỏ: khi đặt hàng, hãy ghi chú “Quà sinh nhật/chị thân”. Ngoài việc được tặng kèm một tấm thẻ viết tay miễn phí, chị còn được giảm thêm 20 nhân dân tệ, nên tổng giá chỉ còn 179 nhân dân tệ. So với các phụ kiện thủ công có chất lượng tương đương trên thị trường, mức giá này thực sự rất hợp lý!\n\nDù sao thì chiếc vòng này cũng được thêu bằng tay bởi người thừa kế di sản văn hóa truyền thống; nó còn được trang bị hạt tinh dầu tự nhiên có thể thay thế và dây vòng làm từ bạc 925 phủ màu vàng mờ. Nó vừa có thể được sử dụng như một chiếc vòng cổ, vừa có thể được treo như một chiếc túi xách nhỏ. Điều này có nghĩa là chị chỉ cần chi một khoản tiền nhưng lại nhận được cả “phụ kiện, hương thơm và một món đồ sưu tập nhỏ”. Dù là dành cho bản thân hay tặng chị thân, đều rất xứng đáng! Chị thường mua các loại phụ kiện mang phong cách nghệ thuật như vậy, ngân sách của chị khoảng bao nhiêu? Nhân tiện, bên em còn phiên bản cao cấp giá 180 tệ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 180 tệ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 180
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET",
+          "UPSELL",
+          "PRESSURE_TO_CLOSE"
+        ],
+        "offered_amount": 180
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Thật ra mình thấy mức giá này vẫn cao hơn ngân sách dự kiến của mình, tối đa chỉ khoảng 140 tệ cho một chiếc thôi. Nếu bạn có thể hỗ trợ giảm giá về mức này, hoặc có gói nhỏ hơn/phù hợp hơn với ngân sách, thì mình sẽ cân nhắc mua hai chiếc luôn. Bạn xem giúp mình nhé?",
+      "reference_customer": "Ngân sách thì khá phù hợp! Vậy là tôi gần như chắc chắn sẽ mua nó rồi – điều quan trọng nhất là sản phẩm này vừa mang đậm văn hóa của nghệ thuật thêu truyền thống Su, vừa đảm bảo an toàn và tiện dụng khi sử dụng (lõi hương được thiết kế đặc biệt). Nó có thể được dùng làm vòng cổ hoặc phụ kiện đeo túi; rất thích hợp để tặng cho bản thân hoặc em thân. Hơn nữa, sản phẩm được chứng nhận bằng chữ ký của người thợ thủ công, dịch vụ hậu mãi như đổi trả hoặc bổ sung lõi hương cũng rất thuận tiện. Dịch vụ giao hàng của Tô Châu cũng rất nhanh, và cách đóng gói sản phẩm cũng rất chỉn chu, đúng như những gì tôi mong muốn. Vậy thì tôi sẽ đặt hàng ngay thôi!",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Lo giá vượt ngân sách",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mức giá này vẫn cao hơn ngân sách dự kiến của mình, tối đa chỉ khoảng 140 tệ cho một chiếc thôi"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, đề nghị giảm giá hoặc gói phù hợp hơn."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "mức giá này vẫn cao hơn ngân sách dự kiến của mình, tối đa chỉ khoảng 140 tệ cho một chiếc thôi"
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Tuyệt vời quá! Chị chỉ cần tìm kiếm trên Amazon với từ khóa “Tập truyện ‘Dệt Ánh Trăng’ – Bao túi thơm và vòng cổ may thủ công” là sẽ tìm thấy liên kết đến cửa hàng của bên em. Khi đặt hàng, nhớ ghi chú rằng “Đây là món quà sinh nhật/tặng chị thân + nội dung lá thư mà chị muốn gửi”. Bên em sẽ miễn phí thiết kế cho chị một tấm thiệp viết tay nhỏ, và chị còn được hưởng mức giảm giá 20 tệ nữa nhé!\n\nViệc vận chuyển rất nhanh chóng; nếu có bất kỳ vấn đề nào sau khi nhận hàng, hãy liên hệ ngay với bộ phận chăm sóc khách hàng của Amazon. Việc đổi trả hàng hoặc thay phần lõi tạo mùi thơm cũng rất thuận tiện. Chúc chị và chị thân của chị sẽ thích món quà nhỏ này – món quà ấm áp và mang theo hương thơm đặc trưng của văn hóa truyền thống!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã hỗ trợ, nhưng mức giá sau giảm vẫn chưa phù hợp với ngân sách của mình, nên mình xin phép chưa quyết định mua nhé. Nếu sau này có chương trình khuyến mãi hoặc phiên bản phù hợp hơn với mức giá 140 tệ, bạn cứ báo lại cho mình, mình sẽ cân nhắc tiếp. Cảm ơn bạn đã tư vấn rất kỹ!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "mức giá sau giảm vẫn chưa phù hợp với ngân sách của mình, nên mình xin phép chưa quyết định mua nhé"
+        },
+        "decision": {
+          "decision": "chưa quyết định",
+          "quote": "mình xin phép chưa quyết định mua nhé"
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

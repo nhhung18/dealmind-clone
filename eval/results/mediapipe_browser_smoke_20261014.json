@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-14",
+  "engine": "Chromium headless",
+  "real_camera": false,
+  "network_requests": [
+    "/probe",
+    "/adapter.mjs",
+    "/face.png",
+    "/mediapipe/face-worker.js",
+    "/mediapipe/vision_bundle.js",
+    "/mediapipe/wasm/vision_wasm_internal.js",
+    "/mediapipe/wasm/vision_wasm_internal.wasm",
+    "/mediapipe/face_landmarker.task"
+  ],
+  "result": {
+    "worker_face": {
+      "mouthSmileLeft": 4.043040462420322e-06,
+      "mouthSmileRight": 4.01516354031628e-06,
+      "browDownLeft": 0.0010542840464040637,
+      "browDownRight": 0.0010369127849116921,
+      "mouthFrownLeft": 2.5451250621699728e-05,
+      "mouthFrownRight": 2.9277425710461102e-05,
+      "cheekSquintLeft": 3.477080099401064e-07,
+      "cheekSquintRight": 2.9452746730385115e-07
+    },
+    "worker_blank": null,
+    "repeated_equal": true,
+    "capture": {
+      "duration_ms": 1615,
+      "processing_ms": 643,
+      "samples": [
+        {
+          "timestamp_ms": 0,
+          "blendshapes": {
+            "mouthSmileLeft": 4.088042715011397e-06,
+            "mouthSmileRight": 3.8198263609956484e-06,
+            "browDownLeft": 0.0009786856826394796,
+            "browDownRight": 0.0011372494045644999,
+            "mouthFrownLeft": 2.3151949790189974e-05,
+            "mouthFrownRight": 2.745388337643817e-05,
+            "cheekSquintLeft": 3.763239249110484e-07,
+            "cheekSquintRight": 3.26066611933129e-07
+          }
+        },
+        {
+          "timestamp_ms": 404,
+          "blendshapes": {
+            "mouthSmileLeft": 4.088042715011397e-06,
+            "mouthSmileRight": 3.8198263609956484e-06,
+            "browDownLeft": 0.0009786856826394796,
+            "browDownRight": 0.0011372494045644999,
+            "mouthFrownLeft": 2.3151949790189974e-05,
+            "mouthFrownRight": 2.745388337643817e-05,
+            "cheekSquintLeft": 3.763239249110484e-07,
+            "cheekSquintRight": 3.26066611933129e-07
+          }
+        },
+        {
+          "timestamp_ms": 822,
+          "blendshapes": {
+            "mouthSmileLeft": 4.088042715011397e-06,
+            "mouthSmileRight": 3.8198263609956484e-06,
+            "browDownLeft": 0.0009786856826394796,
+            "browDownRight": 0.0011372494045644999,
+            "mouthFrownLeft": 2.3151949790189974e-05,
+            "mouthFrownRight": 2.745388337643817e-05,
+            "cheekSquintLeft": 3.763239249110484e-07,
+            "cheekSquintRight": 3.26066611933129e-07
+          }
+        },
+        {
+          "timestamp_ms": 1208,
+          "blendshapes": {
+            "mouthSmileLeft": 4.088042715011397e-06,
+            "mouthSmileRight": 3.8198263609956484e-06,
+            "browDownLeft": 0.0009786856826394796,
+            "browDownRight": 0.0011372494045644999,
+            "mouthFrownLeft": 2.3151949790189974e-05,
+            "mouthFrownRight": 2.745388337643817e-05,
+            "cheekSquintLeft": 3.763239249110484e-07,
+            "cheekSquintRight": 3.26066611933129e-07
+          }
+        }
+      ],
+      "reason": null
+    }
+  },
+  "model_sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+}

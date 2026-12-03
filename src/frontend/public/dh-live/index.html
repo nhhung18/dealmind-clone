@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Upstream Emscripten bindings use new Function; permit it only on this renderer page. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'">
+  <title>Khuôn mặt khách AI</title>
+  <link rel="stylesheet" href="avatar.css">
+</head>
+<body>
+  <video id="background_video" muted loop playsinline></video>
+  <canvas id="canvas_video" aria-label="Khuôn mặt khách AI"></canvas>
+  <canvas id="canvas_gl" width="184" height="184" hidden></canvas>
+  <canvas id="canvasEl" hidden></canvas>
+  <span id="startMessage" role="status">Đang tải khuôn mặt khách…</span>
+  <button id="enableAudio" hidden>Bật âm thanh</button>
+  <script src="js/pako.min.js"></script>
+  <script src="js/DHLiveMini.js"></script>
+  <script src="js/MiniLive2.js?v=expressions-4"></script>
+  <script src="bridge.js?v=female-4ad66e78-1"></script>
+</body>
+</html>

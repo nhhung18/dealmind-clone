@@ -1,0 +1,14 @@
+MediaPipe Face Landmarker
+
+Runtime: Python package `mediapipe` 1.1.1 (Apache-2.0), installed from PyPI via requirements.txt.
+It runs on the backend CPU after a practice call ends (src/services/vision_processor.py), following
+the Face Landmarker setup of https://github.com/google-ai-edge/mediapipe-samples-web
+(Apache-2.0): VIDEO running mode, one face, face blendshapes and facial transformation matrix.
+
+Model: Google Face Landmarker bundle `float16/1`.
+Source: https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+SHA-256: 64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff
+Model documentation/cards: https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker#models
+
+Camera frames (compressed JPEG, sampled while the sale speaks) are stored only until this analysis
+finishes and are deleted right after; only expression coefficients, head pose and notes are kept.

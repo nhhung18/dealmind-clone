@@ -1,0 +1,645 @@
+@import "tailwindcss";
+@import "./company-console.css";
+@import "./call-room.css";
+
+@media (prefers-reduced-motion: no-preference) {
+  .notification-popover { animation: dm-fade-in-up 160ms ease-out both; }
+  .bell-swing svg { animation: dm-bell-swing 1s ease infinite; }
+  .search-popover { animation: dm-fade-in-up 120ms ease-out both; }
+  .profile-popover { animation: dm-fade-in-up 120ms ease-out both; }
+}
+
+@keyframes dm-bell-swing {
+  20% { transform: rotate(15deg); }
+  40% { transform: rotate(-10deg) scale(1.05); }
+  60% { transform: rotate(5deg) scale(1.1); }
+  80% { transform: rotate(-5deg) scale(1.05); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes dm-slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes dm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ============================================================
+   DealMind — design tokens
+   SaasAble Enterprise palette — navy primary, cool neutral.
+   Đỏ chỉ dùng cho cảnh báo sai thông tin (F-08), không dùng màu trang trí.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Canvas & Surface */
+  --dm-paper: #ffffff;
+  --dm-canvas: #F9F9FC;
+  --dm-mist: #F1F4F9;
+  --dm-mist2: #EBEEF3;
+  --dm-line: #E6E8EE;
+  --dm-line-soft: #F9F9FC;
+
+  /* Ink — dark text */
+  --dm-ink: #1A1C1E;
+  --dm-ink2: #42474E;
+  --dm-muted: #72787E;
+
+  /* Brand Dark */
+  --dm-brand-dark: #003E5F;
+  --dm-brand-dark-hover: #001927;
+
+  /* Primary Navy Brand (teal token names preserved for compatibility) */
+  --dm-teal: #006397;
+  --dm-teal-hi: #004b73;
+  --dm-teal-soft: #ebf5ff;
+  --dm-teal-edge: #92CCFF;
+
+  /* Blue accent (same as teal for single-accent discipline) */
+  --dm-blue: #006397;
+  --dm-blue-hi: #004b73;
+  --dm-blue-soft: #ebf5ff;
+  --dm-blue-edge: #92CCFF;
+
+  /* Link / icon accent — brighter navy */
+  --dm-accent: #0098E9;
+
+  /* Accent secondary */
+  --dm-slate: #4F6070;
+  --dm-slate-soft: #F1F4F9;
+  --dm-slate-edge: #B7C8DB;
+
+  /* Semantic — carve-out: nghiệp vụ F-08, không đổi theo brand */
+  --dm-flag: #e11d48;
+  --dm-flag-soft: #fff1f2;
+  --dm-flag-edge: #fecdd3;
+  --dm-ok: #059669;
+  --dm-ok-soft: #ecfdf5;
+  --dm-ok-edge: #a7f3d0;
+
+  /* Slab — dark panels */
+  --dm-slab: #0B1D2B;
+  --dm-slab2: #38444F;
+  --dm-slab-ink: #ffffff;
+  --dm-slab-muted: #B0BCC7;
+  --dm-slab-line: #38444F;
+  --dm-slab-blue: #0098E9;
+
+  /* Gold accent — giữ nguyên */
+  --dm-gold: #d97706;
+  --dm-gold-hi: #f59e0b;
+  --dm-gold-soft: #fffbeb;
+  --dm-gold-edge: #fde68a;
+
+  /* Warning & Neutral Semantic — giữ nguyên */
+  --dm-warn: #d97706;
+  --dm-warn-hi: #b45309;
+  --dm-warn-soft: #fffbeb;
+  --dm-warn-edge: #fde68a;
+
+  --dm-neutral: #64748b;
+  --dm-neutral-soft: #F9F9FC;
+  --dm-neutral-edge: #E6E8EE;
+  --dm-neutral-ink: #42474E;
+
+  /* Shadows */
+  --dm-shadow-sm: 0 1px 3px rgb(0 0 0 / 4%), 0 1px 2px rgb(0 0 0 / 6%);
+  --dm-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 5%), 0 2px 4px -2px rgb(0 0 0 / 5%);
+  --dm-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 6%), 0 4px 6px -4px rgb(0 0 0 / 6%);
+  --dm-shadow-luxury: 0 20px 50px -10px rgba(11, 29, 43, 0.12), 0 0 30px 0 rgba(0, 99, 151, 0.08);
+  /* bento: clean downward-only shadow — no ring (ring doubled the border visually) */
+  --dm-shadow-bento: 0px 1px 3px rgba(26, 28, 30, 0.08);
+  --dm-shadow-bento-hover: 0 6px 20px -4px rgba(26, 28, 30, 0.12), 0 1px 4px rgba(26, 28, 30, 0.06);
+  /* section: admin-template MainCard shadow — very subtle, used on connected stat grid */
+  --dm-shadow-section: 0px 1px 2px rgba(26, 28, 30, 0.07);
+}
+
+/* ---- Map tokens → Tailwind utilities ---- */
+@theme inline {
+  --color-paper: var(--dm-paper);
+  --color-canvas: var(--dm-canvas);
+  --color-mist: var(--dm-mist);
+  --color-mist2: var(--dm-mist2);
+  --color-line: var(--dm-line);
+  --color-line-soft: var(--dm-line-soft);
+
+  --color-ink: var(--dm-ink);
+  --color-ink2: var(--dm-ink2);
+  --color-muted: var(--dm-muted);
+  --color-brand-dark: var(--dm-brand-dark);
+  --color-brand-dark-hover: var(--dm-brand-dark-hover);
+
+  --color-teal: var(--dm-teal);
+  --color-teal-hi: var(--dm-teal-hi);
+  --color-teal-soft: var(--dm-teal-soft);
+  --color-teal-edge: var(--dm-teal-edge);
+
+  --color-blue: var(--dm-blue);
+  --color-blue-hi: var(--dm-blue-hi);
+  --color-blue-soft: var(--dm-blue-soft);
+  --color-blue-edge: var(--dm-blue-edge);
+
+  --color-accent: var(--dm-accent);
+
+  --color-slate: var(--dm-slate);
+  --color-slate-soft: var(--dm-slate-soft);
+  --color-slate-edge: var(--dm-slate-edge);
+
+  --color-gold: var(--dm-gold);
+  --color-gold-hi: var(--dm-gold-hi);
+  --color-gold-soft: var(--dm-gold-soft);
+  --color-gold-edge: var(--dm-gold-edge);
+
+  --color-warn: var(--dm-warn);
+  --color-warn-hi: var(--dm-warn-hi);
+  --color-warn-soft: var(--dm-warn-soft);
+  --color-warn-edge: var(--dm-warn-edge);
+
+  --color-neutral: var(--dm-neutral);
+  --color-neutral-soft: var(--dm-neutral-soft);
+  --color-neutral-edge: var(--dm-neutral-edge);
+  --color-neutral-ink: var(--dm-neutral-ink);
+
+  --color-flag: var(--dm-flag);
+  --color-flag-soft: var(--dm-flag-soft);
+  --color-flag-edge: var(--dm-flag-edge);
+  --color-ok: var(--dm-ok);
+  --color-ok-soft: var(--dm-ok-soft);
+  --color-ok-edge: var(--dm-ok-edge);
+
+  --color-slab: var(--dm-slab);
+  --color-slab2: var(--dm-slab2);
+  --color-slab-ink: var(--dm-slab-ink);
+  --color-slab-muted: var(--dm-slab-muted);
+  --color-slab-line: var(--dm-slab-line);
+  --color-slab-blue: var(--dm-slab-blue);
+
+  /* Font stacks: Archivo (h1-h4, button) + Be Vietnam Pro (body) */
+  --font-display: var(--font-archivo), var(--font-be-vietnam-pro), "Segoe UI", sans-serif;
+  --font-serif: var(--font-archivo), Georgia, Cambria, serif;
+  --font-body: var(--font-be-vietnam-pro), "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --shadow-sm: var(--dm-shadow-sm);
+  --shadow-card: var(--dm-shadow-md);
+  --shadow-lg: var(--dm-shadow-lg);
+  --shadow-luxury: var(--dm-shadow-luxury);
+  --shadow-bento: var(--dm-shadow-bento);
+  --shadow-bento-hover: var(--dm-shadow-bento-hover);
+  --shadow-section: var(--dm-shadow-section);
+
+  /* Border radius — SaasAble scale (nở lớn, editorial) */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-3xl: 40px;
+}
+
+/* ============================================================
+   Typography classes — SaasAble type scale (Archivo headings)
+   ~45 dòng ngoại lệ có chủ ý: Tailwind @theme không biểu đạt được
+   responsive type scale theo cấp heading.
+   ============================================================ */
+@layer base {
+  .h1, h1 { font-family: var(--font-display); font-size: 57px; line-height: 1.123; font-weight: 400; letter-spacing: -0.25px; }
+  .h2, h2 { font-family: var(--font-display); font-size: 45px; line-height: 1.156; font-weight: 400; letter-spacing: 0; }
+  .h3, h3 { font-family: var(--font-display); font-size: 28px; line-height: 1.286; font-weight: 400; letter-spacing: 0; }
+  .h4, h4 { font-family: var(--font-display); font-size: 24px; line-height: 1.333; font-weight: 400; letter-spacing: 0; }
+  .h5, h5 { font-family: var(--font-body); font-size: 22px; line-height: 1.273; font-weight: 500; }
+  .h6, h6 { font-family: var(--font-body); font-size: 22px; line-height: 1.364; font-weight: 400; }
+
+  @media (max-width: 992px) {
+    .h1, h1 { font-size: 45px; line-height: 1.156; }
+    .h2, h2 { font-size: 36px; line-height: 1.222; }
+    .h3, h3 { font-size: 24px; line-height: 1.333; }
+    .h4, h4 { font-size: 20px; line-height: 1.4; }
+    .h5, h5 { font-size: 16px; line-height: 1.5; }
+    .h6, h6 { font-size: 16px; line-height: 1.5; }
+  }
+  @media (max-width: 640px) {
+    .h1, h1 { font-size: 32px; line-height: 1.222; }
+    .h2, h2 { font-size: 24px; line-height: 1.333; }
+    .h3, h3 { font-size: 20px; line-height: 1.4; }
+    .h4, h4 { font-size: 16px; line-height: 1.5; }
+  }
+
+  .body1 { font-family: var(--font-body); font-size: 16px; line-height: 1.5; letter-spacing: 0.5px; }
+  .body2 { font-family: var(--font-body); font-size: 14px; line-height: 1.429; letter-spacing: 0.25px; }
+  .caption2 { font-family: var(--font-body); font-size: 14px; line-height: 1.429; font-weight: 500; letter-spacing: 0.1px; }
+
+  @media (max-width: 992px) {
+    .body1 { font-size: 14px; line-height: 1.429; letter-spacing: 0.25px; }
+    .body2 { font-size: 12px; line-height: 1.5; }
+  }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+@layer base {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    background: var(--dm-canvas);
+    color: var(--dm-ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--dm-ink);
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--dm-blue);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--dm-blue);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ============================================================
+   Component atoms
+   ============================================================ */
+@layer components {
+  /* Marketing container: SaasAble 1128px (1266px @ 2xl) */
+  .wrap {
+    width: 100%;
+    max-width: 1128px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 1536px) {
+    .wrap {
+      max-width: 1266px;
+    }
+  }
+
+  /* App container: dashboard tables need more room */
+  .wrap-app {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  /* Section rhythm — SaasAble common-section */
+  .section {
+    padding-block: 48px;
+  }
+  @media (max-width: 992px) {
+    .section { padding-block: 40px; }
+  }
+  @media (max-width: 640px) {
+    .section { padding-block: 32px; }
+  }
+
+  .eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dm-ink);
+    margin-bottom: 14px;
+  }
+
+  /* Button — SaasAble pill style */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.16s ease,
+      background 0.16s ease,
+      box-shadow 0.16s ease,
+      border-color 0.16s ease,
+      color 0.16s ease;
+  }
+  .btn-primary {
+    background: var(--dm-blue);
+    border-color: var(--dm-blue);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--dm-blue-hi);
+    border-color: var(--dm-blue-hi);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 99, 151, 0.30);
+  }
+  .btn-secondary {
+    background: var(--dm-paper);
+    border-color: var(--dm-line);
+    color: var(--dm-ink);
+  }
+  .btn-secondary:hover {
+    border-color: var(--dm-slate-edge);
+    background: var(--dm-mist);
+    color: var(--dm-ink);
+    transform: translateY(-1px);
+  }
+  .btn-warn {
+    background: var(--dm-warn-soft);
+    border-color: var(--dm-warn-edge);
+    color: var(--dm-warn);
+  }
+  .btn-warn:hover {
+    border-color: var(--dm-warn);
+    color: var(--dm-warn-hi);
+    transform: translateY(-1px);
+  }
+
+  .card {
+    background: var(--dm-paper);
+    border: 1px solid var(--dm-line);
+    border-radius: 14px;
+    box-shadow: var(--dm-shadow-bento);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover {
+    box-shadow: var(--dm-shadow-bento-hover);
+  }
+
+  .page-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--dm-paper);
+    border-bottom: 1px solid var(--dm-line);
+    padding: 20px 32px;
+  }
+
+  .sidebar-hb {
+    background: var(--dm-paper);
+    border-right: 1px solid var(--dm-line);
+  }
+
+  .flow-node {
+    border: 1px solid var(--dm-line);
+    background: var(--dm-paper);
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .flow-node small {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--dm-muted);
+  }
+  .flow-node-blue {
+    border-color: var(--dm-blue-edge);
+    background: var(--dm-blue-soft);
+    color: var(--dm-blue);
+    font-weight: 600;
+  }
+  .flow-node-blue small {
+    color: var(--dm-blue);
+    opacity: 0.8;
+  }
+  .flow-node-flag {
+    border-color: var(--dm-flag-edge);
+    background: var(--dm-flag-soft);
+    color: var(--dm-flag);
+    font-weight: 600;
+  }
+  .flow-node-flag small {
+    color: var(--dm-flag);
+    opacity: 0.85;
+  }
+  .flow-node-mist {
+    background: var(--dm-mist);
+    color: var(--dm-ink2);
+  }
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+@keyframes dm-eq {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: center;
+  animation: dm-eq 0.72s ease-in-out infinite;
+}
+
+@keyframes dm-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes dm-logo-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes dm-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dm-loading-bar {
+  0%   { transform: translateX(-100%); }
+  50%  { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-loading-bar {
+  animation: dm-loading-bar 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-pulse-ring {
+  animation: dm-pulse-ring 1.5s ease-out infinite;
+}
+
+.animate-logo-scroll {
+  animation: dm-logo-scroll 40s linear infinite;
+}
+.animate-logo-scroll:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-scroll { animation: none; }
+}
+/* Mờ dần hai mép dải trượt (mask alpha, không thêm màu) */
+.marquee-fade {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ─── Scroll-triggered animations ─── */
+/* Base hidden state — set before JS runs so no flash */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-animate].in-view {
+  opacity: 1;
+  transform: none;
+}
+/* Stagger delays (apply data-delay="1".."5" to children) */
+[data-delay="1"] { transition-delay: 80ms; }
+[data-delay="2"] { transition-delay: 160ms; }
+[data-delay="3"] { transition-delay: 240ms; }
+[data-delay="4"] { transition-delay: 320ms; }
+[data-delay="5"] { transition-delay: 400ms; }
+/* Respect motion preference: skip animation entirely */
+@media (prefers-reduced-motion: reduce) {
+  [data-animate] { opacity: 1; transform: none; transition: none; }
+}
+
+.animate-fade-in-up {
+  animation: dm-fade-in-up 0.5s ease-out both;
+}
+
+@keyframes dm-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dm-fade-in     { animation: dm-fade-in 0.35s ease-out both; }
+  .dm-fade-in-up  { animation: dm-fade-in-up 0.35s ease-out both; }
+}
+
+
+@keyframes dm-dash {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-stroke-draw {
+  stroke-dasharray: 1000;
+  animation: dm-dash 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Khung platform riêng, giữ nguyên giao diện của tenant và trang marketing. */
+.platform-console {
+  --dm-mist: var(--dm-neutral-soft);
+  --dm-canvas: var(--dm-neutral-soft);
+}
+
+.platform-console .page-header {
+  padding-block: 28px;
+}
+
+.platform-console .page-header h1 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+.platform-console :is(button, a, input, select, summary):focus-visible {
+  outline: 2px solid var(--dm-blue-hi);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .platform-console .page-header + div {
+    animation: dm-fade-in-up 320ms ease-out both;
+  }
+
+  .platform-console dialog[open] {
+    animation: dm-fade-in-up 180ms ease-out both;
+  }
+}
+
+@media (max-width: 639px) {
+  .platform-console .page-header {
+    padding: 22px 20px;
+  }
+
+  .platform-company-metrics > div {
+    padding: 14px;
+  }
+
+  .platform-company-metrics > div > div:first-child {
+    min-height: 36px;
+  }
+
+  .platform-company-metrics > div > div:first-child > span {
+    font-size: 12px;
+    letter-spacing: 0.025em;
+  }
+
+  .platform-company-metrics > div > div:first-child > div,
+  .platform-company-metrics > div > div:nth-child(2) > span:last-child,
+  .platform-company-metrics > div > div:nth-child(3) {
+    display: none;
+  }
+}

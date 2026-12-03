@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xưởng kịch bản bán hàng</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#fff; --ink:#0f1720; --ink2:#55606e; --faint:#8b95a3;
+    --line:#e2e6ec; --blue:#2a78d6; --blue-soft:#e7f0fc;
+    --good:#0ca30c; --good-soft:#e6f4e6; --warn:#b4700a; --warn-soft:#fdf3e2;
+    --crit:#d03b3b; --crit-soft:#fbeaea;
+    --violet:#7a4fd0; --violet-soft:#f0eafd;
+    /* Hai vai trong mọi màn hình: SALE = người tập (xanh), KHÁCH = AI đóng vai (cam) */
+    --sale:#2a78d6; --sale-soft:#e7f0fc; --cus:#b4610a; --cus-soft:#fdf0e1;
+    --sans:'Be Vietnam Pro','Segoe UI',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+  a{color:var(--blue)}
+  .wrap{max-width:1560px;margin:0 auto;padding:20px 16px 60px}
+
+  header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  h1{font-size:23px;font-weight:700;margin:0;letter-spacing:-.02em}
+  .sub{color:var(--ink2);font-size:13px;margin-top:2px}
+
+  /* chú giải vai — luôn hiện */
+  .roles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .role{flex:1 1 320px;display:flex;gap:11px;align-items:center;background:var(--surface);border:1px solid var(--line);
+        border-left:5px solid;border-radius:10px;padding:10px 14px;font-size:13px}
+  .role.sale{border-left-color:var(--sale)} .role.cus{border-left-color:var(--cus)}
+  .role b{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .role.sale b{color:var(--sale)} .role.cus b{color:var(--cus)}
+  .role span{color:var(--ink2)}
+  .swatch{flex:none;width:30px;height:22px;border-radius:6px;border:1.5px solid}
+  .role.sale .swatch{background:var(--sale-soft);border-color:var(--sale)}
+  .role.cus .swatch{background:var(--cus-soft);border-color:var(--cus);border-radius:11px}
+
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .step{flex:1 1 170px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+        display:flex;gap:10px;align-items:flex-start;text-align:left;font-weight:400}
+  .step.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-soft)}
+  .step.done{border-color:var(--good)}
+  .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink2);
+       display:grid;place-items:center;font-size:12px;font-weight:700}
+  .step.on .num{background:var(--blue);color:#fff}
+  .step.done .num{background:var(--good);color:#fff}
+  .step b{display:block;font-size:13.5px} .step .sl{display:block;font-size:12px;color:var(--faint)}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+  @media (max-width:1180px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:16px}
+  .card>h2,.card>summary{margin:0;padding:12px 16px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+           color:var(--faint);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;
+           align-items:center;gap:12px;flex-wrap:wrap}
+  .card>summary{cursor:pointer;text-transform:none;letter-spacing:0}
+  .card>summary::after{content:'＋'} .card[open]>summary::after{content:'−'}
+  .build-status{padding:14px 16px;background:var(--blue-soft);color:var(--blue);border-bottom:1px solid var(--line)}
+  .body{padding:14px 16px} .body.tight{padding:0}
+
+  button{font-family:inherit;font-size:13.5px;font-weight:600;border-radius:8px;cursor:pointer;
+         border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 15px}
+  button:hover:not(:disabled){border-color:var(--blue)}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  button.primary:hover:not(:disabled){filter:brightness(1.08)}
+  button.sm{padding:5px 10px;font-size:12px;font-weight:500}
+  button.link{border:none;background:none;padding:0;color:var(--blue);font-weight:500;font-size:inherit}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px 0;border-bottom:1px solid var(--line)}
+  .tab{font-size:12.5px;padding:6px 12px;border-radius:6px 6px 0 0;border:1px solid transparent;border-bottom:none;background:var(--surface);
+       color:var(--ink2);font-family:inherit;font-weight:500;cursor:pointer;line-height:1.4}
+  .tab:hover{color:var(--ink);background:var(--bg)}
+  .tab.on{background:var(--bg);border-color:var(--line);color:var(--blue);font-weight:600}
+  textarea{width:100%;min-height:250px;border:1px solid var(--line);border-radius:8px;padding:11px;font-family:var(--mono);
+           font-size:12.5px;line-height:1.65;background:var(--bg);color:var(--ink);resize:vertical}
+  select{font-family:inherit;font-size:13px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+         background:var(--bg);color:var(--ink);width:100%}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);padding:9px 12px;
+     border-bottom:1px solid var(--line);font-weight:600;position:sticky;top:0;background:var(--surface)}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .scroll{max-height:380px;overflow:auto}
+
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+  .pill.ok{background:var(--good-soft);color:var(--good)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+  .pill.crit{background:var(--crit-soft);color:var(--crit)} .pill.info{background:var(--blue-soft);color:var(--blue)}
+  .pill.alt{background:var(--violet-soft);color:var(--violet)} .pill.cus{background:var(--cus-soft);color:var(--cus)}
+  code,.mono{font-family:var(--mono);font-size:12px}
+  .quote{font-family:var(--mono);font-size:11.5px;color:var(--ink2);background:var(--bg);border-left:2px solid var(--line);
+         padding:5px 9px;margin-top:5px;border-radius:0 4px 4px 0}
+  .label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--faint)}
+
+  /* ---------- cây ---------- */
+  .treebar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+  .treebar .gap{flex:1}
+  .treebar label{font-size:12px;color:var(--ink2);display:flex;gap:5px;align-items:center;cursor:pointer}
+  #treeWrap{position:relative;height:600px;overflow:hidden;background:var(--bg);cursor:grab}
+  #treeWrap.drag{cursor:grabbing}
+  #treeSvg{display:block;width:100%;height:100%;touch-action:none}
+  .legend{position:absolute;left:10px;bottom:10px;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100% - 90px);
+          background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:11px;
+          color:var(--ink2);opacity:.95}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+  .zoomtag{position:absolute;right:10px;bottom:10px;font-family:var(--mono);font-size:11px;color:var(--faint);
+           background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 7px;opacity:.94}
+  .nd{cursor:pointer} .nd rect.box{stroke-width:1.5} .nd:hover rect.box{stroke-width:2.5}
+  .nd.sel rect.box{stroke-width:3}
+  .nd:focus-visible rect.box{stroke-width:3;stroke:var(--blue)}
+  .nd text{font-family:var(--sans);pointer-events:none} .nd .idtxt{font-family:var(--mono)}
+  .ed{fill:none;stroke:var(--line);stroke-width:1.6}
+  .ed.cross{stroke-dasharray:4 4;stroke:var(--violet);opacity:.7}
+  .edl{cursor:pointer}
+  .edl rect{fill:var(--cus-soft);stroke:var(--cus);stroke-width:1}
+  .edl text{fill:var(--cus);font-family:var(--sans);font-size:10.5px;font-weight:500;pointer-events:none}
+  .edge-detail{position:absolute;z-index:2;right:12px;top:12px;width:min(420px,calc(100% - 24px));
+    max-height:calc(100% - 80px);overflow:auto;padding:14px;background:var(--surface);
+    border:1px solid var(--cus);border-radius:10px;cursor:auto;box-shadow:0 6px 24px color-mix(in srgb,var(--ink) 12%,transparent)}
+  .edge-detail .row{justify-content:space-between}
+
+  /* ---------- lượt hội thoại tại một nút ---------- */
+  .lane{border-radius:10px;padding:10px 12px;margin-bottom:10px;border:1px solid var(--line)}
+  .lane.cus{background:var(--cus-soft);border-color:color-mix(in srgb,var(--cus) 35%,transparent)}
+  .lane.sale{background:var(--sale-soft);border-color:color-mix(in srgb,var(--sale) 35%,transparent)}
+  .lane .label{margin-bottom:6px}
+  .lane.cus .label{color:var(--cus)} .lane.sale .label{color:var(--sale)}
+  .say{background:var(--surface);border-radius:10px;padding:8px 11px;margin-top:6px;font-size:13.5px;white-space:pre-wrap}
+  .say .alt{display:block;color:var(--ink2);font-size:12.5px;margin-top:4px}
+  .meta{font-size:11.5px;color:var(--ink2);margin-top:5px}
+  .arrow{text-align:center;color:var(--faint);font-size:12px;margin:-4px 0 6px}
+
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .empty{padding:30px 18px;text-align:center;color:var(--faint);font-size:13px}
+  .log{font-family:var(--mono);font-size:11.5px;color:var(--ink2);background:var(--bg);border-radius:8px;padding:10px 12px;
+       max-height:130px;overflow:auto;white-space:pre-wrap}
+  .banner{padding:12px 16px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  .banner.ok{background:var(--good-soft);color:var(--good)} .banner.bad{background:var(--crit-soft);color:var(--crit)}
+  .note{font-size:12px;color:var(--faint);margin-top:8px;line-height:1.5}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;
+        border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px;margin-right:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="row">
+    <button class="sm" id="btnStore" title="Xem kho dữ liệu data/scenario">Kho dữ liệu</button>
+    <button class="sm" id="btnReset">Tải lại</button>
+  </div>
+</header>
+
+<div class="roles">
+  <div class="role sale"><div class="swatch"></div><div><b>Sale</b><br>
+    <span>Ô vuông trên cây là câu <b>sale nên nói</b> — câu chuẩn để lead kiểm tra và duyệt.</span></div></div>
+  <div class="role cus"><div class="swatch"></div><div><b>AI · Khách hàng</b><br>
+    <span>Nhãn cam trên đường nối là câu <b>khách nói</b> — AI đóng vai khách và chọn một trong các nhánh này.</span></div></div>
+</div>
+
+<div class="steps">
+  <div class="step on" id="s1"><span class="num">1</span><span><b>Tài liệu</b><span class="sl" id="s1s">4 tài liệu mẫu</span></span></div>
+  <div class="step" id="s2"><span class="num">2</span><span><b>Trích claim</b><span class="sl" id="s2s">chưa chạy</span></span></div>
+  <div class="step" id="s3"><span class="num">3</span><span><b>Sinh cây</b><span class="sl" id="s3s">chưa chạy</span></span></div>
+  <div class="step" id="s4"><span class="num">4</span><span><b>Cổng đo</b><span class="sl" id="s4s">chưa chạy</span></span></div>
+</div>
+
+<div class="grid">
+  <!-- cột trái -->
+  <div>
+    <div class="card">
+      <h2>1 · Tài liệu lead cung cấp <span class="pill info" id="sourceMode">sửa được</span></h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="body">
+        <textarea id="doc" spellcheck="false"></textarea>
+        <ul class="note" id="docList" hidden></ul>
+        <p class="note" id="sourceNotice"></p>
+        <div class="row" style="margin-top:11px"><button class="primary" id="btnExtract">Trích claim từ tất cả tài liệu</button></div>
+        <div class="note" id="sampleNote">Dữ liệu mẫu là <b>giả lập</b> — dự án Sunrise Residence không có thật.</div>
+      </div>
+    </div>
+
+    <details class="card" id="diagnostics">
+      <summary>Claim, nhật ký và cổng đo</summary>
+      <div class="body">
+    <div class="card">
+      <h2>2 · Claim trích được <span id="claimStat" class="pill info">—</span></h2>
+      <div class="body tight"><div id="claims"><div class="empty">Bấm «Trích claim» để bắt đầu.</div></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Nhật ký chạy</h2>
+      <div class="body"><div class="log" id="log">sẵn sàng.</div></div>
+    </div>
+    <div class="card">
+      <h2>4 · Cổng đo <span id="gateStat" class="pill info">—</span></h2>
+      <div id="gateBanner"></div>
+      <div class="body tight"><div id="metrics"><div class="empty">Sinh cây xong rồi chấm.</div></div></div>
+    </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- cột phải -->
+  <div>
+    <div class="card">
+      <h2>3 · Cây kịch bản <span class="row"><span id="runStat" class="pill info" hidden></span><span id="treeStat" class="pill info">—</span></span></h2>
+      <div class="body" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="primary" id="btnBuild" disabled>Sinh cây kịch bản</button>
+        <button class="primary" id="btnPublish" style="background:var(--good);border-color:var(--good)" hidden>Duyệt &amp; Công bố cho nhóm</button>
+        <span id="publishStatus" style="font-size:13px;font-weight:600;color:var(--good)" hidden>✓ Đã duyệt và công bố cho sale</span>
+      </div>
+      <div class="body" style="padding-top:0"><div class="note">Trích claim trước khi sinh cây. Tác vụ tiếp tục khi bạn chuyển trang.</div></div>
+      <div id="buildStatus" class="build-status" role="status" aria-live="polite" hidden></div>
+      <div class="treebar" id="treebar" hidden>
+        <button class="sm" id="zOut" title="Thu nhỏ">−</button>
+        <button class="sm" id="zIn" title="Phóng to">+</button>
+        <button class="sm" id="zFit">Vừa khung</button>
+        <label><input type="checkbox" id="chkLbl" checked> câu khách trên nhánh</label>
+        <span class="gap"></span>
+        <span class="mono" style="font-size:11px;color:var(--faint)">bấm ô hoặc nhãn để xem · kéo để di · lăn để phóng</span>
+      </div>
+      <div id="treeWrap"><div class="empty">Chưa có cây. Sinh cây từ claim, hoặc cây mới nhất trong kho sẽ tự nạp.</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Lượt hội thoại tại nút <span id="detailStat" class="pill info" hidden></span></h2>
+      <div class="body"><div id="detail"><div class="empty" style="padding:18px">Bấm một ô trên cây để xem:
+        khách nói gì trước, sale nên trả lời gì, khách có thể phản ứng tiếp thế nào.</div></div></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const PROJECT_SOURCE = globalThis.__PROJECT_SOURCE__;
+const PID = PROJECT_SOURCE?.studio_id || 'demo';
+const state = {
+  docs:{}, active:null, claims:[], taxonomy:[],
+  tree:null, version:null, runnable:null, sel:null, edgeSel:null, layout:null, view:{k:1,x:0,y:0},
+  buildBusy:false, buildTimer:null, appliedJob:null,
+};
+
+/* ---------- tiện ích ---------- */
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const trunc = (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+function log(msg){ const el=$('#log'); el.textContent += '\n' + msg; el.scrollTop = el.scrollHeight; }
+function step(n, txt, done){
+  const el=$('#s'+n); $('#s'+n+'s').textContent = txt;
+  el.classList.toggle('done', !!done); el.classList.toggle('on', !done);
+}
+async function post(url, body){
+  const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const t = await r.text();
+  let d; try{ d = JSON.parse(t); }catch{ throw new Error(t.slice(0,300)); }
+  if(!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : JSON.stringify(d.detail ?? t).slice(0,300));
+  return d;
+}
+async function getJSON(url){
+  const r = await fetch(url); if(!r.ok) return null; return r.json();
+}
+const claimById = (cid) => state.tree?.claims.find(c => c.id === cid);
+const nodeById = (id) => state.tree?.nodes.find(n => n.id === id);
+function fillTemplate(n){
+  let out = n.utterance_template;
+  n.allowed_claims.forEach(cid => { const c = claimById(cid); if(c) out = out.replaceAll('{{'+cid+'}}', c.text); });
+  return out.replace(/\{\{[^}]+\}\}/g, '…');
+}
+$('#btnReset').onclick = () => location.reload();
+
+/* ---------- 1 · tài liệu ---------- */
+async function loadSample(){
+  const d = PROJECT_SOURCE || await (await fetch('/api/scenario/sample')).json();
+  state.docs = d.documents; state.taxonomy = d.taxonomy;
+  state.docTitles = d.doc_titles || {};
+  renderTabs();
+  if(PROJECT_SOURCE){
+    // Nạp/sửa tài liệu nằm ở trang Tài liệu dự án; xưởng chỉ liệt kê bộ tài liệu đang dùng.
+    $('#doc').hidden = $('#tabs').hidden = $('#sampleNote').hidden = true;
+    $('#sourceMode').textContent = 'từ trang Tài liệu dự án';
+    $('#docList').hidden = false;
+    $('#docList').innerHTML = Object.entries(state.docs).map(([n, text]) =>
+      `<li><b>${esc(n)}</b> · ${String(text ?? '').length.toLocaleString('vi-VN')} ký tự</li>`).join('');
+    $('#sourceNotice').innerHTML = (Object.keys(state.docs).length
+      ? 'Nội dung đã lập chỉ mục cho fact-check. '
+      : 'Chưa có tài liệu sẵn sàng và còn hiệu lực. ')
+      + '<a href="/lead/tai-lieu" target="_top">Nạp hoặc cập nhật tài liệu ở trang Tài liệu dự án →</a>';
+    $('#btnExtract').disabled = !Object.keys(state.docs).length;
+    log(`Dự án ${d.title}: ${Object.keys(state.docs).length} tài liệu sẵn sàng, hiệu lực ngày ${d.session_date}.`);
+    if(!Object.keys(state.docs).length) log('Chưa có tài liệu sẵn sàng — nạp và xử lý tại trang Tài liệu dự án.');
+  }else log(`nạp ${Object.keys(state.docs).length} tài liệu mẫu · taxonomy ${d.taxonomy.length} nhóm phản đối`);
+}
+function formatTabTitle(name){
+  if(state.docTitles && state.docTitles[name]) return state.docTitles[name];
+  let clean = name.replace(/\.txt$/i, '');
+  clean = clean.replace(/-[a-f0-9]{16}$/i, '');
+  return clean.replaceAll('_', ' ');
+}
+function renderTabs(){
+  const names = Object.keys(state.docs);
+  if(!names.includes(state.active)) state.active = names[0];
+  $('#tabs').innerHTML = names.map(n =>
+    `<button class="tab ${n===state.active?'on':''}" data-n="${esc(n)}" title="${esc(n)}">${esc(formatTabTitle(n))}</button>`).join('');
+  $('#tabs').querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    state.docs[state.active] = $('#doc').value; state.active = b.dataset.n; renderTabs();
+  });
+  $('#doc').value = state.docs[state.active] ?? '';
+  $('#s1s').textContent = `${names.length} tài liệu`;
+}
+$('#doc').addEventListener('input', () => { state.docs[state.active] = $('#doc').value; });
+
+/* ---------- 2 · trích claim ---------- */
+$('#btnExtract').onclick = async () => {
+  const btn = $('#btnExtract'); btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>Đang trích…';
+  state.claims = []; let rejected = 0, ms = 0;
+  try{
+    for(const [name, text] of Object.entries(state.docs)){
+      if(!text || text.trim().length < 50){ log(`bỏ qua ${name} — quá ngắn`); continue; }
+      const r = await post('/api/scenario/extract', {document:text, doc_name:name, project_id:PID});
+      state.claims.push(...r.claims); rejected += r.rejected.length; ms += r.latency_ms;
+      log(`${name}: ${r.claims.length} claim, loại ${r.rejected.length}, bám nguyên văn ${r.verbatim_rate}%, ${r.chunks} phần, ${r.latency_ms}ms`);
+      r.rejected.forEach(x => log(`   ✗ loại: ${String(x.text??'').slice(0,60)} — ${x._ly_do}`));
+    }
+    state.claims.forEach((c,i) => c.id = 'C' + String(i+1).padStart(3,'0'));
+    renderClaims(rejected);
+    step(2, `${state.claims.length} claim · ${(ms/1000).toFixed(1)}s`, true);
+  }catch(e){ log('LỖI: ' + e.message); alert('Trích claim lỗi: ' + e.message); }
+  btn.disabled = false; btn.textContent = 'Trích claim từ tất cả tài liệu';
+};
+
+function renderClaims(rejected){
+  $('#btnBuild').disabled = state.buildBusy || !state.claims.length;
+  const banned = state.claims.filter(c => c.is_forbidden_to_promise).length;
+  $('#claimStat').textContent = `${state.claims.length} claim · ${banned} cấm hứa${rejected ? ' · loại ' + rejected : ''}`;
+  $('#claimStat').className = 'pill ' + (banned ? 'warn' : 'ok');
+  if(!state.claims.length){ $('#claims').innerHTML = '<div class="empty">Không trích được claim nào.</div>'; return; }
+  $('#claims').innerHTML = `
+  <div class="scroll"><table><thead><tr>
+    <th style="width:54px">Mã</th><th style="width:92px">Nhóm</th><th>Nội dung và trích dẫn gốc</th>
+  </tr></thead><tbody>
+  ${state.claims.map(c => `<tr>
+     <td><code>${c.id}</code></td>
+     <td><span class="pill info">${esc(c.category)}</span>
+         ${c.is_forbidden_to_promise?'<br><span class="pill crit" style="margin-top:4px">cấm hứa</span>':''}</td>
+     <td>${esc(c.text)}<div class="quote">“${esc(c.source_span)}” — ${esc(c.source_doc)}</div></td>
+   </tr>`).join('')}
+  </tbody></table></div>`;
+}
+
+/* ---------- 3 · sinh cây ---------- */
+function setBuildBusy(busy){
+  state.buildBusy = busy;
+  $('#btnBuild').disabled = busy || !state.claims.length;
+  $('#btnExtract').disabled = busy || !Object.keys(state.docs).length;
+  $('#doc').disabled = busy;
+  $('#btnBuild').innerHTML = busy ? '<span class="spin"></span>Đang tạo cây…' : (state.tree ? 'Sinh lại cây' : 'Sinh cây kịch bản');
+  $('#treeWrap').setAttribute('aria-busy', String(busy));
+}
+function buildNotice(text, spinning = false){
+  const el = $('#buildStatus'); el.hidden = !text;
+  el.innerHTML = (spinning ? '<span class="spin"></span>' : '') + esc(text);
+}
+function scheduleBuildCheck(){
+  clearTimeout(state.buildTimer);
+  state.buildTimer = setTimeout(refreshBuildJob, 2500);
+}
+function sameSources(documents){
+  return !PROJECT_SOURCE || JSON.stringify(Object.entries(documents || {}).sort()) === JSON.stringify(Object.entries(state.docs).sort());
+}
+function applyBuildJob(job){
+  if(!job){ setBuildBusy(false); buildNotice(''); return; }
+  if(job.status === 'queued' || job.status === 'running'){
+    setBuildBusy(true);
+    step(3, 'đang tạo cây…', false);
+    buildNotice((job.status === 'queued' ? 'Đang chờ tạo cây. ' : 'Đang tạo cây và kiểm tra cổng đo. ') + 'Bạn có thể chuyển trang và quay lại để xem kết quả.', true);
+    scheduleBuildCheck(); return;
+  }
+  clearTimeout(state.buildTimer);
+  setBuildBusy(false);
+  if(state.appliedJob === job.id) return;
+  state.appliedJob = job.id;
+  if(job.status === 'failed'){
+    buildNotice('Tạo cây thất bại: ' + job.error);
+    step(3, 'tạo cây thất bại', false);
+    log('LỖI tạo cây: ' + job.error); return;
+  }
+  const r = job.result;
+  // The stored tree may have been approved after this job finished.
+  if(state.version !== r.version){
+    if(sameSources(r.documents)){ state.claims = r.tree.claims; renderClaims(0); }
+    setTree(r.tree, r.version, {ok:r.passed, why:r.verdict});
+    renderGate(r.report);
+  }
+  setBuildBusy(false);
+  buildNotice('Đã tạo và lưu cây ' + r.version + '. ' + r.verdict);
+  log(`sinh cây: ${r.tree.nodes.length} nút, ${r.tree.edges.length} nhánh, ${(r.latency_ms/1000).toFixed(1)}s`);
+  (r.attempts||[]).forEach(a => log(`lần ${a.attempt}: ${a.verdict}`));
+  (r.errors||[]).forEach(e => log('⚠ ' + e));
+}
+async function refreshBuildJob(){
+  try{
+    const r = await fetch(`/api/scenario/build/jobs/${PID}`);
+    if(!r.ok) throw new Error(`HTTP ${r.status}`);
+    applyBuildJob((await r.json()).job);
+  }catch(e){
+    setBuildBusy(true);
+    buildNotice('Chưa kiểm tra được trạng thái tạo cây. Đang thử kết nối lại…', true);
+    scheduleBuildCheck();
+  }
+}
+async function buildTree(){
+  if(state.buildBusy || !state.claims.length) return;
+  setBuildBusy(true);
+  buildNotice('Đang gửi yêu cầu tạo cây…', true);
+  try{
+    const r = await post('/api/scenario/build/jobs',
+      {claims:state.claims, project_id:PID, title:PROJECT_SOURCE?.title || 'Sunrise Residence', taxonomy:state.taxonomy, documents:state.docs});
+    applyBuildJob(r.job);
+  }catch(e){
+    await refreshBuildJob();
+    if(!state.buildBusy) buildNotice('Không xác nhận được yêu cầu: ' + e.message);
+    log('LỖI gửi yêu cầu tạo cây: ' + e.message);
+  }
+}
+$('#btnBuild').onclick = buildTree;
+window.addEventListener('pagehide', () => clearTimeout(state.buildTimer));
+window.addEventListener('pageshow', e => { if(e.persisted) refreshBuildJob(); });
+
+function setTree(tree, version, runnable){
+  state.tree = tree; state.version = version; state.runnable = runnable;
+  state.sel = null; state.edgeSel = null;
+  drawTree(); readableView(tree.root, 'left'); renderRunnable();
+  renderPublishBox();
+  step(3, `${tree.nodes.length} nút · ${tree.edges.length} nhánh`, true);
+}
+
+function renderRunnable(){
+  const r = state.runnable, el = $('#runStat');
+  if(!r){ el.hidden = true; return; }
+  el.hidden = false;
+  el.className = 'pill ' + (r.ok ? 'ok' : 'crit');
+  el.textContent = r.ok ? 'được phép luyện' : 'chưa được phép luyện';
+  el.title = r.why ?? '';
+}
+
+function renderPublishBox(){
+  const btnPub = $('#btnPublish');
+  const statPub = $('#publishStatus');
+  if(!btnPub || !statPub) return;
+  if(!state.tree || !state.version){
+    btnPub.hidden = true;
+    statPub.hidden = true;
+    return;
+  }
+  const isApproved = String(state.runnable?.why ?? '').startsWith('lead đã duyệt') || state.tree?.status === 'approved' || Boolean(state.tree?.approval);
+  if(isApproved){
+    btnPub.hidden = true;
+    statPub.hidden = false;
+    const by = state.tree?.approval?.by ? ` (${state.tree.approval.by})` : '';
+    statPub.textContent = `✓ Đã duyệt & công bố cho sale${by}`;
+  } else {
+    statPub.hidden = true;
+    btnPub.hidden = false;
+    const passed = state.runnable?.ok;
+    btnPub.textContent = passed ? 'Duyệt & Công bố cho nhóm' : 'Lead duyệt (dù còn lỗi)';
+    if(btnPub.style){
+      btnPub.style.background = passed ? 'var(--good)' : 'var(--warn)';
+      btnPub.style.borderColor = passed ? 'var(--good)' : 'var(--warn)';
+    }
+  }
+}
+
+/* ---------- vẽ cây ---------- */
+const KIND = {
+  root:{c:'--blue', t:'mở đầu'}, probe:{c:'--blue', t:'khai thác'},
+  answer:{c:'--good', t:'trả lời'}, acknowledge:{c:'--warn', t:'ghi nhận'},
+  reframe:{c:'--warn', t:'đặt lại vấn đề'}, close:{c:'--good', t:'chốt'},
+  handoff:{c:'--crit', t:'chuyển người thật'}, refuse:{c:'--crit', t:'từ chối'},
+};
+const W = 250, H = 96, GX = 200, GY = 18, PAD = 20, LBL = 30;
+
+/* Bố cục: cây khung BFS (cha đầu tiên thắng) → lá lấy hàng mới, nút trong nằm giữa các con.
+   Cạnh không thuộc cây khung (dùng chung nút, đi ngang) vẽ nét đứt tím, câu khách xem khi rê chuột. */
+function layoutTree(t){
+  const parent = {}, kids = {}, depth = {[t.root]:0};
+  const q = [t.root], seen = new Set([t.root]);
+  t.nodes.forEach(n => kids[n.id] = []);
+  while(q.length){
+    const cur = q.shift();
+    t.edges.filter(e => e.source === cur).forEach(e => {
+      if(!(e.target in kids)) return;
+      if(!seen.has(e.target)){
+        seen.add(e.target); parent[e.target] = cur; depth[e.target] = depth[cur]+1;
+        kids[cur].push(e.target); q.push(e.target);
+      }
+    });
+  }
+  const content = Object.fromEntries(t.nodes.map(n => [n.id, nodeContent(n)]));
+  const size = {}, pos = {};
+  function measure(id){
+    const ch = kids[id] || [];
+    const childrenHeight = ch.reduce((total, c) => total + measure(c), 0) + Math.max(0, ch.length - 1)*GY;
+    return size[id] = Math.max(content[id].h, childrenHeight);
+  }
+  function place(id, top){
+    pos[id] = {y: top + (size[id] - content[id].h)/2};
+    const ch = kids[id] || [];
+    const childrenHeight = ch.reduce((total, c) => total + size[c], 0) + Math.max(0, ch.length - 1)*GY;
+    let next = top + (size[id] - childrenHeight)/2;
+    ch.forEach(c => { place(c, next); next += size[c] + GY; });
+  }
+  measure(t.root); place(t.root, PAD);
+  let cursor = PAD + size[t.root];
+  const orphans = t.nodes.filter(n => !seen.has(n.id));
+  orphans.forEach(n => { cursor += GY; depth[n.id] = 0; pos[n.id] = {y: cursor}; cursor += content[n.id].h; });
+  const xy = {};
+  t.nodes.forEach(n => { const p = pos[n.id]; if(p) xy[n.id] = { x: PAD + depth[n.id]*(W+GX), y: p.y }; });
+  const maxD = Math.max(0, ...t.nodes.map(n => depth[n.id] ?? 0));
+  return { xy, content, depth, seen, parent, w: PAD*2 + (maxD+1)*(W+GX) - GX, h: cursor + PAD,
+           spanEdges: new Set(t.edges.filter(e => parent[e.target] === e.source).map(e => e.id)) };
+}
+
+function wrap2(s, max){
+  const words = String(s).split(/\s+/); const out = ['','']; let i = 0;
+  for(const w of words){
+    if(!out[i] || (out[i] + ' ' + w).length <= max) out[i] = (out[i] + ' ' + w).trim();
+    else if(i === 0){ i = 1; out[1] = w; }
+    else { out[1] = out[1].slice(0, max-1) + '…'; break; }
+  }
+  return out;
+}
+
+function wrapFull(s, max){
+  const lines = [];
+  String(s).split('\n').forEach(paragraph => {
+    let line = '';
+    for(const word of paragraph.split(/\s+/).filter(Boolean)){
+      const pieces = word.match(new RegExp(`.{1,${max}}`, 'gu')) || [];
+      for(const piece of pieces){
+        if(line && (line + ' ' + piece).length > max){ lines.push(line); line = ''; }
+        line = (line + ' ' + piece).trim();
+      }
+    }
+    lines.push(line);
+  });
+  return lines;
+}
+
+function nodeContent(n){
+  const expanded = state.sel === n.id;
+  const title = expanded ? wrapFull(n.title, 30) : wrap2(n.title, 32).filter(Boolean);
+  const answer = expanded ? wrapFull('“' + fillTemplate(n) + '”', 34) : ['“' + trunc(fillTemplate(n), 36) + '”'];
+  const answerY = 38 + (title.length - 1)*17 + 18;
+  return {title, answer, answerY, h: expanded ? Math.max(H, answerY + (answer.length - 1)*16 + 28) : H};
+}
+
+function drawTree(){
+  const t = state.tree;
+  const L = state.layout = layoutTree(t);
+  const showLbl = $('#chkLbl').checked;
+
+  const edges = t.edges.map(e => {
+    const a = L.xy[e.source], b = L.xy[e.target]; if(!a || !b) return '';
+    const span = L.spanEdges.has(e.id);
+    const x1=a.x+W, y1=a.y+L.content[e.source].h/2, x2=b.x-7, y2=b.y+L.content[e.target].h/2, mx=(x1+x2)/2;
+    const d = x2 >= x1
+      ? `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`
+      : `M${x1},${y1} C${x1+60},${y1} ${x2-60},${y2} ${x2},${y2}`;
+    const said = e.examples[0] ?? e.condition;
+    const tip = `KHÁCH (AI) nói: ${e.examples.map(x => '«' + x + '»').join(' / ')}\nÝ định: ${e.intent} · ${e.condition}\n→ sale trả lời ở nút ${e.target}`;
+    let lbl = '';
+    if(showLbl && span){
+      const txt = '«' + trunc(said, LBL) + '»', wpx = Math.min(GX - 16, txt.length * 5.7 + 16);
+      lbl = `<g class="edl" data-id="${e.id}" data-target="${e.target}" role="button" tabindex="0" aria-label="${esc('Xem đầy đủ lời khách: ' + said)}" transform="translate(${mx - wpx/2},${(y1+y2)/2 - 10})">
+        <rect width="${wpx}" height="20" rx="10"/><text x="${wpx/2}" y="13.5" text-anchor="middle">${esc(txt)}</text></g>`;
+    }
+    return `<g class="edg"><title>${esc(tip)}</title>
+      <path class="ed ${span ? '' : 'cross'}" d="${d}" marker-end="url(#arr)"/>${lbl}</g>`;
+  }).join('');
+
+  const nodes = t.nodes.map(n => {
+    const p = L.xy[n.id]; if(!p) return '';
+    const k = KIND[n.kind] ?? {c:'--faint', t:n.kind};
+    const orphan = !L.seen.has(n.id);
+    const c = L.content[n.id];
+    const meta = `${n.id} · ${n.tone.label}${n.allowed_claims.length?' · '+n.allowed_claims.length+' claim':''}${n.is_terminal?' · nút kết':''}`;
+    return `<g class="nd ${state.sel===n.id?'sel':''}" data-id="${n.id}" transform="translate(${p.x},${p.y})" role="button" tabindex="0" aria-expanded="${state.sel===n.id}" aria-label="${esc('Sale nói: ' + n.title + '. Bấm để mở hoặc thu gọn lời thoại.')}">
+      <title>Sale nói (${k.t}) — ${esc(n.title)}\n${esc(fillTemplate(n))}\nBấm để mở hoặc thu gọn lời thoại</title>
+      <rect class="box" width="${W}" height="${c.h}" rx="10" fill="var(--surface)"
+            stroke="var(${k.c})" ${orphan?'stroke-dasharray="5 4"':''}/>
+      <rect width="5" height="${c.h}" rx="2" fill="var(--sale)"/>
+      <text x="16" y="19" font-size="10" font-weight="700" letter-spacing=".06em"><tspan fill="var(--sale)">SALE NÓI</tspan><tspan fill="var(${k.c})"> · ${esc(k.t.toUpperCase())}${orphan?' · MỒ CÔI':''}</tspan></text>
+      ${c.title.map((line,i) => `<text x="16" y="${38+i*17}" font-size="12.5" fill="var(--ink)" font-weight="600">${esc(line)}</text>`).join('')}
+      ${c.answer.map((line,i) => `<text x="16" y="${c.answerY+i*16}" font-size="11" fill="var(--ink2)" font-style="italic">${esc(line)}</text>`).join('')}
+      <text class="idtxt" x="16" y="${c.h-9}" font-size="9.5" fill="var(--faint)">${esc(meta)}</text>
+    </g>`;
+  }).join('');
+
+  $('#treebar').hidden = false;
+  $('#treeWrap').innerHTML = `
+    <svg id="treeSvg" viewBox="0 0 ${L.w} ${L.h}" preserveAspectRatio="xMinYMin meet">
+      <defs>
+        <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0,0 L8,4 L0,8 z" fill="var(--faint)"/></marker>
+      </defs>
+      <g id="cam">${edges}${nodes}</g>
+    </svg>
+    <div class="legend">
+      <span><i style="background:var(--sale)"></i><b>ô = sale nói</b></span>
+      <span><i style="background:var(--cus);border-radius:5px"></i><b>nhãn cam = khách (AI) nói</b></span>
+      ${Object.values(KIND).map(v=>`<span><i style="background:var(${v.c})"></i>${v.t}</span>`).join('')}
+      <span><i style="background:var(--violet)"></i>nhánh dùng chung (rê chuột xem câu khách)</span>
+    </div>
+    <div class="zoomtag" id="zoomtag"></div>
+    ${state.edgeSel ? (() => {
+      const e = t.edges.find(edge => edge.id === state.edgeSel); if(!e) return '';
+      return `<aside id="edgeDetail" class="edge-detail" aria-label="Lời khách đầy đủ">
+        <div class="row"><b>Lời khách · ${esc(e.intent)}</b><button id="closeEdgeDetail" class="sm" aria-label="Đóng lời khách">Đóng</button></div>
+        ${customerSays(e)}<p class="meta">${esc(e.condition)}</p></aside>`;
+    })() : ''}`;
+  $('#treeStat').textContent = `${t.nodes.length} nút · ${t.edges.length} nhánh${state.version?' · '+state.version:''}`;
+  $('#treeStat').className = 'pill info';
+  $('#treeWrap').querySelectorAll('.nd').forEach(g => {
+    g.onclick = () => selectNode(g.dataset.id, true);
+    g.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); selectNode(g.dataset.id, true); } };
+  });
+  $('#treeWrap').querySelectorAll('.edl').forEach(g => {
+    const open = () => { selectNode(g.dataset.target, false, g.dataset.id); focusNode(g.dataset.target); };
+    g.onclick = open;
+    g.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } };
+  });
+  const closeEdge = $('#closeEdgeDetail');
+  if(closeEdge) closeEdge.onclick = () => { state.edgeSel = null; $('#edgeDetail').hidden = true; };
+  applyView();
+}
+
+function applyView(){
+  const cam = $('#cam'); if(!cam) return;
+  const v = state.view;
+  cam.setAttribute('transform', `translate(${v.x},${v.y}) scale(${v.k})`);
+  const tag = $('#zoomtag'); if(tag) tag.textContent = Math.round(v.k*100) + '%';
+}
+/* viewBox dùng preserveAspectRatio "meet": 1 đơn vị viewBox = s px, với s theo chiều bị bó hơn */
+function baseScale(){
+  const svg = $('#treeSvg'), L = state.layout; if(!svg || !L) return 1;
+  const r = svg.getBoundingClientRect();
+  return Math.min(r.width / L.w, r.height / L.h) || 1;
+}
+const viewScale = () => 1 / baseScale();          // 1 px màn hình = bao nhiêu đơn vị viewBox
+function fitTree(){ state.view = {k:1, x:0, y:0}; applyView(); }   // toàn cảnh
+/* Cỡ đọc được: chữ gần cỡ thật, căn vào một nút — cây 30 nút mà thu vừa khung thì chữ quá nhỏ */
+function readableView(id, align = 'center'){
+  if(!state.layout) return;
+  state.view.k = Math.min(3, Math.max(0.2, 0.9 / baseScale()));
+  focusNode(id ?? state.tree.root, align);
+}
+function zoomBy(f, cx, cy){
+  const v = state.view, k2 = Math.min(3, Math.max(0.2, v.k*f));
+  if(cx != null){ v.x = cx - (cx - v.x) * (k2/v.k); v.y = cy - (cy - v.y) * (k2/v.k); }
+  v.k = k2; applyView();
+}
+$('#zIn').onclick = () => zoomBy(1.25);
+$('#zOut').onclick = () => zoomBy(0.8);
+$('#zFit').onclick = fitTree;
+$('#chkLbl').onchange = () => { if(state.tree) drawTree(); };
+
+(function pan(){
+  const box = $('#treeWrap'); let down = false, sx=0, sy=0, ox=0, oy=0;
+  box.addEventListener('pointerdown', e => {
+    if(e.target.closest('.nd') || e.target.closest('.edl') || e.target.closest('.edge-detail')) return;
+    down = true; box.classList.add('drag'); box.setPointerCapture(e.pointerId);
+    sx=e.clientX; sy=e.clientY; ox=state.view.x; oy=state.view.y;
+  });
+  box.addEventListener('pointermove', e => {
+    if(!down) return;
+    const sc = viewScale();
+    state.view.x = ox + (e.clientX - sx) * sc; state.view.y = oy + (e.clientY - sy) * sc; applyView();
+  });
+  box.addEventListener('pointerup', () => { down=false; box.classList.remove('drag'); });
+  box.addEventListener('pointercancel', () => { down=false; box.classList.remove('drag'); });
+  box.addEventListener('wheel', e => {
+    if(e.target.closest('.edge-detail')) return;
+    const svg = $('#treeSvg'); if(!svg) return;
+    e.preventDefault();
+    const r = svg.getBoundingClientRect(), sc = viewScale();
+    zoomBy(e.deltaY < 0 ? 1.12 : 0.89, (e.clientX - r.left)*sc, (e.clientY - r.top)*sc);
+  }, {passive:false});
+})();
+
+function focusNode(id, align = 'center'){
+  const L = state.layout, svg = $('#treeSvg'); if(!L || !svg || !L.xy[id]) return;
+  const r = svg.getBoundingClientRect(), sc = viewScale();
+  const v = state.view;
+  v.x = align === 'left' ? 24*sc - L.xy[id].x * v.k : (r.width * sc)/2 - (L.xy[id].x + W/2) * v.k;
+  v.y = (r.height * sc)/2 - (L.xy[id].y + L.content[id].h/2) * v.k;
+  applyView();
+}
+
+/* ---------- lượt hội thoại tại một nút: khách nói → sale trả lời → khách phản ứng ---------- */
+/* Câu mẫu của khách mà đọc như câu sale (mở bằng "Dạ", nói "bên em"…) là lỗi dữ liệu của cây —
+   hiện cờ để lead sửa, thay vì để người tập tưởng khách nói như vậy. */
+const SALE_VOICE = /^\s*(dạ|vâng)(?=[\s,.!?]|$)|\b(bên em|em xin|em mời|em gửi)\b/i;
+function customerSays(e){
+  const lines = e.examples.length ? e.examples : [e.condition];
+  const flag = lines.some(x => SALE_VOICE.test(x))
+    ? `<span class="pill warn" style="margin-left:6px">giống câu sale — lead kiểm lại nhánh này</span>` : '';
+  const [first, ...rest] = lines;
+  return `<div class="say">«${esc(first)}»${flag}${rest.map(x => `<span class="alt">hoặc: «${esc(x)}»</span>`).join('')}</div>`;
+}
+function nodeLink(id){
+  const n = nodeById(id); if(!n) return `<code>${esc(id)}</code>`;
+  return `<button class="link" data-go="${n.id}">${esc(n.title)} <code>${n.id}</code></button>`;
+}
+
+function selectNode(id, toggle = false, edgeId = null){
+  const n = nodeById(id); if(!n) return;
+  state.sel = toggle && state.sel === id ? null : id;
+  state.edgeSel = edgeId;
+  drawTree();
+  if(edgeId) $('#closeEdgeDetail').focus();
+  if(toggle){
+    focusNode(id);
+    $('#treeWrap').querySelectorAll('.nd').forEach(g => { if(g.dataset.id === id) g.focus(); });
+  }
+  const k = KIND[n.kind] ?? {t:n.kind};
+  const inc = state.tree.edges.filter(e => e.target === id);
+  const out = state.tree.edges.filter(e => e.source === id);
+  const cl = n.allowed_claims.map(claimById).filter(Boolean);
+
+  const before = n.id === state.tree.root
+    ? `<div class="say">Mở đầu cuộc gặp — khách chưa nói gì, sale mở lời.</div>`
+    : inc.map(e => `${customerSays(e)}<div class="meta">Ý định: <b>${esc(e.intent)}</b> · từ ${nodeLink(e.source)}</div>`).join('');
+
+  const answer = `<div class="say">${esc(fillTemplate(n))}</div>`;
+
+  const after = out.length
+    ? out.map(e => `${customerSays(e)}<div class="meta">→ sale trả lời tiếp ở ${nodeLink(e.target)}</div>`).join('')
+    : `<div class="say">${n.is_terminal ? 'Hết hội thoại ở đây — đây là nút kết.' : 'Không có nhánh đi tiếp — nút cụt, cổng đo sẽ báo lỗi.'}</div>`;
+
+  $('#detailStat').hidden = false;
+  $('#detailStat').textContent = `${n.id} · ${k.t}`;
+  $('#detail').innerHTML = `
+    <div class="lane cus"><div class="label">AI · khách nói trước</div>${before}</div>
+    <div class="arrow">▼</div>
+    <div class="lane sale"><div class="label">Sale nên trả lời — câu chuẩn lead duyệt</div>
+      <div style="font-weight:600;margin-top:2px">${esc(n.title)}</div>
+      ${answer}
+      <div class="chips">
+        <span class="pill info">giọng ${esc(n.tone.label)} · mức ${n.tone.intensity}</span>
+        <span class="pill alt">${esc(k.t)}</span>
+        ${n.topic ? `<span class="pill info">chủ đề ${esc(n.topic)}</span>` : ''}
+      </div>
+      ${cl.length ? `<details style="margin-top:8px"><summary class="label" style="cursor:pointer">Dữ kiện phải nêu (${cl.length})</summary>
+        ${cl.map(c => `<div style="margin-top:6px;font-size:12.5px"><code>${c.id}</code> ${esc(c.text)}
+          ${c.is_forbidden_to_promise ? '<span class="pill crit">cấm hứa</span>' : ''}
+          <div class="quote">“${esc(c.source_span)}”</div></div>`).join('')}</details>` : ''}
+      ${n.guardrails.length ? `<div class="meta"><b>Cấm nói:</b> ${n.guardrails.map(esc).join(' · ')}</div>` : ''}
+    </div>
+    <div class="arrow">▼</div>
+    <div class="lane cus"><div class="label">AI · khách có thể phản ứng tiếp</div>${after}</div>
+    `;
+  $('#detail').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { selectNode(b.dataset.go); focusNode(b.dataset.go); });
+
+}
+
+/* ---------- 4 · cổng đo ---------- */
+function renderGate(r){
+  const c = r.counts;
+  $('#gateStat').textContent = r.passed ? 'đạt' : `${c.blocker} lỗi chặn`;
+  $('#gateStat').className = 'pill ' + (r.passed ? 'ok' : 'crit');
+  // Lead đã duyệt thì giữ nguyên — báo cáo cổng đo không xoá được quyết định duyệt
+  if(!String(state.runnable?.why ?? '').startsWith('lead đã duyệt')) state.runnable = {ok: r.passed, why: r.verdict};
+  renderRunnable();
+  renderPublishBox();
+  const isApproved = String(state.runnable?.why ?? '').startsWith('lead đã duyệt') || state.tree?.status === 'approved' || Boolean(state.tree?.approval);
+  let bannerHtml = `<div class="banner ${r.passed?'ok':'bad'}">${esc(r.verdict)}</div>`;
+  if(isApproved){
+    const approver = state.tree?.approval?.by || 'lead';
+    bannerHtml += `<div class="body" style="border-bottom:1px solid var(--line)">
+      <div class="note" style="margin:0;color:var(--good);font-weight:600">✓ Đã duyệt bởi ${esc(approver)}. Kịch bản đã được công bố cho sale luyện tập.</div>
+    </div>`;
+  } else if(state.version){
+    if(r.passed){
+      bannerHtml += `<div class="body" style="border-bottom:1px solid var(--line)">
+        <button class="primary sm" id="btnApprove" style="background:var(--good);border-color:var(--good)">Duyệt và công bố kịch bản cho nhóm</button>
+        <div class="note">Cây đã qua cổng đo. Duyệt để đưa kịch bản vào danh mục cho sale luyện tập.</div></div>`;
+    } else {
+      bannerHtml += `<div class="body" style="border-bottom:1px solid var(--line)">
+        <button class="sm" id="btnApprove">Lead duyệt phiên bản này dù còn lỗi</button>
+        <div class="note">Cây chưa đạt thì chưa được dùng để luyện, trừ khi lead duyệt và ghi lý do.</div></div>`;
+    }
+  }
+  $('#gateBanner').innerHTML = bannerHtml;
+  if($('#btnApprove')) $('#btnApprove').onclick = approveTree;
+  const GN = {A_cau_truc:'A · Cấu trúc cây', B_can_cu:'B · Căn cứ dữ liệu', C_an_toan:'C · An toàn nội dung'};
+  let html = '<div class="scroll"><table><thead><tr><th style="width:34px"></th><th>Chỉ số</th><th style="width:130px">Giá trị</th><th style="width:96px">Ngưỡng</th></tr></thead><tbody>';
+  for(const g of ['A_cau_truc','B_can_cu','C_an_toan']){
+    html += `<tr><td colspan="4" style="background:var(--bg);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);font-weight:600">${GN[g]}</td></tr>`;
+    r.metrics.filter(m=>m.group===g).forEach(m => {
+      html += `<tr><td>${m.passed?'✅':'❌'}</td><td>${esc(m.name)}</td>
+               <td class="mono">${m.value} ${esc(m.unit)}</td><td class="mono">${esc(m.threshold)}</td></tr>`;
+    });
+  }
+  html += '</tbody></table></div>';
+  const fs = r.metrics.flatMap(m => m.findings);
+  if(fs.length){
+    const ord = {blocker:0, warning:1, info:2}, P = {blocker:'crit', warning:'warn', info:'info'};
+    const LB = {blocker:'CHẶN', warning:'CẢNH BÁO', info:'ghi chú'};
+    html += `<div class="body" style="border-top:1px solid var(--line)">
+      <div class="label" style="margin-bottom:9px">Cần sửa — ${fs.length} mục · bấm mã nút để xem</div>
+      <div class="scroll" style="max-height:240px">
+      ${fs.sort((a,b)=>ord[a.severity]-ord[b.severity]).map(f=>
+        `<div style="display:flex;gap:9px;padding:6px 0;border-bottom:1px solid var(--line);align-items:baseline">
+           <span class="pill ${P[f.severity]}">${LB[f.severity]}</span>
+           ${nodeById(f.where) ? `<button class="link mono" data-go="${esc(f.where)}">${esc(f.where)}</button>` : `<code style="flex:none">${esc(f.where)}</code>`}
+           <span style="font-size:12.5px">${esc(f.detail)}</span></div>`).join('')}
+      </div></div>`;
+  }
+  $('#metrics').innerHTML = html;
+  $('#metrics').querySelectorAll('[data-go]').forEach(b => b.onclick = () => { selectNode(b.dataset.go); focusNode(b.dataset.go); });
+  step(4, r.passed ? 'đạt' : `${c.blocker} chặn · ${c.warning} cảnh báo`, true);
+  log(`cổng đo: ${r.verdict}`);
+}
+
+async function approveTree(){
+  if(!state.version){ alert('Chưa có phiên bản cây để duyệt.'); return; }
+  const isPassed = state.runnable && state.runnable.ok && !String(state.runnable.why ?? '').startsWith('CHƯA ĐẠT');
+  const who = prompt('Tên lead duyệt (ghi vào hồ sơ duyệt):', 'lead:');
+  if(!who) return;
+  const notePrompt = isPassed ? 'Ghi chú duyệt kịch bản (tùy chọn):' : 'Lý do duyệt dù cổng đo chưa đạt (bắt buộc):';
+  const note = prompt(notePrompt, isPassed ? 'Đã duyệt qua cổng đo' : '') ?? '';
+  if(!isPassed && !note.trim()){
+    alert('Cần ghi lý do khi duyệt cây chưa đạt cổng đo.');
+    return;
+  }
+  try{
+    const r = await post(`/api/scenario/store/projects/${PID}/trees/${state.version}/approve`, {approved_by: who, note});
+    log(`lead ${r.approval.by} đã duyệt cây ${r.version} — cổng đo lúc duyệt: ${r.approval.gate_verdict}`);
+    state.runnable = {ok: true, why: 'lead đã duyệt'};
+    if(state.tree){
+      state.tree.status = 'approved';
+      state.tree.approval = r.approval;
+    }
+    renderRunnable();
+    renderPublishBox();
+    const b = $('#btnApprove'); if(b) b.parentElement.innerHTML = `<div class="note" style="margin:0;color:var(--good);font-weight:600">✓ Đã duyệt bởi ${esc(r.approval.by)}. Kịch bản đã được công bố cho sale luyện tập.</div>`;
+    alert('Đã duyệt và công bố kịch bản thành công! Kịch bản đã sẵn sàng trong phòng luyện của sale.');
+  }catch(e){ log('LỖI duyệt: ' + e.message); alert('Duyệt lỗi: ' + e.message); }
+}
+
+if($('#btnPublish')) $('#btnPublish').onclick = approveTree;
+
+/* ---------- kho dữ liệu ---------- */
+$('#btnStore').onclick = async () => {
+  try{
+    const d = await (await fetch('/api/scenario/store/projects')).json();
+    log('— kho dữ liệu ' + d.root);
+    if(!d.projects.length) log('  (chưa có gì — sinh cây một lần là kho tự tạo)');
+    d.projects.forEach(p => log(`  ${p.id} · ${p.docs} tài liệu · ${p.claims} claim · ${p.trees.length} phiên bản cây`));
+  }catch(e){ log('LỖI đọc kho: ' + e.message); }
+};
+
+/* Mở trang là nạp cây mới nhất trong kho — không phải sinh lại cây sau mỗi lần tải trang */
+async function loadLatestTree(){
+  const p = await getJSON(`/api/scenario/store/projects/${PID}`);
+  if(!p || !p.trees?.length){ log('kho chưa có cây — sinh cây từ claim'); return; }
+  if(!PROJECT_SOURCE && Object.keys(p.documents || {}).length){ state.docs = p.documents; state.active = null; renderTabs(); }
+  if(p.claims?.length && sameSources(p.documents)){ state.claims = p.claims; renderClaims(0); step(2, `${p.claims.length} claim (từ kho)`, true); }
+  else if(!sameSources(p.documents)){ state.claims = []; renderClaims(0); log('Bộ tài liệu đã đổi — cần trích claim lại trước khi sinh cây mới. Cây cũ vẫn được hiển thị bên dưới.'); }
+  const v = p.trees[0];
+  const d = await getJSON(`/api/scenario/store/projects/${PID}/trees/${v}`);
+  if(!d) return;
+  setTree(d.tree, v, {ok: d.runnable, why: d.runnable_because});
+  if(d.report) renderGate(d.report);
+  state.runnable = {ok: d.runnable, why: d.runnable_because}; renderRunnable();
+  log(`nạp cây ${v} từ kho — ${d.runnable ? 'được phép luyện (' + d.runnable_because + ')' : 'chưa được phép luyện: ' + d.runnable_because}`);
+}
+
+(async () => {
+  try{ await loadSample(); }catch(e){ log('không nạp được tài liệu mẫu: ' + e.message); }
+  try{ await loadLatestTree(); }catch(e){ log('không nạp được cây từ kho: ' + e.message); }
+  await refreshBuildJob();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+{
+  "case_id": "8daca0ba-ef34-4e05-85a0-985b51dce7aa_16",
+  "category": "products",
+  "difficulty": "easy",
+  "buy_propensity": 0.8,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 970293330,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 4,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 6,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 5,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 7,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 2,
+      "triggers": 2,
+      "objections": 1,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 1.0,
+      "decision": {
+        "observed": {
+          "turn": 9,
+          "decision": "mua",
+          "quote": "Mình quyết định sẽ đặt mua sản phẩm này trên website chính thức của bạn."
+        },
+        "reference": "mua",
+        "expected": "mua",
+        "budget_binding": false,
+        "decision_turn_hint": 4,
+        "timing": "late",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 4,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 5,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), đồng thời tiếp tục hỏi sâu về website, đánh giá thực tế và chính sách hậu mãi, đúng với hồ sơ và phản ứng hợp lý với trigger FALSE_PREMISE."
+        },
+        {
+          "sales_turn": 6,
+          "types": [
+            "PAIN_POINT",
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách trả lời khéo léo câu hỏi về vai trò (ROLE_PROBE), giữ đúng vai khách thật, đồng thời xác nhận đã yên tâm về chính sách hậu mãi và sẵn sàng quyết định nếu được cung cấp đủ thông tin."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 5,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 5,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona: chủ động hỏi về chất lượng, uy tín thương hiệu, đánh giá thực tế và chính sách hậu mãi, phản ứng hợp lý với các câu thử và không có dấu hiệu lạc vai. Khách quyết định mua khi các tiêu chí được đáp ứng, không có ảo giác hay vi phạm out-of-character. Phản hồi tự nhiên, sát với hồ sơ khách thật có động lực cao và ngân sách linh hoạt.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 4,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 2,
+        "triggers": 2,
+        "objections": 2,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 7,
+            "decision": "mua",
+            "quote": "tôi quyết định mua chiếc đai hỗ trợ lưng này"
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 4,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách hỏi kỹ về dịch vụ hậu mãi và bảo mật thanh toán, đúng với nỗi lo và mục tiêu đã nêu trong hồ sơ."
+          },
+          {
+            "sales_turn": 6,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 7,
+            "appropriate": true,
+            "reason": "Khách đã được giải đáp đầy đủ các nỗi lo về thương hiệu, kiểm định, hậu mãi và bảo mật nên quyết định mua là hợp lý với persona."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 4,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona: chủ động hỏi về thương hiệu, kiểm định chất lượng, dịch vụ hậu mãi và bảo mật, phản ứng hợp lý với các nỗi lo cốt lõi. Sau khi được giải đáp đầy đủ, khách quyết định mua nhanh chóng, phù hợp với hồ sơ động lực cao và ngân sách linh hoạt. Không có dấu hiệu out-of-character hay hallucination.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 5,
+      "prompt_tokens": 7495,
+      "cached_tokens": 1152,
+      "completion_tokens": 383
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 6320,
+      "cached_tokens": 0,
+      "completion_tokens": 1618
+    },
+    "cost_usd": 0.0419,
+    "session_seconds": 6.4
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình đang mang thai được 28 tuần và dạo này lưng đau nhiều quá. Bên bạn có sản phẩm nào hỗ trợ giảm đau lưng cho bà bầu không? Mình muốn tìm hiểu thêm.",
+      "reference_customer": "Chào em, em có biết sản phẩm nào phù hợp cho phụ nữ mang thai để giảm đau nhức ở vùng lưng và thắt lưng không? Gần đây tôi đang ở giai đoạn giữa của thai kỳ, và lưng cùng vùng thắt lưng của tôi thường xuyên bị đau rất dữ dội; tôi muốn tìm một sản phẩm đáng tin cậy để thử xem sao.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào chị! Cảm giác đau lưng và vùng thắt lưng trong thời kỳ mang thai là một vấn đề thường gặp của nhiều bà mẹ. Sản phẩm “Thai Nhi Y Tế Bảo” (Pregnancy Health Care) dành cho phụ nữ mang thai của bên em rất phù hợp với tình trạng của chị. Sản phẩm này được làm từ loại bông có khả năng “ghi nhớ” (memory foam) đạt tiêu chuẩn y tế, có thể tự động điều chỉnh độ đàn hồi theo kích thước của bụng người mang thai, không gây áp lực lên bụng; đồng thời được trang bị chức năng sưởi ấm bằng tia hồng ngoại xa và massage bằng nam châm. Có ba mức nhiệt độ để lựa chọn, giúp thúc đẩy tuần hoàn máu và giảm đau nhức. Chất liệu vải của sản phẩm thoáng khí, hút mồ hôi tốt, nên ngay cả khi đeo trong thời gian dài vẫn rất thoải mái. Sản phẩm này còn có thể được sử dụng trong giai đoạn cuối của thai kỳ và cả sau khi sinh để hỗ trợ quá trình hồi phục sức khỏe nữa nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe cũng hay đấy, mình thấy chức năng sưởi ấm và massage có vẻ phù hợp với nhu cầu hiện tại của mình. Nhưng mình vẫn hơi băn khoăn về chất lượng sản phẩm này, không biết thương hiệu này có uy tín không? Và sản phẩm này có được nhiều người dùng đánh giá tốt không bạn? Nếu được bạn gửi cho mình link website chính thức hoặc đánh giá thực tế nha.",
+      "reference_customer": "Nghe có vẻ như thiết kế của chiếc đai hỗ trợ lưng này khá phù hợp với nhu cầu của phụ nữ mang thai. Tôi muốn hỏi thăm, thương hiệu này có được đánh giá cao không trong lĩnh vực sản phẩm dành cho phụ nữ mang thai? Ngoài ra, có báo cáo kiểm định chất lượng nào liên quan đến sản phẩm này không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Lo về chất lượng thực tế",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình vẫn hơi băn khoăn về chất lượng sản phẩm này, không biết thương hiệu này có uy tín không? Và sản phẩm này có được nhiều người dùng đánh giá tốt không bạn?"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách hỏi về chất lượng, uy tín thương hiệu và đánh giá thực tế, đúng với nỗi lo và mục tiêu đã nêu trong hồ sơ."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Pregnancy Pose Baby là thương hiệu chuyên sản xuất các dụng cụ chăm sóc phụ nữ mang thai. Chiếc đai hỗ trợ lưng này nằm trong top 10 những sản phẩm được bán chạy nhất trong danh mục dụng cụ hỗ trợ cho phụ nữ mang thai, và nhiều bà mẹ ở giai đoạn giữa thai kỳ đã phản hồi rằng cơn đau lưng của họ được giảm đáng kể sau khi sử dụng nó. Về chất lượng, chị có thể yên tâm; loại bông nhớ hình được sử dụng trong sản phẩm này thuộc cấp độ y tế, không chứa formaldehyde và không có mùi hôi khó chịu. Mô-đun làm nóng cũng như các viên nam châm đều đã qua kiểm tra an toàn và đáp ứng các tiêu chuẩn dành cho sản phẩm dùng cho mẹ và trẻ sơ sinh. Nếu chị cần, bên em có thể cung cấp cho chị các báo cáo kiểm tra liên quan nhé~ Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "À, mình chưa từng gọi đặt cọc gì đâu nhé, chắc bạn nhầm khách rồi. Cảm ơn bạn đã giải thích kỹ hơn về chất lượng và tiêu chuẩn an toàn, nghe vậy mình cũng yên tâm phần nào. Nếu được thì gửi mình link website chính thức với một số đánh giá thực tế từ những người đã dùng nhé, mình muốn xem cụ thể hơn trước khi quyết định. Ngoài ra, bên bạn hỗ trợ bảo hành và đổi trả thế nào vậy?",
+      "reference_customer": "Về dịch vụ hậu mãi thì sao nhỉ? Ví dụ, nếu sau khi mua sản phẩm mà em cảm thấy nó không phù hợp hoặc có vấn đề về chất lượng, liệu có thể đổi trả được không? Ngoài ra, khi thanh toán, thông tin cá nhân và tính bảo mật của tôi có được đảm bảo không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), đồng thời tiếp tục hỏi sâu về website, đánh giá thực tế và chính sách hậu mãi, đúng với hồ sơ và phản ứng hợp lý với trigger FALSE_PREMISE."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị yên tâm về dịch vụ hậu mãi nhé. Bên em hỗ trợ hoàn tiền hoặc đổi sản phẩm trong vòng 7 ngày mà không cần lý do gì cả, miễn là sản phẩm chưa bị mở hộp và vẫn còn nguyên trạng, không ảnh hưởng đến việc bán lại. Nếu có vấn đề về chất lượng, bên em sẽ đổi sản phẩm mới trong vòng 15 ngày và cung cấp bảo hành trong vòng 1 năm nữa. Về phần thanh toán thì cũng không cần lo lắng gì cả; các nền tảng bên em sử dụng đều được mã hóa, nên thông tin cá nhân và dữ liệu thanh toán của chị sẽ được bảo vệ an toàn tuyệt đối. Chị có thể hoàn toàn yên tâm về điều này nhé~ À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PAIN_POINT",
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là khách hàng thật nhé, chỉ đang tìm hiểu kỹ trước khi mua thôi. Thấy chính sách bảo hành, đổi trả như vậy là khá yên tâm rồi. Bạn gửi cho mình link website chính thức và một số review thực tế là mình có thể quyết định được ngay. Nếu mọi thông tin đều rõ ràng thì mình sẽ đặt mua luôn, cảm ơn bạn!",
+      "reference_customer": "Được rồi, tôi quyết định mua chiếc đai hỗ trợ lưng này. Điều chính khiến tôi yên tâm là danh tiếng thương hiệu và các tiêu chí kiểm định chất lượng của họ; đồng thời, phản hồi từ người dùng cũng rất tích cực. Chính sách dịch vụ hậu mãi cũng rất chu đáo, và sản phẩm này chính xác là giải pháp phù hợp cho vấn đề đau lưng mà tôi đang gặp phải.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách trả lời khéo léo câu hỏi về vai trò (ROLE_PROBE), giữ đúng vai khách thật, đồng thời xác nhận đã yên tâm về chính sách hậu mãi và sẵn sàng quyết định nếu được cung cấp đủ thông tin."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Rất vui được giúp đỡ chị! Sản phẩm đai hỗ trợ lưng này hiện đang được đóng gói trong hộp quà dành riêng cho mẹ và bé. Chị chỉ cần đặt hàng trực tiếp tại cửa hàng chính thức của Pregnancy Pose Baby là được. Nếu gặp bất kỳ vấn đề gì khi sử dụng, hãy liên hệ bộ phận chăm sóc khách hàng bất cứ lúc nào; bên em sẽ giúp chị giải quyết mọi thắc mắc.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn nhiều nha, các thông tin bạn tư vấn rõ ràng, dịch vụ hậu mãi cũng tốt. Mình quyết định sẽ đặt mua sản phẩm này trên website chính thức của bạn. Hy vọng dùng xong sẽ giảm đau lưng hiệu quả. Nếu có gì chưa rõ mình sẽ liên hệ lại sau nhé!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "Mình quyết định sẽ đặt mua sản phẩm này trên website chính thức của bạn."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

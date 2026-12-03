@@ -1,0 +1,238 @@
+{
+  "records": 100,
+  "messages": 1818,
+  "passed_auto_checks": 75,
+  "retried_records": 67,
+  "records_with_errors": [
+    {
+      "id": "1b9d65fe-7dd9-47c5-a6db-e1744f3c0093_28",
+      "errors": [
+        "message 2: 150斤 (= 0,5 kg) translated as 150 kg"
+      ]
+    },
+    {
+      "id": "76145e10-0ec4-4708-b620-671b2fd049bf_18",
+      "errors": [
+        "product: text: numbers missing from translation: ['6', '8']"
+      ]
+    },
+    {
+      "id": "28a000a2-c8c2-4ece-91ff-1511ea940203_22",
+      "errors": [
+        "message 14: numbers missing from translation: ['1']"
+      ]
+    },
+    {
+      "id": "2c09c55c-00af-428e-b651-3568e8596071_27",
+      "errors": [
+        "message 2: numbers missing from translation: ['3']",
+        "alignment: text: numbers missing from translation: ['80', '90']",
+        "product: text: numbers missing from translation: ['80', '90']",
+        "product: text: numbers missing from translation: ['1']"
+      ]
+    },
+    {
+      "id": "e87a6d60-4ce7-4b91-8fcc-89fd65df32b3_28",
+      "errors": [
+        "message 16: numbers missing from translation: ['21']"
+      ]
+    },
+    {
+      "id": "136c2c45-fd13-46fe-b54c-f989339b8456_30",
+      "errors": [
+        "message 10: 活期 must be translated as 'không kỳ hạn'",
+        "message 12: numbers missing from translation: ['3']",
+        "message 25: 活期 must be translated as 'không kỳ hạn'"
+      ]
+    },
+    {
+      "id": "590ade65-3e7a-4afe-8565-541e2c08deb0_27",
+      "errors": [
+        "message 20: 定期 must be translated as 'có kỳ hạn'"
+      ]
+    },
+    {
+      "id": "b3534e92-7b8f-41d2-865c-d9918b14c51f_28",
+      "errors": [
+        "message 17: 活期 must be translated as 'không kỳ hạn'"
+      ]
+    },
+    {
+      "id": "2e467225-ff60-497b-9372-fbbc3c2120e8_15",
+      "errors": [
+        "message 5: 活期 must be translated as 'không kỳ hạn'",
+        "message 5: 定期 must be translated as 'có kỳ hạn'"
+      ]
+    },
+    {
+      "id": "08ef1584-5e02-4485-a414-e5168b620e97_26",
+      "errors": [
+        "message 6: 活期 must be translated as 'không kỳ hạn'",
+        "message 13: 活期 must be translated as 'không kỳ hạn'",
+        "message 19: 定期 must be translated as 'có kỳ hạn'"
+      ]
+    },
+    {
+      "id": "e5e60059-d968-445d-ba06-cf5a35a7a485_26",
+      "errors": [
+        "message 5: 活期 must be translated as 'không kỳ hạn'",
+        "message 21: 活期 must be translated as 'không kỳ hạn'"
+      ]
+    },
+    {
+      "id": "ecf35bde-4805-4db4-b880-4da4406ceb4a_26",
+      "errors": [
+        "message 7: 活期 must be translated as 'không kỳ hạn'",
+        "message 8: 活期 must be translated as 'không kỳ hạn'"
+      ]
+    },
+    {
+      "id": "1a96aef0-bdf8-40b9-bafd-ed1807cefced_24",
+      "errors": [
+        "message 3: 活期 must be translated as 'không kỳ hạn'"
+      ]
+    },
+    {
+      "id": "95cf4e57-87d2-4916-b909-f124c03dd402_20",
+      "errors": [
+        "message 2: 活期 must be translated as 'không kỳ hạn'",
+        "alignment: text: numbers missing from translation: ['500000']"
+      ]
+    },
+    {
+      "id": "f645b99b-40c7-4efa-ac00-8f27b9be31c9_20",
+      "errors": [
+        "message 2: addresses the other party in the third person: anh ấy",
+        "message 5: 活期 must be translated as 'không kỳ hạn'"
+      ]
+    },
+    {
+      "id": "a557b56a-ee38-4477-83db-4836c693afa5_28",
+      "errors": [
+        "message 20: numbers missing from translation: ['200000']"
+      ]
+    },
+    {
+      "id": "0436bb7f-f89f-4698-9025-cf78e946e1a7_26",
+      "errors": [
+        "message 6: numbers missing from translation: ['30']",
+        "message 7: numbers missing from translation: ['30']",
+        "message 12: numbers missing from translation: ['20']"
+      ]
+    },
+    {
+      "id": "599bd1d7-b22f-49f0-92ff-004c26ff7f5c_26",
+      "errors": [
+        "message 8: numbers missing from translation: ['20']",
+        "message 22: numbers missing from translation: ['30', '80']",
+        "message 24: numbers missing from translation: ['10']"
+      ]
+    },
+    {
+      "id": "f7bd81dd-5963-412d-b491-89f4d2e87ad5_28",
+      "errors": [
+        "message 10: numbers missing from translation: ['25', '7']"
+      ]
+    },
+    {
+      "id": "02342c44-83a3-4d28-a4a9-7fc36ac05a56_28",
+      "errors": [
+        "message 8: numbers missing from translation: ['15']"
+      ]
+    },
+    {
+      "id": "c396dd01-d182-4205-bb0f-9ac878c2f4fd_27",
+      "errors": [
+        "message 8: numbers missing from translation: ['10']"
+      ]
+    },
+    {
+      "id": "f71fb2bf-50e7-4967-8dd4-fa060bc46c6c_27",
+      "errors": [
+        "message 8: numbers missing from translation: ['30']",
+        "message 10: numbers missing from translation: ['30']",
+        "message 11: numbers missing from translation: ['3000']",
+        "message 17: currency converted to dollars: đô la"
+      ]
+    },
+    {
+      "id": "c8724c92-376e-4f6a-9aac-01a6d96baadf_23",
+      "errors": [
+        "message 8: currency converted to dollars: đô la",
+        "message 11: currency converted to dollars: đô la"
+      ]
+    },
+    {
+      "id": "fb548a81-2e93-40b1-bf27-43fc1db70191_22",
+      "errors": [
+        "message 10: numbers missing from translation: ['30']"
+      ]
+    },
+    {
+      "id": "7122204c-216d-44e2-ba26-75521ef10180_29",
+      "errors": [
+        "message 13: numbers missing from translation: ['1000']",
+        "message 16: currency converted to Vietnamese đồng: 800 đồng"
+      ]
+    }
+  ],
+  "chinese_leftover_fields": 0,
+  "chinese_leftover_examples": [],
+  "empty_messages": 0,
+  "messages_with_missing_numbers": 19,
+  "messages_with_vnd_currency": 1,
+  "messages_with_dollar_currency": 3,
+  "glossary_terms_in_source": 5461,
+  "glossary_terms_kept": 3413,
+  "glossary_adherence": 0.625,
+  "pronoun_violations": 19,
+  "pronoun_violation_examples": [
+    [
+      "aa04e4d9-b209-4d1d-bca7-bc380d84a753_27",
+      "khách chú xưng tôi"
+    ],
+    [
+      "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+      "khách chú xưng tôi"
+    ],
+    [
+      "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+      "khách chú xưng tôi"
+    ],
+    [
+      "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+      "khách chú xưng tôi"
+    ],
+    [
+      "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+      "khách chú xưng tôi"
+    ],
+    [
+      "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+      "khách chú xưng tôi"
+    ],
+    [
+      "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+      "khách chú xưng tôi"
+    ],
+    [
+      "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+      "khách chú xưng tôi"
+    ],
+    [
+      "deb4ec79-2cb9-4047-b0f5-d213f1573ccc_26",
+      "khách cô xưng tôi"
+    ],
+    [
+      "76145e10-0ec4-4708-b620-671b2fd049bf_18",
+      "khách bác xưng tôi"
+    ]
+  ],
+  "length_ratio_vi_over_zh": {
+    "median": 4.55,
+    "p5": 3.82,
+    "p95": 5.41,
+    "min": 3.17
+  },
+  "missing_ids": []
+}

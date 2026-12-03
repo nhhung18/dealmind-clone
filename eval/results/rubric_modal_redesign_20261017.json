@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-17",
+  "scope": "rubric editor modal presentation and disclosure behavior",
+  "checks": {
+    "frontend_rubric_tests": { "passed": 23, "failed": 0 },
+    "typecheck": "passed",
+    "git_diff_check": "passed",
+    "browser": {
+      "name": "Chrome",
+      "criteria_count": 6,
+      "desktop": { "dialog_width_px": 1092, "horizontal_overflow": false, "footer_visible": true },
+      "mobile": { "viewport_width_px": 390, "viewport_height_px": 844, "horizontal_overflow": false, "footer_visible": true },
+      "source_and_existing_criteria_initially_collapsed": true,
+      "temporary_criterion_stays_open_after_typing_name": true,
+      "temporary_criterion_removed_without_saving": true,
+      "viewport_override_reset": true
+    },
+    "invalid_fields_expand_ancestor_sections": "regression test passed"
+  },
+  "side_effects": { "ai_calls": 0, "rubric_saved": false, "rubric_applied": false },
+  "limits": ["Production build and deployment not performed"],
+  "screenshot": ".tmp/rubric-modal-redesign-20261017.png"
+}

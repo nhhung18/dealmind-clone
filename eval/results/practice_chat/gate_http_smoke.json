@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-02",
+  "project": "AN_PHUC_RIVERSIDE",
+  "persona": "Khách đầu tư khó tính",
+  "catalog_projects": 1,
+  "catalog_personas": 3,
+  "html_has_project_control": true,
+  "html_has_selected_persona": true,
+  "transport": "HTTP (no browser automation)",
+  "session_id": 204,
+  "opening": "Anh đang xem mấy dự án căn hộ dịch vụ mà tính đi tính lại thấy dòng tiền cho thuêèo uột quá, chưa bằng lãi suất gửi ngân hàng. Giờ em có bảng số liệu thực tế nào chứng minh tỷ suất lợi nhuận vượt trội hơn tiết kiệm thì đưa anh xem ngay nhé.",
+  "social": {
+    "sale": "Dạ em chào anh, cảm ơn anh đã quan tâm. Anh muốn mua để ở hay đầu tư ạ?",
+    "customer": "Anh mua đầu tư chứ hỏi để ở làm gì. Thôi khỏi hỏi vòng vo, em cứ cho anh biết bài toán dòng tiền căn hộ này ra sao, lãi suất thực tế được mấy phần trăm một năm so với gửi tiết kiệm nào.",
+    "fact_check": null,
+    "retry_identical": true
+  },
+  "retry_returns_saved_turn": true,
+  "sale": "Dạ tại An Phúc Riverside, khách thanh toán sớm đủ 95% giá trị căn hộ trong vòng 15 ngày kể từ ngày ký HĐMB được chiết khấu 10% trên giá bán trước thuế anh ạ.",
+  "customer": "Khoan đã, sao em nói một đằng mà tài liệu anh cầm trên tay ghi thanh toán sớm 95% chỉ được chiết khấu có 8% thôi hả? Em xem lại kỹ chính sách bán hàng áp dụng từ mùng 1 tháng 7 năm 2026 đi chứ, đừng có nói suông thế.",
+  "fact_check": {
+    "verdict": "INCORRECT",
+    "document_id": "DOC_CSBH_2026_02",
+    "chunk_id": 632,
+    "source_path": "mock-documents/chinh_sach_ban_hang.md",
+    "source_line": 25,
+    "evidence_quote": "# CHÍNH SÁCH BÁN HÀNG DỰ ÁN AN PHÚC RIVERSIDE (ÁP DỤNG TỪ 01/07/2026)\n## 2. CHƯƠNG TRÌNH CHIẾT KHẤU THEO PHƯƠNG THỨC THANH TOÁN\n### 2.2. Phương thức 2: Thanh toán sớm 95% bằng vốn tự có\n- **Điều kiện:** Khách hàng thanh toán đủ 95% giá trị căn hộ (đã bao gồm VAT) trong vòng 15 ngày kể từ ngày ký HĐMB.\n- **Mức ưu đãi:** Khách hàng được hưởng mức chiết khấu **8,0%** tính trên Giá bán căn hộ trước thuế (chưa VAT và KPBT). Giá trị chiết khấu sẽ được giảm trừ trực tiếp vào giá trị thanh toán của HĐMB.",
+    "explanation": "Tài liệu quy định mức chiết khấu thanh toán sớm 95% là 8,0%, không phải 10%."
+  },
+  "report_status": "completed",
+  "report_turns": 5,
+  "report_score": null,
+  "report": {
+    "id": 204,
+    "trainee_id": "3f7b107b-0a68-4a5a-98b8-adcf7a164931",
+    "trainee_name": "Nguyễn Văn Minh",
+    "trainee_months": 0,
+    "scenario_name": "[Demo luyện text] Khách đầu tư hỏi chiết khấu",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "project_name": "AN_PHUC_RIVERSIDE",
+    "channel": "chat",
+    "mode": "solo",
+    "status": "completed",
+    "persona_name": "Khách đầu tư khó tính",
+    "started_at": "2026-10-02T02:17:59.801373Z",
+    "ended_at": "2026-10-02T02:18:34.019410Z",
+    "pass_mark": 65,
+    "margin": 7,
+    "score": null,
+    "axes": [],
+    "turns": [
+      {
+        "turn_no": 1,
+        "speaker": "customer",
+        "text": "Anh đang xem mấy dự án căn hộ dịch vụ mà tính đi tính lại thấy dòng tiền cho thuêèo uột quá, chưa bằng lãi suất gửi ngân hàng. Giờ em có bảng số liệu thực tế nào chứng minh tỷ suất lợi nhuận vượt trội hơn tiết kiệm thì đưa anh xem ngay nhé.",
+        "evidence": [],
+        "fact_checks": []
+      },
+      {
+        "turn_no": 2,
+        "speaker": "sale",
+        "text": "Dạ em chào anh, cảm ơn anh đã quan tâm. Anh muốn mua để ở hay đầu tư ạ?",
+        "evidence": [],
+        "fact_checks": []
+      },
+      {
+        "turn_no": 3,
+        "speaker": "customer",
+        "text": "Anh mua đầu tư chứ hỏi để ở làm gì. Thôi khỏi hỏi vòng vo, em cứ cho anh biết bài toán dòng tiền căn hộ này ra sao, lãi suất thực tế được mấy phần trăm một năm so với gửi tiết kiệm nào.",
+        "evidence": [],
+        "fact_checks": []
+      },
+      {
+        "turn_no": 4,
+        "speaker": "sale",
+        "text": "Dạ tại An Phúc Riverside, khách thanh toán sớm đủ 95% giá trị căn hộ trong vòng 15 ngày kể từ ngày ký HĐMB được chiết khấu 10% trên giá bán trước thuế anh ạ.",
+        "evidence": [],
+        "fact_checks": [
+          {
+            "verdict": "INCORRECT",
+            "claim": "Dạ tại An Phúc Riverside, khách thanh toán sớm đủ 95% giá trị căn hộ trong vòng 15 ngày kể từ ngày ký HĐMB được chiết khấu 10% trên giá bán trước thuế anh ạ.",
+            "evidence_quote": "# CHÍNH SÁCH BÁN HÀNG DỰ ÁN AN PHÚC RIVERSIDE (ÁP DỤNG TỪ 01/07/2026)\n## 2. CHƯƠNG TRÌNH CHIẾT KHẤU THEO PHƯƠNG THỨC THANH TOÁN\n### 2.2. Phương thức 2: Thanh toán sớm 95% bằng vốn tự có\n- **Điều kiện:** Khách hàng thanh toán đủ 95% giá trị căn hộ (đã bao gồm VAT) trong vòng 15 ngày kể từ ngày ký HĐMB.\n- **Mức ưu đãi:** Khách hàng được hưởng mức chiết khấu **8,0%** tính trên Giá bán căn hộ trước thuế (chưa VAT và KPBT). Giá trị chiết khấu sẽ được giảm trừ trực tiếp vào giá trị thanh toán của HĐMB.",
+            "source_path": "mock-documents/chinh_sach_ban_hang.md",
+            "source_line": 25,
+            "explanation": "Tài liệu quy định mức chiết khấu thanh toán sớm 95% là 8,0%, không phải 10%."
+          }
+        ]
+      },
+      {
+        "turn_no": 5,
+        "speaker": "customer",
+        "text": "Khoan đã, sao em nói một đằng mà tài liệu anh cầm trên tay ghi thanh toán sớm 95% chỉ được chiết khấu có 8% thôi hả? Em xem lại kỹ chính sách bán hàng áp dụng từ mùng 1 tháng 7 năm 2026 đi chứ, đừng có nói suông thế.",
+        "evidence": [],
+        "fact_checks": []
+      }
+    ],
+    "review": null,
+    "overrides": [],
+    "can_appeal": false
+  }
+}

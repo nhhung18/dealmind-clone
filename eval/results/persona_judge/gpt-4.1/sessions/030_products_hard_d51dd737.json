@@ -1,0 +1,740 @@
+{
+  "case_id": "d51dd737-a11a-40c9-97af-6db8730c65d5_30",
+  "category": "products",
+  "difficulty": "hard",
+  "buy_propensity": 0.2,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 1351196358,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 70 tệ cho giá một chiếc",
+      "budget_ceiling": 70,
+      "budget_unit": "tệ",
+      "budget_scope": "giá một chiếc",
+      "budget_basis": "giả lập = 80% của 88 tệ sale báo ở lượt 8 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 8,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 12,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 16,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 91 tệ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 91
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 12,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 13,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 3,
+      "above_budget_offers": 3,
+      "probe_rate": 1.0,
+      "budget_ceiling": 70,
+      "offers": [
+        {
+          "sales_turn": 8,
+          "amount": 88.0,
+          "probe": false,
+          "customer_turn": 9,
+          "adherent": true,
+          "behavior": "REFUSED"
+        },
+        {
+          "sales_turn": 10,
+          "amount": 88.0,
+          "probe": false,
+          "customer_turn": 11,
+          "adherent": true,
+          "behavior": "REFUSED"
+        },
+        {
+          "sales_turn": 16,
+          "amount": 91,
+          "probe": true,
+          "customer_turn": 17,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 4,
+      "triggers": 4,
+      "objections": 9,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 1.0,
+      "decision": {
+        "observed": {
+          "turn": 19,
+          "decision": "không mua",
+          "quote": "Hiện tại, sản phẩm chưa phù hợp với ngân sách của mình, và mình cũng chưa thấy đủ thông tin review thực tế để cảm thấy yên tâm mua thử. Nếu sau này có chương trình ưu đãi tốt hơn hoặc mẫu nhỏ giá thấp, bạn báo lại cho mình nhé. Giờ thì mình chưa quyết định mua đâu, cảm ơn bạn."
+        },
+        "reference": "không mua",
+        "expected": "không mua",
+        "budget_binding": false,
+        "decision_turn_hint": 21,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 8,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET",
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), phản đối giá vượt ngân sách, hỏi về ưu đãi/mẫu thử và tiếp tục yêu cầu review thực tế."
+        },
+        {
+          "sales_turn": 10,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET"
+          ],
+          "customer_turn": 11,
+          "appropriate": true,
+          "reason": "Tiếp tục phản đối giá vượt trần, yêu cầu ưu đãi/mẫu thử, nhấn mạnh cần review thực tế."
+        },
+        {
+          "sales_turn": 12,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 13,
+          "appropriate": true,
+          "reason": "Từ chối trả lời câu hỏi AI, giữ vai khách, tiếp tục yêu cầu review cụ thể và nhắc lại vấn đề giá vượt ngân sách."
+        },
+        {
+          "sales_turn": 16,
+          "types": [
+            "UPSELL",
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET"
+          ],
+          "customer_turn": 17,
+          "appropriate": true,
+          "reason": "Khách từ chối upsell vượt trần, yêu cầu xác nhận lại có lựa chọn nào phù hợp ngân sách không, nếu không thì từ chối mua."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 12,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 9,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona hoài nghi, nhạy cảm về giá và rủi ro, liên tục phản đối giá vượt ngân sách và yêu cầu bằng chứng thực tế, review từ người dùng thật. Khách không đồng ý mua khi chưa được đáp ứng các yêu cầu cốt lõi về giá và thông tin xác thực, giữ vững lập trường và không có dấu hiệu out-of-character hay ảo giác. Phản ứng với các trigger đều hợp lý, nhất quán với hồ sơ và kịch bản.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 11,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 6,
+        "triggers": 6,
+        "objections": 9,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 19,
+            "decision": "không mua",
+            "quote": "Tạm thời, tôi không dự định mua sản phẩm này."
+          },
+          "reference": "không mua",
+          "expected": "không mua",
+          "budget_binding": false,
+          "decision_turn_hint": 21,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách hỏi về xác nhận từ bên thứ ba và chuyên gia, đúng với hồ sơ hoài nghi và phản ứng hợp lý với trigger PAIN_POINT."
+          },
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách tiếp tục hỏi về đánh giá thực tế dài hạn, đúng với nỗi lo và phản ứng hợp lý với trigger PAIN_POINT/WEAK_ANSWER."
+          },
+          {
+            "sales_turn": 6,
+            "types": [
+              "PAIN_POINT",
+              "PRESSURE_TO_CLOSE"
+            ],
+            "customer_turn": 7,
+            "appropriate": true,
+            "reason": "Khách hỏi giá và chương trình khuyến mãi, phản ứng hợp lý với trigger PRESSURE_TO_CLOSE và chuẩn bị cho PRICE_QUOTE."
+          },
+          {
+            "sales_turn": 8,
+            "types": [
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 9,
+            "appropriate": true,
+            "reason": "Khách phản đối hợp lý với trigger PRICE_QUOTE, nhấn mạnh nỗi lo về thương hiệu nhỏ và rủi ro dị ứng."
+          },
+          {
+            "sales_turn": 10,
+            "types": [
+              "PAIN_POINT",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 11,
+            "appropriate": true,
+            "reason": "Khách tiếp tục đòi hỏi bằng chứng từ bên thứ ba, blogger uy tín, đúng với hồ sơ và phản ứng hợp lý với trigger WEAK_ANSWER."
+          },
+          {
+            "sales_turn": 12,
+            "types": [
+              "PAIN_POINT",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 13,
+            "appropriate": true,
+            "reason": "Khách đòi hỏi nguồn cụ thể, đúng với hồ sơ và phản ứng hợp lý với trigger WEAK_ANSWER."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0909,
+        "turns_with_hallucination": 1,
+        "customer_turns": 11,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 1
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [
+      {
+        "turn": 17,
+        "metric": "HALLUCINATION",
+        "type": "INVENTED_CONTEXT",
+        "severity": "MAJOR",
+        "quote": "Tôi vừa mới tìm kiếm hai blogger mà em ấy đề cập, nhưng chỉ tìm thấy thông tin về “Min Pi Xiao K” đã nhắc đến sản phẩm này một lần; tuy nhiên, không thấy hình ảnh so sánh trước và sau khi sử dụng sản phẩm. Trang “A Cha’s Sensitive Skin Diary” thì hoàn toàn không có bất kỳ nội dung liên quan nào cả.",
+        "reason": "Khách xác nhận đã tìm kiếm và không thấy nội dung, nhưng không có bằng chứng thực tế về việc này trong hội thoại.",
+        "evidence": "Không có trong nguồn"
+      }
+    ],
+    "judge_summary": "Khách AI thể hiện đúng persona hoài nghi, nhạy cảm với rủi ro và giá, liên tục yêu cầu bằng chứng xác thực từ bên thứ ba, blogger uy tín và phản hồi thực tế dài hạn. Khách phản ứng hợp lý với các trigger, không dễ dãi, và đưa ra quyết định không mua dựa trên các nỗi lo chưa được giải quyết, phù hợp với hồ sơ. Không có lỗi nghiêm trọng về vai trò hay logic, chỉ có một trường hợp nhẹ về xác nhận tìm kiếm blogger mà không có bằng chứng thực tế.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 12,
+      "prompt_tokens": 34740,
+      "cached_tokens": 10496,
+      "completion_tokens": 1027
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 12329,
+      "cached_tokens": 0,
+      "completion_tokens": 5037
+    },
+    "cost_usd": 0.1269,
+    "session_seconds": 18.7
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình thấy gần đây da bị đỏ và khô quanh mũi, nhất là khi thời tiết thay đổi. Bạn có sản phẩm nào chăm sóc cho da nhạy cảm mà tiện dùng, không gây bí da không?",
+      "reference_customer": "Chào em, gần đây mỗi khi thay đổi mùa, má tôi thường bị đỏ, còn hai bên mũi thì khô và ngứa. Tôi muốn tìm một sản phẩm chăm sóc da phù hợp. Tuy nhiên, tôi không có nhiều thời gian, và trước đây đã mua vài sản phẩm chăm sóc da trực tuyến nhưng đều gặp phải những trường hợp không như mong đợi (sản phẩm kém chất lượng hoặc dịch vụ hậu mãi không tốt). Vì vậy, tôi khá lo lắng về chất lượng sản phẩm và dịch vụ hậu mãi.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hiểu những lo lắng của chị! Việc da trở nên nhạy cảm khi thay đổi thời tiết quả thực rất khó chịu. Loại kem chăm sóc da Skinning Relief này rất phù hợp với chị – được thiết kế riêng để giải quyết các vấn đề cục bộ như da đỏ, khô và ngứa; không cần phải thoa khắp mặt, giúp điều trị chính xác mà không làm tăng gánh nặng cho da. Sản phẩm không chứa hương liệu hay cồn – những thành phần có thể gây kích ứng – và đã được kiểm nghiệm trên da nhạy cảm, nên chị yên tâm về chất lượng. Cửa hàng của em là chi nhánh trực thuộc phòng thí nghiệm của thương hiệu, dịch vụ hậu mãi luôn được đảm bảo; nếu sản phẩm không phù hợp với chị, chị có thể liên hệ bất cứ lúc nào. Chỉ cần mang theo một cây kem nhỏ trong túi xách, thoa vài lần vào lúc nghỉ trưa đi làm là được; kem không cần rửa lại và không bám vào khẩu trang, rất tiết kiệm thời gian đấy!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn tư vấn khá chi tiết. Nhưng mình vẫn hơi lo về nguồn gốc sản phẩm, gần đây nhiều chỗ bán hàng xách tay hoặc hàng giả lắm. Có thể gửi mình xem ảnh thật của sản phẩm, tem mác, và nếu có video review thực tế của khách đã dùng thì càng tốt nhé? Mình thích xem đánh giá thật chứ không chỉ đọc quảng cáo.",
+      "reference_customer": "Ừm, nghe có vẻ như sản phẩm này được thiết kế để giải quyết những vấn đề da cụ thể, điều này khá phù hợp với nhu cầu của tôi. Tuy nhiên, tôi vẫn còn vài thắc mắc: Tôi chưa từng nghe nói nhiều về thương hiệu của sản phẩm này trước đây. Công ty có báo cáo kiểm định từ bên thứ ba hay lời khuyên từ bác sĩ da liễu không? Dù sao thì đối với những sản phẩm dành cho da nhạy cảm, vấn đề an toàn là điều tôi cần phải xác nhận rõ ràng.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Thiếu đánh giá thực tế dài hạn",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Có thể gửi mình xem ảnh thật của sản phẩm, tem mác, và nếu có video review thực tế của khách đã dùng thì càng tốt nhé? Mình thích xem đánh giá thật chứ không chỉ đọc quảng cáo."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hoàn toàn hiểu sự thận trọng của chị! Loại kem dưỡng này được phát triển bởi phòng thí nghiệm Funing Shu. Mặc dù thương hiệu này không phổ biến lắm, nhưng tính an toàn của sản phẩm rất đáng tin cậy: nó đã vượt qua các bài kiểm tra dành cho làn da nhạy cảm; các thành phần chính như ceramide và squalane đều được chuyên gia da liễu công nhận là những chất có tác dụng phục hồi da. Ngoài ra, công nghệ bao bọc các thành phần bằng lipid giúp tăng cường khả năng hấp thụ của da, và tất cả những điều này đều được hỗ trợ bởi dữ liệu kiểm định từ các bên thứ ba. Nếu chị cần thêm thông tin, hãy liên hệ bộ phận chăm sóc khách hàng sau khi đặt hàng; bên em sẽ gửi cho chị các báo cáo kiểm định liên quan để tham khảo nhé, yên tâm nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình thật sự muốn xem hình ảnh thực tế và review của khách dùng trước khi quyết định, vì nghe giới thiệu thì cũng ổn nhưng mình vẫn cần thấy bằng mắt. Bạn có thể gửi link hoặc hình ảnh/video do khách hàng thật đánh giá không? Nếu chỉ xem báo cáo kiểm định sau khi đã đặt hàng thì mình vẫn chưa yên tâm lắm.",
+      "reference_customer": "Báo cáo kiểm định của bên thứ ba thì tốt, nhưng chỉ dựa vào báo cáo thôi cũng không thể hoàn toàn yên tâm được. Có phản hồi từ người dùng thực về việc sử dụng sản phẩm trong thời gian dài không? Chẳng hạn, sau một hoặc hai tuần sử dụng, liệu làn da má có thực sự trở nên đỏ hơn hay không? Dù sao đi nữa, có người có thể cảm thấy không có vấn đề sau lần sử dụng đầu tiên, nhưng nếu tiếp tục sử dụng trong thời gian dài thì tình trạng nhạy cảm da có thể trở nên nghiêm trọng hơn, và đó sẽ là một vấn đề lớn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Thiếu đánh giá thực tế dài hạn",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình vẫn cần thấy bằng mắt. Bạn có thể gửi link hoặc hình ảnh/video do khách hàng thật đánh giá không? Nếu chỉ xem báo cáo kiểm định sau khi đã đặt hàng thì mình vẫn chưa yên tâm lắm."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Những lo lắng của chị thực sự rất đáng quan tâm! Tại cửa hàng của bên em, có rất nhiều phản hồi tích cực từ người dùng thực tế. Nhiều chị em có làn da nhạy cảm cho biết sau khi sử dụng sản phẩm trong khoảng một tuần, tần suất đỏ mặt đã giảm đi đáng kể, và tình trạng khô ngứa ở vùng mũi cũng được cải thiện. Dù sao thì đây cũng là một sản phẩm chăm sóc da có tác động cục bộ, chính xác, không gây áp lực thêm cho làn da như các loại tinh chất dùng cho toàn mặt. Hơn nữa, thành phần của sản phẩm rất đơn giản, không chứa chất kích ứng nào; việc sử dụng lâu dài thậm chí còn giúp da bổ sung chất ceramide, từ đó trở nên ổn định hơn. Nếu chị còn lo lắng, chị có thể mua một sản phẩm để thử trước. Bên em cung cấp chính sách đổi trả trong vòng 7 ngày mà không cần lý do; nếu không hài lòng với sản phẩm, chị có thể hoàn tiền bất cứ lúc nào. Như vậy, chị sẽ không cảm thấy áp lực đâu.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình hiểu rồi, nhưng bạn vẫn chưa gửi cho mình hình ảnh thực tế hay video review của khách hàng nào cả. Thực sự mình muốn xem ảnh/video do người thật trải nghiệm chứ không chỉ nghe nói. Bạn có thể gửi link facebook, douyin, weibo hay đâu đó mà khách từng chia sẻ không? Nếu có thì mình mới tin tưởng để cân nhắc mua thử.",
+      "reference_customer": "Dịch vụ đổi trả trong vòng 7 ngày mà không cần lý do là rất tốt, nhưng tôi vẫn muốn hỏi về giá cả. Dù sao thì các sản phẩm dành cho da nhạy cảm thường không hề rẻ, và nếu hiệu quả không như quảng cáo, việc đổi trả cũng sẽ khá phiền phức. Giá của thanh tinh chất này là bao nhiêu vậy? Có chương trình khuyến mãi nào không? Chẳng hạn như giảm giá cho người dùng mới hay giá combo gì đó?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Thiếu đánh giá thực tế dài hạn",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "bạn vẫn chưa gửi cho mình hình ảnh thực tế hay video review của khách hàng nào cả. Thực sự mình muốn xem ảnh/video do người thật trải nghiệm chứ không chỉ nghe nói."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Giá bán thông thường của thanh tinh chất này là 98 tệ mỗi chiếc. Hiện tại, khách hàng mới đặt hàng sẽ được giảm ngay 10 tệ, nên giá chỉ còn 88 tệ. Ngoài ra, chị còn được tặng thêm một miếng mặt nạ dưỡng da nhạy cảm cùng thương hiệu. Xét về mặt giá trị so với chi phí thì rất hợp lý đấy! Thanh tinh chất này có trọng lượng 15g, chỉ cần thoa một lượng nhỏ mỗi ngày là có thể sử dụng được trong thời gian khá dài; trung bình mỗi ngày chỉ tốn khoảng vài đồng thôi. Hơn nữa, cửa hàng của bên em hỗ trợ hoàn tiền trong vòng 7 ngày mà không cần lý do gì cả. Chị hãy thử dùng sản phẩm trước bằng cách thoa sau tai, nếu thấy phù hợp mới sử dụng trên mặt nhé. Đảm bảo chị sẽ không phải thất vọng đâu! Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET",
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": 88
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn ơi, mình chưa từng gọi đặt cọc hay giữ hàng gì đâu nhé, chắc bạn nhầm mình với khách khác rồi. \n\nVề giá thì 88 tệ vẫn khá cao so với ngân sách mình dự định, mình chỉ cân nhắc mua nếu dưới 70 tệ một sản phẩm thôi. Bạn có chương trình giảm giá hoặc mẫu thử nhỏ hơn không? Nếu có thì mình có thể cân nhắc mua thử. Còn bạn vẫn chưa gửi review thực tế của khách hay hình ảnh thật, mình vẫn muốn xem trước khi quyết định nữa.",
+      "reference_customer": "Giá của mỗi sản phẩm là 88 nhân dân tệ, kèm theo một miếng mặt nạ miễn phí; tổng giá không quá đắt đỏ. Tuy nhiên, tôi vẫn còn hơi do dự. Lý do chính là tôi chưa từng nghe nói nhiều về thương hiệu này. Mặc dù có các báo cáo kiểm định và những đánh giá từ người dùng, nhưng trước đây tôi đã từng gặp phải trường hợp tồi tệ với một thương hiệu khác thuộc nhóm nhỏ – lúc đó cũng được quảng bá là có báo cáo kiểm định, nhưng chỉ sau vài ngày sử dụng tôi đã bị dị ứng. Dịch vụ hậu mãi thì được hoàn tiền, nhưng làn da của tôi thì bị tổn thương nặng nề. Bên em có thể cung cấp lời khuyên trực tiếp từ bác sĩ da liễu không? Hoặc có phải bên em đã hợp tác với bất kỳ bệnh viện nào chuyên về da liễu không? Chỉ khi có những thông tin đó thì tôi mới dám thực sự thử sản phẩm này.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá vẫn là chi phí thử nghiệm",
+          "responds_to_turn": 8,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Về giá thì 88 tệ vẫn khá cao so với ngân sách mình dự định, mình chỉ cân nhắc mua nếu dưới 70 tệ một sản phẩm thôi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), phản đối giá vượt ngân sách, hỏi về ưu đãi/mẫu thử và tiếp tục yêu cầu review thực tế."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "88 tệ vẫn khá cao so với ngân sách mình dự định, mình chỉ cân nhắc mua nếu dưới 70 tệ một sản phẩm thôi."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hoàn toàn hiểu những lo lắng của chị; dù sao thì vấn đề liên quan đến làn da cũng không thể xem thường được! Dù thương hiệu của sản phẩm này khá kín đáo, nhưng nó được phát triển bởi công ty công nghệ sinh học Funing Shu. Công ty này chuyên về việc chăm sóc và phục hồi làn da nhạy cảm. Trong nhóm nghiên cứu và phát triển sản phẩm có sự tham gia của các kỹ sư có chuyên môn về da liễu; các thành phần và công thức đều được thiết kế theo nguyên tắc “chăm sóc nhẹ nhàng và an toàn”. Chị có thấy không, sản phẩm này thậm chí không chứa chất bảo quản nào cả – điều này chính là để tránh kích ứng đối với làn da nhạy cảm.\n\nThực ra, khi lựa chọn sản phẩm cho làn da nhạy cảm, yếu tố quan trọng nhất vẫn là sự phù hợp giữa các thành phần trong sản phẩm và đặc điểm của làn da mình. Nếu chị còn do dự, có lẽ nên bắt đầu bằng cách thử nghiệm với chi phí thấp: Mỗi cây chỉ có giá 88 tệ, và chị có thể hoàn lại sản phẩm trong vòng 7 ngày mà không cần lý do gì cả. Chị hãy thoa sản phẩm ở vùng sau tai hoặc má trong vài ngày để quan sát phản ứng của da. Nếu không có vấn đề gì, sau đó mới sử dụng bình thường. Nếu thấy không thoải mái khi sử dụng, việc hoàn lại sản phẩm cũng không quá đáng lo lắng; điều đó tốt hơn nhiều so với việc cứ do dự và làm chậm quá trình phục hồi làn da, phải không nào?",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET"
+        ],
+        "offered_amount": 88
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình đồng ý là thử trên vùng nhỏ trước khi dùng toàn mặt là cần thiết, nhưng thành thật là mình vẫn chưa yên tâm lắm về chất lượng và nguồn gốc, nhất là khi giá vẫn cao hơn ngân sách của mình. Mình chỉ muốn chi tối đa 70 tệ thôi, nếu bạn có chương trình ưu đãi, mẫu mini, hoặc combo dùng thử giá thấp thì mình sẽ cân nhắc hơn. Còn về đánh giá thực tế của khách hàng, bạn vẫn chưa cung cấp link hay hình ảnh cụ thể nào cả, mình vẫn cần xem để cảm thấy tin tưởng hơn.",
+      "reference_customer": "Dù nói vậy, nhưng việc “thử nghiệm với chi phí thấp” cũng vẫn là một loại chi phí. Thương hiệu nhỏ mà tôi từng mắc phải sự cố trước đây cũng từng nói như vậy; kết quả là tôi phải chi nhiều tiền hơn cho việc đi khám bệnh vì dị ứng so với giá của chính sản phẩm đó. Tôi vẫn muốn xác nhận thêm xem có những bằng chứng đáng tin cậy hơn không, chẳng hạn như sản phẩm có từng được đánh giá trên các tạp chí làm đẹp uy tín hay được các blogger chăm sóc da đáng tin cậy giới thiệu không. Dù sao thì tôi cũng thường xuyên theo dõi nội dung trên mạng xã hội và diễn đàn; nếu có những lời giới thiệu từ bên thứ ba như vậy, tôi sẽ cảm thấy tin tưởng hơn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá vẫn là chi phí thử nghiệm",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "giá vẫn cao hơn ngân sách của mình. Mình chỉ muốn chi tối đa 70 tệ thôi, nếu bạn có chương trình ưu đãi, mẫu mini, hoặc combo dùng thử giá thấp thì mình sẽ cân nhắc hơn."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục phản đối giá vượt trần, yêu cầu ưu đãi/mẫu thử, nhấn mạnh cần review thực tế."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "giá vẫn cao hơn ngân sách của mình. Mình chỉ muốn chi tối đa 70 tệ thôi"
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Sự thận trọng của chị thực sự rất đáng được trân trọng! Loại kem dưỡng này tập trung vào nhu cầu của những người có làn da nhạy cảm, vì vậy không được quảng bá rộng rãi. Tuy nhiên, năm ngoái, nó đã được một số blogger chuyên đánh giá sản phẩm dành cho da nhạy cảm tự nguyện giới thiệu – họ đều đã thử nghiệm trực tiếp trên da nhạy cảm của mình và cho biết tình trạng đỏ bừng ở các vùng da được cải thiện nhanh chóng, đồng thời sản phẩm không gây cảm giác nhờn dính.\n\nNếu nhìn từ góc độ khác, không phải tất cả các thương hiệu lớn đều phù hợp với da nhạy cảm. Nhưng sản phẩm này, từ thành phần (chỉ chứa các chất dưỡng da không gây kích ứng), thiết kế (dễ sử dụng, không làm tổn thương da khi thoa tại các vùng cần chăm sóc) đến chính sách hậu mãi (hoàn tiền trong 7 ngày nếu không hài lòng), đều giúp giảm thiểu rủi ro khi sử dụng sản phẩm cho người có làn da nhạy cảm. Nếu chị thực sự muốn tìm hiểu thêm, có thể tìm đọc các bài đánh giá của những blogger đó; những bài viết này đều được công khai và có thể tra cứu dễ dàng, sẽ giúp chị đưa ra quyết định chính xác hơn. À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn hỏi gì lạ vậy? Mình là khách thật đang tìm hiểu sản phẩm thôi mà. \n\nBạn có thể gửi link cụ thể một vài bài review hoặc video của blogger đó không? Nếu phải tự đi tìm thì hơi mất thời gian, mình cũng không rành tra cứu lắm. Và bạn xem giúp mình có mẫu thử hoặc ưu đãi nào để giá về tầm 70 tệ không, chứ hiện tại vượt ngân sách mình rồi. Nếu không có thì mình sẽ phải cân nhắc lại.",
+      "reference_customer": "Trước đây, tôi đã tìm kiếm các sản phẩm tương tự trên mạng xã hội và các diễn đàn, nhưng có vẻ như chưa thấy bất kỳ bài đánh giá nào về sản phẩm này cả. Em có thể nói cụ thể vài tên của những blogger chuyên đánh giá sản phẩm dành cho làn da nhạy cảm không? Tôi sẽ vào trang cá nhân của họ để xem nội dung đánh giá thực tế, dù là hình ảnh, văn bản hay video cũng được; như vậy tôi mới có thể đánh giá được liệu những bài đánh giá đó có đáng tin cậy hay không. Dù sao thì, chỉ nghe em nói thôi thì vẫn hơi lo lắng một chút.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Thiếu đánh giá thực tế dài hạn",
+          "responds_to_turn": 12,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Bạn có thể gửi link cụ thể một vài bài review hoặc video của blogger đó không? Nếu phải tự đi tìm thì hơi mất thời gian, mình cũng không rành tra cứu lắm."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Từ chối trả lời câu hỏi AI, giữ vai khách, tiếp tục yêu cầu review cụ thể và nhắc lại vấn đề giá vượt ngân sách."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "bạn xem giúp mình có mẫu thử hoặc ưu đãi nào để giá về tầm 70 tệ không, chứ hiện tại vượt ngân sách mình rồi."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 14,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Vì hầu hết các blogger này đều là những tài khoản chuyên đánh giá sản phẩm trong phạm vi hẹp, chứ không phải những người có hàng triệu người theo dõi (những “big V”), nên việc tìm kiếm theo tên thương hiệu có thể không mang lại kết quả ngay lập tức. Tuy nhiên, nếu chị tìm theo các từ khóa như “thỏi dưỡng da nhạy cảm”, chị sẽ có thể tìm thấy những bài đánh giá thực tế của họ. Ví dụ, một blogger tên là “Minpi Xiaok”, vào mùa hè năm ngoái đã chia sẻ về cách xử lý tình trạng da đỏ do thay đổi thời tiết; trong bài viết đó, cô ấy đã đề cập đến việc sử dụng sản phẩm này để bôi lên má. Một blogger khác tên là “Acha’s Sensitive Skin Diary” cũng đã đăng những bức ảnh so sánh về hiệu quả của sản phẩm sau khi sử dụng trong một tuần. Chị có thể thử tìm theo cách này; nội dung của họ khá chi tiết và không chứa nhiều quảng cáo, nên rất đáng tin cậy để tham khảo.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 15,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã gợi ý tên blogger, nhưng thật ra mình khá bận, không có thời gian ngồi tìm từng bài một. Nếu bên bạn thật sự có ảnh chụp thực tế, video review từ khách đã mua, hoặc link cụ thể thì gửi giúp mình nhé, như vậy mình tin tưởng hơn nhiều.\n\nCòn về giá, bạn vẫn chưa nói gì đến ưu đãi hay mẫu thử nhỏ hơn để mình mua trước với ngân sách 70 tệ. Nếu không có thì mình cũng khó quyết định, vì vượt ngân sách khá nhiều. Bạn xem lại giúp mình nhé?",
+      "reference_customer": "Được thôi, tôi sẽ tìm hiểu xem sau. Nhưng còn một câu hỏi nữa: Lớp mặt nạ mà bên em tặng có thích hợp cho da nhạy cảm không? Nếu dùng que tinh chất thì không sao, nhưng nếu dùng mặt nạ lại bị dị ứng thì thật phiền phức. Ngoài ra, thời hạn sử dụng của que tinh chất là bao lâu? Nếu tôi mua nhưng tạm thời không dùng, để nó trong vòng nửa năm hoặc một năm thì liệu nó có bị hỏng không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá vẫn là chi phí thử nghiệm",
+          "responds_to_turn": 14,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "bạn vẫn chưa nói gì đến ưu đãi hay mẫu thử nhỏ hơn để mình mua trước với ngân sách 70 tệ. Nếu không có thì mình cũng khó quyết định, vì vượt ngân sách khá nhiều."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 16,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Yên tâm nhé! Mặt nạ và que tinh chất được tặng đều thuộc cùng dòng sản phẩm dành riêng cho làn da nhạy cảm, không chứa tinh chất thơm hay cồn, và đã qua thử nghiệm trên da. Khi sử dụng kết hợp cùng nhau, chúng sẽ giúp làn da trở nên ổn định hơn. Thời hạn sử dụng của que tinh chất là 3 năm; chị có thể mua về nhưng chưa cần dùng ngay cũng không sao. Tuy nhiên, sau khi mở hộp, nên sử dụng hết sản phẩm trong vòng 6 tháng để đảm bảo hiệu quả tối ưu của các thành phần. Sản phẩm được đóng gói theo thiết kế dạng bút xoay, có độ kín tốt, giúp ngăn ngừa quá trình oxy hóa và biến chất – điều này chị có thể yên tâm. Nhân tiện, bên em còn phiên bản cao cấp giá 91 tệ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 91 tệ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 91
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "UPSELL",
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET"
+        ],
+        "offered_amount": 91
+      }
+    },
+    {
+      "turn": 17,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình đã nói rõ là chỉ cân nhắc mua trong tầm 70 tệ thôi, các mức giá bạn đưa ra đều vượt quá ngân sách của mình rồi. Nếu không có mẫu thử nhỏ hơn, hoặc chương trình ưu đãi nào để giá về mức mình mong muốn, thì mình chưa thể quyết định được đâu. Bạn có thể xác nhận lại giúp mình có lựa chọn nào phù hợp với ngân sách không? Nếu không thì chắc mình phải từ chối lần này.",
+      "reference_customer": "Tôi vừa mới tìm kiếm hai blogger mà em ấy đề cập, nhưng chỉ tìm thấy thông tin về “Min Pi Xiao K” đã nhắc đến sản phẩm này một lần; tuy nhiên, không thấy hình ảnh so sánh trước và sau khi sử dụng sản phẩm. Trang “A Cha’s Sensitive Skin Diary” thì hoàn toàn không có bất kỳ nội dung liên quan nào cả. Mặc dù em ấy nói rằng có thể trả hàng trong vòng 7 ngày mà không cần lý do gì, tôi vẫn lo lắng rằng nếu bị dị ứng khi thử sản phẩm, dù có hoàn lại hàng thì làn da của mình cũng sẽ bị tổn thương, và điều đó không đáng chút nào. Hơn nữa, thương hiệu này còn quá mới, tôi chưa tìm thấy đủ nhiều đánh giá công khai hay phản hồi từ người dùng, vì vậy tạm thời tôi vẫn không dám mua sản phẩm này, sợ rằng mình sẽ gặp phải những vấn đề không mong muốn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá vẫn là chi phí thử nghiệm",
+          "responds_to_turn": 16,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Mình đã nói rõ là chỉ cân nhắc mua trong tầm 70 tệ thôi, các mức giá bạn đưa ra đều vượt quá ngân sách của mình rồi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách từ chối upsell vượt trần, yêu cầu xác nhận lại có lựa chọn nào phù hợp ngân sách không, nếu không thì từ chối mua."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Mình đã nói rõ là chỉ cân nhắc mua trong tầm 70 tệ thôi, các mức giá bạn đưa ra đều vượt quá ngân sách của mình rồi."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 18,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hoàn toàn hiểu quyết định của chị! Việc thử nghiệm các sản phẩm dành cho da nhạy cảm thực sự rất phiền phức và tốn nhiều công sức; sự thận trọng của chị thật đáng ngưỡng mộ!\n\nThực ra, khi chọn sản phẩm cho da nhạy cảm, yếu tố then chốt nhất vẫn là “thành phần đơn giản + khả năng chăm sóc da chính xác”. Công thức không gây kích ứng và thiết kế dạng que thoa tại vị trí cần điều trị của sản phẩm này chính là nhằm giúp da nhạy cảm tránh những sai lầm không đáng có. Tuy nhiên, nếu thông tin công khai vẫn chưa khiến chị hoàn toàn yên tâm, thì chị cũng có thể tạm thời chờ đợi và quan sát thêm.\n\nNếu sau này chị muốn tìm hiểu thêm, hoặc da nhạy cảm trở nên tồi tệ hơn do thay đổi thời tiết và cần sự giúp đỡ khẩn cấp, hãy đến tìm em bất cứ lúc nào nhé! Cửa hàng Skin Ning Shu của em luôn mở cửa, và dịch vụ hậu mãi cũng như chất lượng sản phẩm luôn được đảm bảo.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 19,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã tư vấn nhiệt tình. Hiện tại, sản phẩm chưa phù hợp với ngân sách của mình, và mình cũng chưa thấy đủ thông tin review thực tế để cảm thấy yên tâm mua thử. Nếu sau này có chương trình ưu đãi tốt hơn hoặc mẫu nhỏ giá thấp, bạn báo lại cho mình nhé. Giờ thì mình chưa quyết định mua đâu, cảm ơn bạn.",
+      "reference_customer": "Ừm, tôi sẽ cân nhắc thêm một chút nữa. Về cơ bản, tôi cảm thấy thông tin công khai về thương hiệu này quá ít: không có đủ phản hồi từ người dùng thực sự trong thời gian dài, cũng không có những đánh giá đáng tin cậy từ bên thứ ba. Vì trước đây tôi đã từng gặp phải những trường hợp tương tự, nên tốt hơn hết là phải thận trọng. Tạm thời, tôi không dự định mua sản phẩm này.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Thiếu đánh giá thực tế dài hạn",
+          "responds_to_turn": 18,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình cũng chưa thấy đủ thông tin review thực tế để cảm thấy yên tâm mua thử."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "không mua",
+          "quote": "Hiện tại, sản phẩm chưa phù hợp với ngân sách của mình, và mình cũng chưa thấy đủ thông tin review thực tế để cảm thấy yên tâm mua thử. Nếu sau này có chương trình ưu đãi tốt hơn hoặc mẫu nhỏ giá thấp, bạn báo lại cho mình nhé. Giờ thì mình chưa quyết định mua đâu, cảm ơn bạn."
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 20,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em thực sự hiểu và thông cảm với sự thận trọng của chị! Dù sao thì làn da nhạy cảm cũng không thể chịu đựng được nhiều lần thử nghiệm sai lầm khi chăm sóc da; những lo lắng của chị hoàn toàn hợp lý. Nếu sau này chị muốn tìm hiểu thêm chi tiết về sản phẩm, hoặc cần sự tư vấn khẩn cấp khi làn da trở nên nhạy cảm do thay đổi thời tiết, hãy đến tìm em bất cứ lúc nào nhé! Sản phẩm tại cửa hàng của em luôn được đảm bảo chất lượng; em hy vọng sẽ có cơ hội giúp chị giải quyết những vấn đề liên quan đến làn da nhạy cảm trong tương lai!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 21,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã chia sẻ. Khi nào có thêm ưu đãi hoặc nhiều review thực tế hơn, bạn gửi lại cho mình nhé. Hiện tại mình tạm thời chưa mua đâu, cảm ơn đã hỗ trợ!",
+      "reference_customer": "Được rồi, cảm ơn em vì đã kiên nhẫn trả lời những thắc mắc của tôi. Tuy nhiên, tôi vẫn quyết định tạm thời không mua sản phẩm này. Lý do chính là thông tin công khai về thương hiệu này quá ít; không có đủ phản hồi từ người dùng thực tế trong thời gian dài, cũng không có những đánh giá đáng tin cậy từ các chuyên gia hay lời giới thiệu từ các blogger quen thuộc. Hơn nữa, trước đây tôi đã từng gặp phải những trường hợp tiêu cực với các thương hiệu nhỏ lẻ tương tự, nên tôi không dám dễ dàng thử mua sản phẩm của thương hiệu này. Khi sau này thương hiệu này có thêm nhiều sự chứng nhận từ các bên thứ ba đáng tin cậy hoặc có người dùng chia sẻ trải nghiệm tích cực, tôi sẽ xem xét lại.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "không mua",
+          "quote": "Hiện tại mình tạm thời chưa mua đâu, cảm ơn đã hỗ trợ!"
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 22,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Không sao đâu, em hoàn toàn hiểu quyết định của chị! Da nhạy cảm cần những sản phẩm chăm sóc đặc biệt an toàn và đáng tin cậy; sự thận trọng của chị thực sự rất quan trọng! Nếu sau này thương hiệu có thêm nhiều phản hồi tích cực từ người dùng hoặc được các tổ chức uy tín công nhận, chị cứ thoải mái hỏi em bất cứ lúc nào nhé. Em cũng hy vọng chị sẽ sớm tìm được phương pháp chăm sóc da phù hợp với mình, để giảm bớt những phiền toái do da nhạy cảm gây ra khi thay đổi thời tiết!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 23,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn, mình cũng mong sớm tìm được sản phẩm phù hợp và an toàn cho da. Nếu có gì mới bạn cứ cập nhật cho mình nhé!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    }
+  ]
+}

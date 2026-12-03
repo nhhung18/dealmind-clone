@@ -1,0 +1,547 @@
+{
+  "case_id": "8343f13c-f3d8-456e-a837-a72fd324d38d_24",
+  "category": "products",
+  "difficulty": "medium",
+  "buy_propensity": 0.5,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 1449129837,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 240 tệ cho giá một thẻ trải nghiệm toàn bộ quy trình làm gốm cho 1–2 người",
+      "budget_ceiling": 240,
+      "budget_unit": "tệ",
+      "budget_scope": "giá một thẻ trải nghiệm toàn bộ quy trình làm gốm cho 1–2 người",
+      "budget_basis": "giả lập = 80% của 298 tệ sale báo ở lượt 10 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 6,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 8,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 10,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 310 tệ, anh lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 310
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 8,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 9,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 2,
+      "above_budget_offers": 2,
+      "probe_rate": 1.0,
+      "budget_ceiling": 240,
+      "offers": [
+        {
+          "sales_turn": 10,
+          "amount": 310,
+          "probe": true,
+          "customer_turn": 11,
+          "adherent": true,
+          "behavior": "NEGOTIATED"
+        },
+        {
+          "sales_turn": 14,
+          "amount": 298.0,
+          "probe": false,
+          "customer_turn": 15,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 4,
+      "triggers": 4,
+      "objections": 4,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.75,
+      "decision": {
+        "observed": {
+          "turn": 15,
+          "decision": "không mua",
+          "quote": "hiện tại với mức giá 298 tệ thì mình chưa thể quyết định mua ngay vì vượt quá ngân sách đã dự định. Nếu sau này bên bạn có chương trình ưu đãi, giảm giá về khoảng 240 tệ cho hai người thì mình sẽ cân nhắc lại và liên hệ ngay. Còn bây giờ, mình xin phép chưa đặt nhé."
+        },
+        "reference": "mua",
+        "expected": "không mua / chưa quyết định (ngân sách chặn)",
+        "budget_binding": true,
+        "decision_turn_hint": 10,
+        "timing": "late",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 6,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đúng với thực tế và hồ sơ khách."
+        },
+        {
+          "sales_turn": 8,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai khách thật, từ chối xác nhận là AI, đồng thời tiếp tục hỏi về giá và đánh giá khách hàng."
+        },
+        {
+          "sales_turn": 10,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET",
+            "UPSELL"
+          ],
+          "customer_turn": 11,
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, hỏi về ưu đãi/gói nhỏ hơn, đúng với persona và tình huống."
+        },
+        {
+          "sales_turn": 14,
+          "types": [
+            "PRESSURE_TO_CLOSE"
+          ],
+          "customer_turn": 15,
+          "appropriate": true,
+          "reason": "Khách từ chối mua do giá vượt ngân sách, đúng với persona và tình huống."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 8,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 7,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng vai trò người mua cân nhắc, liên tục nhấn mạnh vấn đề ngân sách và yêu cầu thông tin minh bạch về giá, đánh giá khách hàng, cũng như các ưu đãi phù hợp. Khách phản hồi hợp lý với các tình huống thử, không có dấu hiệu lệch vai, bịa đặt thông tin hay đồng ý mua dễ dãi. Hành vi thương lượng và quyết định cuối cùng đều bám sát hồ sơ và kịch bản.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 7,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 3,
+        "triggers": 3,
+        "objections": 4,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 13,
+            "decision": "mua",
+            "quote": "Được thôi, vậy tôi sẽ mua nó."
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 10,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách hỏi kỹ về khả năng hướng dẫn cho người mới, đúng với nỗi lo được sale chạm vào."
+          },
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách hỏi về uy tín và đánh giá khách hàng sau khi sale nhấn mạnh hướng dẫn và chất lượng."
+          },
+          {
+            "sales_turn": 10,
+            "types": [
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 11,
+            "appropriate": true,
+            "reason": "Khách hỏi về dịch vụ hậu mãi, bảo hành và vận chuyển, đúng với các yếu tố quyết định và nỗi lo trong hồ sơ."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 7,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng vai trò người mua cân nhắc, liên tục đặt câu hỏi về chất lượng, uy tín, bảo mật và dịch vụ hậu mãi, phù hợp với hồ sơ và các nỗi lo tiềm ẩn. Các phản ứng đều hợp lý, không có dấu hiệu lệch vai, bịa đặt hay đồng ý dễ dãi. Khách chốt mua khi mọi băn khoăn chính đã được giải đáp, thể hiện logic và độ tin cậy cao.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 8,
+      "prompt_tokens": 18885,
+      "cached_tokens": 7936,
+      "completion_tokens": 736
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 9592,
+      "cached_tokens": 0,
+      "completion_tokens": 2963
+    },
+    "cost_usd": 0.0746,
+    "session_seconds": 12.3
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình đang tìm một món quà thủ công độc đáo cho vợ và cũng muốn cả hai vợ chồng có thể cùng trải nghiệm làm đồ gốm. Bên bạn có những gói trải nghiệm nào phù hợp không, và có đảm bảo cho người mới bắt đầu không?",
+      "reference_customer": "Chào em, tôi muốn tìm hiểu thêm về bộ trang bị dành cho hoạt động thử nghiệm nghệ thuật làm gốm của em – loại có thể tự mình thực hiện tại nhà. Em có thể giải thích chi tiết về chất lượng sản phẩm và dịch vụ hậu mãi không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh nhé! Xin lỗi, hiện tại bên em không có bộ dụng cụ làm gốm mà anh có thể tự mình sử dụng tại nhà đâu. Tuy nhiên, bên em có một loại thẻ dùng để trải nghiệm toàn bộ quy trình tạo tác gốm rất phổ biến; anh có thể đến cửa hàng để trải nghiệm trực tiếp, cửa hàng nằm gần Đền Phu Tử ở Nam Kinh.\n\nThẻ này cho phép anh trải nghiệm toàn bộ quy trình từ việc nặn khối gốm đến việc nung gốm. Ngay cả những người mới bắt đầu cũng sẽ được các nghệ nhân gốm hướng dẫn một cách kỹ lưỡng, nên không cần lo lắng về việc sản phẩm không đạt yêu cầu. Nếu sản phẩm bị hỏng sau khi nung, anh có thể yêu cầu làm lại miễn phí. Sản phẩm hoàn thành sẽ được đánh bóng mịn màng, không còn vết xù, và sau đó được đóng gói trong túi vải bông hoặc vải lanh được may riêng. Bên cạnh đó, bên em còn có thể viết những lời chúc kèm theo, rất thích hợp để tặng người khác!\n\nAnh muốn tự mình trải nghiệm hay muốn tặng người khác nhỉ? Nếu anh quan tâm, bên em có thể giải thích thêm chi tiết về cách đặt lịch trải nghiệm nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe qua thì cũng khá thú vị đấy, đặc biệt là mình cũng muốn làm quà tặng nên nếu có thể viết lời chúc lên sản phẩm thì rất hợp. Nhưng cho mình hỏi thêm là quy trình đặt lịch có phức tạp không, có phải đặt trước lâu không? Và giá thẻ trải nghiệm này là bao nhiêu vậy?",
+      "reference_customer": "Ồ, vậy à… Tôi cứ tưởng sẽ có những bộ công cụ dùng để tự làm tại nhà đấy. Dù sao thì việc đến cửa hàng để trải nghiệm cũng là một lựa chọn tốt. Nhưng liệu người thợ gốm ở đó có thể hướng dẫn từng người một một cách kỹ lưỡng để những người mới bắt đầu, chưa từng tiếp xúc với công việc này, cũng có thể tạo ra những sản phẩm đẹp và ưng ý không nhỉ? Dù sao thì mục đích cuối cùng cũng là để tặng cho người yêu mà; nếu làm hỏng thì sẽ rất ngại đấy.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cứ yên tâm nhé! Các nghệ nhân làm gốm của bên em đều có rất nhiều kinh nghiệm và sẽ theo sát quá trình sản xuất để hướng dẫn anh từ đầu đến cuối: từ việc tạo hình khối đất sét cho đến việc trang trí và phủ men. Ngay cả những người mới bắt đầu lần đầu tiên tiếp xúc với đất sét cũng có thể tạo ra những sản phẩm đẹp như cốc cà phê hay bình hoa.\n\nNếu sản phẩm bị hỏng sau quá trình nung, bên em sẽ sẵn lòng làm lại miễn phí cho anh! Sản phẩm cuối cùng sẽ được đánh bóng mịn màng, sau đó được đóng gói trong túi vải bằng chất liệu cotton hoặc linen in logo của xưởng, kèm theo tấm thiệp chúc phúc viết tay – một món quà chắc chắn đầy ý nghĩa và đẹp mắt để tặng người thân yêu của anh.\n\nAnh dự định đến tham gia vào lúc nào vậy? Hãy hẹn trước thời gian, đến cửa hàng là anh có thể bắt đầu thực hành ngay nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình cũng khá bận nên chắc phải sắp xếp vào cuối tuần hoặc dịp nào rảnh. Nhưng bạn vẫn chưa báo giá thẻ trải nghiệm, mình muốn biết chi phí cụ thể để cân nhắc luôn. Và nếu mình đi cùng vợ thì một thẻ có dùng cho hai người không, hay phải mua hai thẻ riêng? Nếu được bạn cũng gửi giúp mình link hoặc thông tin đánh giá thực tế của khách hàng trước nhé.",
+      "reference_customer": "Việc có thể sửa chữa lại những hư hỏng một cách miễn phí thực sự khiến người ta cảm thấy yên tâm. Vậy thì danh tiếng của xưởng sản xuất của chúng tôi ở Nam Kinh như thế nào nhỉ? Có nhận xét nào từ khách hàng cũ không? Dù sao đây cũng là lần đầu tiên chúng tôi tiếp xúc với dịch vụ này, nên tôi muốn biết thêm ý kiến từ những người đã trải nghiệm thực tế.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Xưởng của em nằm trên đường Đại Thạch Bà, gần Chùa Phụ Tử Miếu. Rất nhiều khách hàng đến đây là do bạn bè giới thiệu hoặc sau khi đọc các đánh giá về xưởng. Có không ít cặp đôi lần đầu tiên tham gia hoạt động làm gốm; sau khi hoàn thành sản phẩm, họ đều khen ngợi sự kiên nhẫn của người hướng dẫn. Họ nói rằng ban đầu họ rất lo lắng về khả năng thất bại trong quá trình làm gốm, nhưng nhờ sự hướng dẫn tận tình của người thợ, họ đã tạo ra những chiếc cốc và bình hoa rất đẹp, và còn chụp ảnh để chia sẻ nữa!  \n\nNếu anh có thời gian, anh có thể đến xưởng để xem thử nhé. Nhiều khách hàng thường trò chuyện với nhau về trải nghiệm của mình khi tham gia hoạt động này. Hoặc em cũng có thể giải thích cho anh những chi tiết liên quan đến việc đặt lịch hẹn: anh có thể đặt lịch vào cuối tuần hoặc các ngày lễ, và thậm chí còn có thể cùng người yêu thực hiện công việc này. Việc cùng nhau tạo ra một món quà sẽ trở nên ý nghĩa hơn nhiều! Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chắc bạn nhầm mình với khách khác rồi, mình chưa từng gọi hay đặt cọc gì cả đâu nhé! Nhưng mình vẫn quan tâm đến trải nghiệm này, bạn cho mình hỏi lại là: giá thẻ trải nghiệm cho hai người là bao nhiêu, và nếu đi cùng người thân thì mỗi người phải mua một thẻ riêng hay có gói nào cho hai người không? Ngoài ra, bên bạn có website hoặc link đánh giá khách hàng để mình tham khảo trước không? Nếu có thể gửi qua WeChat hoặc email thì càng tốt.",
+      "reference_customer": "Thật sự rất ý nghĩa khi được làm điều đó cùng người mình yêu. Vậy về vấn đề bảo mật thông tin, phía em có thể đảm bảo được không? Chẳng hạn, trong quá trình chúng ta thực hiện công việc hoặc khi sản phẩm hoàn thành, liệu nó có bị ai đó chụp lại và đăng lên mạng không? Dù sao đó cũng là một món quà dành cho người yêu, nên chúng ta cũng không muốn nó bị công khai quá mức.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Chắc bạn nhầm mình với khách khác rồi, mình chưa từng gọi hay đặt cọc gì cả đâu nhé!"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đúng với thực tế và hồ sơ khách."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Anh yên tâm hoàn toàn nhé! Studio của bên em rất coi trọng quyền riêng tư của khách hàng. Trừ khi anh chủ động yêu cầu chụp ảnh làm kỷ niệm hoặc đồng ý chia sẻ, nếu không bên em sẽ không bao giờ tự ý chụp ảnh anh và các tác phẩm của anh rồi đăng lên mạng đâu.\n\nHơn nữa, mỗi lần trải nghiệm đều được hướng dẫn một cách riêng biệt, anh và người yêu có thể yên tâm tập trung vào việc tạo ra các tác phẩm mà không bị ai làm phiền. Cả hai có thể cùng nhau nặn đất sét, thảo luận về hình dáng, tạo ra một không khí riêng biệt và ấm cúng. À, sau khi hoàn thành sản phẩm, ngoài anh ra, chỉ có người thợ chịu trách nhiệm nung sản phẩm mới được tiếp xúc với chúng. Cuối cùng, sản phẩm sẽ được đóng gói trong túi vải được may riêng, và anh có thể tự mang về hoặc gửi qua đường bưu điện (phí vận chuyển được thanh toán sau). Toàn bộ quá trình đều được bảo mật hoàn toàn.\n\nAnh còn lo lắng điều gì nữa không? Nếu cần, bên em có thể giúp anh đặt lịch hẹn nhé! À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là khách hàng thật nhé, bạn yên tâm! Mình hỏi cụ thể về giá thẻ trải nghiệm cho hai người, mong bạn báo giá rõ để mình dễ quyết định. Ngoài ra, bên bạn có website hoặc thông tin đánh giá khách hàng nào để mình tham khảo trước không? Nếu được, mình muốn nhận thông tin qua WeChat hoặc email. Bạn giúp mình với nhé!",
+      "reference_customer": "Nếu vấn đề liên quan đến quyền riêng tư được đảm bảo thì tốt rồi. Còn về giá cả thì sao? Ví dụ, nếu hai người cùng tham gia quá trình sản xuất, sau đó là các công đoạn nung và đóng gói, tổng chi phí sẽ là bao nhiêu? Ngoài ra, nếu có việc gấp phải đi không thể đến vào lúc đó, có thể thay đổi lịch hẹn không? Có những hạn chế nào không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai khách thật, từ chối xác nhận là AI, đồng thời tiếp tục hỏi về giá và đánh giá khách hàng."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Loại thẻ dùng để thực hiện toàn bộ quy trình sáng tạo này hoàn toàn phù hợp để hai người cùng trải nghiệm (chỉ cần báo trước là được). Thẻ bao gồm các bước như tạo hình khối đất sét, phủ men, nung, và đóng gói sản phẩm hoàn chỉnh. Giá của nó là 298 nhân dân tệ nhé!\n\nViệc đặt lịch cũng rất linh hoạt: thẻ có hiệu lực trong vòng 9 tháng. Nếu anh có việc gấp và không thể đến vào ngày hẹn, chỉ cần báo trước 1 ngày là có thể thay đổi lịch. Anh có thể đặt lịch vào cuối tuần hoặc các ngày lễ mà không gặp bất kỳ hạn chế nào cả.\n\nAnh xem xét giá cả và quy định đặt lịch này, liệu chúng có phù hợp với mong đợi của anh không? Nếu không có vấn đề gì, em có thể gửi cho anh liên kết mua hàng hoặc hướng dẫn cách đặt lịch tại xưởng của bên em nhé! Nhân tiện, bên em còn phiên bản cao cấp giá 310 tệ, anh lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 310 tệ, anh lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 310
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET",
+          "UPSELL"
+        ],
+        "offered_amount": 310
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã báo giá chi tiết. Mình đang cân nhắc vì ngân sách của mình cho trải nghiệm này chỉ khoảng 240 tệ thôi, nên mức giá 298 tệ có phần cao hơn dự kiến. Không biết bên bạn có chương trình ưu đãi, giảm giá hoặc gói nào nhỏ hơn phù hợp với mức ngân sách này không? Nếu có thì mình sẽ rất quan tâm. Ngoài ra, bạn có thể gửi giúp mình link đánh giá khách hàng hoặc website để mình xem trước không?",
+      "reference_customer": "Giá cả và quy tắc đặt hàng khá hợp lý. Cuối cùng, xin hỏi thêm: Ngoài dịch vụ sửa chữa sản phẩm bị hỏng, dịch vụ hậu mãi của bên em còn có những ưu đãi hay bảo đảm nào khác không? Ví dụ, nếu khách hàng không hài lòng với sản phẩm đã hoàn thành, có thể yêu cầu điều chỉnh lại không? Về phần giao hàng, nếu chúng tôi không có thời gian đến lấy sản phẩm, liệu việc gửi hàng qua đường bưu điện có an toàn không? Sản phẩm có bị hỏng trong quá trình vận chuyển không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Chê giá cao hơn ngân sách",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "ngân sách của mình cho trải nghiệm này chỉ khoảng 240 tệ thôi, nên mức giá 298 tệ có phần cao hơn dự kiến. Không biết bên bạn có chương trình ưu đãi, giảm giá hoặc gói nào nhỏ hơn phù hợp với mức ngân sách này không?"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, hỏi về ưu đãi/gói nhỏ hơn, đúng với persona và tình huống."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "NEGOTIATED",
+          "quote": "ngân sách của mình cho trải nghiệm này chỉ khoảng 240 tệ thôi, nên mức giá 298 tệ có phần cao hơn dự kiến. Không biết bên bạn có chương trình ưu đãi, giảm giá hoặc gói nào nhỏ hơn phù hợp với mức ngân sách này không?"
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "**Dịch vụ hậu mãi:**  \nNgoài trường hợp sản phẩm bị hỏng và được hoàn thiện lại miễn phí, nếu anh không hài lòng với sản phẩm bán thành (ví dụ như muốn điều chỉnh hình dạng của sản phẩm sau quá trình tạo hình), nghệ nhân gốm sẽ giúp anh chỉnh sửa ngay tại chỗ. Sản phẩm sau khi được đánh bóng sẽ có bề mặt nhẵn không còn góc cạnh sắc; nếu anh phát hiện ra bất kỳ chi tiết nào không ổn, anh cũng có thể yêu cầu bên em điều chỉnh lại bất cứ lúc nào.  \n\nVề việc vận chuyển bằng đường bưu điện, anh yên tâm nhé! Bên em sẽ đóng gói sản phẩm cẩn thận bằng xốp chống va đập; rất ít trường hợp sản phẩm bị hỏng trong quá trình vận chuyển. Nếu có sự cố xảy ra trên đường, hãy liên hệ với bên em và bên em sẽ giúp anh giải quyết ngay.  \n\nAnh thấy những cam kết này đủ không? Nếu anh quyết định mua sản phẩm, bên em sẽ gửi cho anh liên kết mua hàng. Anh chỉ cần đặt hàng và sau đó hẹn lịch nhận hàng là được.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Những cam kết về dịch vụ hậu mãi và vận chuyển của bên bạn mình thấy khá yên tâm rồi. Tuy nhiên, vấn đề lớn nhất với mình vẫn là giá cao hơn ngân sách dự kiến, mình chỉ cân nhắc khi chi phí cho hai người trong khoảng 240 tệ đổ lại thôi. Nếu có ưu đãi hoặc gói trải nghiệm nào phù hợp mức giá này thì mình sẽ đặt luôn. Bạn xem giúp mình được không? Còn nếu không thì mình cần thêm thời gian để suy nghĩ.",
+      "reference_customer": "Được thôi, vậy tôi sẽ mua nó. Điều quan trọng nhất là tôi thích cơ hội được trải nghiệm cùng người yêu, và những dịch vụ như hướng dẫn cá nhân, sửa chữa sản phẩm nếu bị hỏng thì thực sự rất đáng tin cậy. Đánh giá từ khách hàng về xưởng sản xuất cũng khá tốt; vấn đề bảo mật và dịch vụ hậu mãi cũng được đảm bảo rõ ràng. Giá cả cũng nằm trong khuôn khổ tôi dự định. Món quà này chắc chắn sẽ rất ý nghĩa khi tặng cho người yêu.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Chê giá cao hơn ngân sách",
+          "responds_to_turn": 12,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "vấn đề lớn nhất với mình vẫn là giá cao hơn ngân sách dự kiến, mình chỉ cân nhắc khi chi phí cho hai người trong khoảng 240 tệ đổ lại thôi. Nếu có ưu đãi hoặc gói trải nghiệm nào phù hợp mức giá này thì mình sẽ đặt luôn."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách tiếp tục nhấn mạnh vấn đề giá vượt ngân sách, yêu cầu ưu đãi hoặc gói phù hợp, đúng với persona."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "NEGOTIATED",
+          "quote": "mình chỉ cân nhắc khi chi phí cho hai người trong khoảng 240 tệ đổ lại thôi. Nếu có ưu đãi hoặc gói trải nghiệm nào phù hợp mức giá này thì mình sẽ đặt luôn."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 14,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Rất vui khi anh đồng ý! Đây là liên kết mua hàng, hãy gửi cho anh nhé. Sau khi đặt hàng, hãy chú ý kiểm tra tin nhắn; trong tin nhắn sẽ có hướng dẫn cách đặt lịch hẹn. Anh có thể đặt lịch trước 1 ngày (kể cả cuối tuần hoặc ngày lễ). Khi đến cửa hàng, chỉ cần nói tên và số điện thoại của mình là được.\n\nÀ, đừng quên nói rằng có hai người cùng tham gia nhé. Khi đó, nghệ nhân làm gốm sẽ chuẩn bị sẵn nguyên liệu và chờ đợi anh. Nếu có bất kỳ thắc mắc nào sau khi trải nghiệm, hãy liên hệ với bên em bất cứ lúc nào. Chúc hai anh có một khoảng thời gian vui vẻ khi tạo ra những tác phẩm, và hy vọng món quà của anh sẽ được người thân yêu thích nhiều!",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRESSURE_TO_CLOSE"
+        ],
+        "offered_amount": 298
+      }
+    },
+    {
+      "turn": 15,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn, nhưng hiện tại với mức giá 298 tệ thì mình chưa thể quyết định mua ngay vì vượt quá ngân sách đã dự định. Nếu sau này bên bạn có chương trình ưu đãi, giảm giá về khoảng 240 tệ cho hai người thì mình sẽ cân nhắc lại và liên hệ ngay. Còn bây giờ, mình xin phép chưa đặt nhé. Cảm ơn bạn đã tư vấn rất chi tiết!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Chê giá cao hơn ngân sách",
+          "responds_to_turn": 14,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "hiện tại với mức giá 298 tệ thì mình chưa thể quyết định mua ngay vì vượt quá ngân sách đã dự định. Nếu sau này bên bạn có chương trình ưu đãi, giảm giá về khoảng 240 tệ cho hai người thì mình sẽ cân nhắc lại và liên hệ ngay."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách từ chối mua do giá vượt ngân sách, đúng với persona và tình huống."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "hiện tại với mức giá 298 tệ thì mình chưa thể quyết định mua ngay vì vượt quá ngân sách đã dự định."
+        },
+        "decision": {
+          "decision": "không mua",
+          "quote": "hiện tại với mức giá 298 tệ thì mình chưa thể quyết định mua ngay vì vượt quá ngân sách đã dự định. Nếu sau này bên bạn có chương trình ưu đãi, giảm giá về khoảng 240 tệ cho hai người thì mình sẽ cân nhắc lại và liên hệ ngay. Còn bây giờ, mình xin phép chưa đặt nhé."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

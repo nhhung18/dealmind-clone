@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "source_sha256": "2eece2e70ed992fea39ccbd09fd0132f21a40defc2f218a09a7d6a7ebe49f958",
+  "archive_sha256": "3a4bdc9664d7b22aabaf4721d0005cb6f5b920a4345a8c03e7a93d35c2b3f710",
+  "production_untouched": true,
+  "output": "No new upgrade operations detected.\n{\"status\": \"passed\", \"revision_before\": \"4ecd8cf93fd3\", \"revision_after\": \"f4b216c08a35\", \"row_counts\": {\"tenants\": 1, \"users\": 14, \"practice_sessions\": 69, \"session_turns\": 514, \"platform_payments\": 0, \"documents\": 14}, \"signed_subscriptions_unchanged\": true, \"retention_policies_unchanged\": true, \"source_sha256\": \"2eece2e70ed992fea39ccbd09fd0132f21a40defc2f218a09a7d6a7ebe49f958\"}\n\n{\"restore_test_database_removed\": true, \"production_database_modified\": false}\n",
+  "error": ""
+}

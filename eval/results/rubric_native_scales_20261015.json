@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-15",
+  "document": "05_Rubric_Tieu_Chi_Rieng_Thang_5_Va_Dat.md",
+  "live_model_verified": false,
+  "follow_up": {
+    "import_verified_after_usage_repair": true,
+    "receipt": "rubric_import_after_usage_repair_20261015.json",
+    "grading_verified": false
+  },
+  "attempted": true,
+  "blocker": "Tenant usage guard rejected the call: unpriced monthly costs require reconciliation. No quota bypass or billing data edits were performed.",
+  "permission_review": "Initial external-send rejection resolved after reading samples 01/04, confirming they are synthetic Codex-created documents and adding SHA256 guards; rerun approved but quota blocked before the AI request.",
+  "browser_verified": false,
+  "browser_blocker": "Computer-use browser runtime failed to initialize kernel assets (path not found).",
+  "verification": {
+    "backend_api_schema_tests": 172,
+    "final_rubric_scoring_lead_rerun": 87,
+    "final_data_dictionary_rerun": 13,
+    "frontend_tests": 211,
+    "ruff": "passed",
+    "typecheck": "passed",
+    "production_build": "passed; 55/55 pages",
+    "alembic_check": "No new upgrade operations detected",
+    "running_backend_openapi": {"axes_max_items": 30, "total_scale_present": true, "criterion_scale_max": 1000}
+  },
+  "scope": "Automated tests exercise native numeric/binary scoring, exact pinned keys/ranges, draft/activation, history/version isolation, lead overrides, trial read-only behavior and migration compatibility. Not a scoring calibration."
+}

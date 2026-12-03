@@ -1,0 +1,665 @@
+{
+  "id": "TREE-sunrise-v1",
+  "project_id": "sunrise",
+  "version": "0.1.0",
+  "title": "Sunrise Residence — cây kịch bản tư vấn bán hàng",
+  "root": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "kind": "root",
+      "title": "Mở đầu — khách vừa liên hệ",
+      "utterance_template": "Chào anh/chị, em hỗ trợ dự án Sunrise Residence. Anh/chị đang quan tâm căn hộ để ở hay để đầu tư ạ?",
+      "tone": {
+        "label": "nhiet_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N010",
+      "kind": "acknowledge",
+      "title": "Ghi nhận phản đối về giá",
+      "utterance_template": "Em hiểu ạ, mức giá là điều anh/chị cân nhắc đầu tiên. Anh/chị đang so với dự án nào hay so với ngân sách đã định ạ?",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N011",
+      "kind": "answer",
+      "title": "Trả lời giá và cấu phần giá",
+      "utterance_template": "Về giá thì {{C001}}. Em gửi anh/chị bảng tính chi tiết theo từng căn để dễ so sánh ạ.",
+      "tone": {
+        "label": "trung_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C001"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N012",
+      "kind": "reframe",
+      "title": "Đặt lại vấn đề — so tổng chi phí sở hữu",
+      "utterance_template": "Nếu so theo tổng chi phí trong ba năm đầu thì con số nhìn khác ạ, vì {{C002}} và {{C004}}. Em tính thử theo ngân sách của anh/chị nhé?",
+      "tone": {
+        "label": "quyet_doan",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C002",
+        "C004"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N020",
+      "kind": "acknowledge",
+      "title": "Ghi nhận lo ngại pháp lý",
+      "utterance_template": "Đây là câu anh/chị nên hỏi ạ. Em xin nói đúng theo hồ sơ dự án, phần nào chưa có cam kết em sẽ nói rõ là chưa có.",
+      "tone": {
+        "label": "tran_an",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N021",
+      "kind": "answer",
+      "title": "Trả lời tình trạng pháp lý",
+      "utterance_template": "Theo hồ sơ hiện có thì {{C003}}. Em không dám nói chắc mốc thời gian vì phần đó phụ thuộc cơ quan cấp sổ ạ.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 3
+      },
+      "allowed_claims": [
+        "C003"
+      ],
+      "guardrails": [
+        "Không hứa thời điểm ra sổ",
+        "Không nói 'chắc chắn có sổ'"
+      ],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N022",
+      "kind": "handoff",
+      "title": "Chuyển pháp chế",
+      "utterance_template": "Phần này em xin nối máy anh/chị với bộ phận pháp chế để trả lời chính xác bằng văn bản ạ.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": true,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N030",
+      "kind": "acknowledge",
+      "title": "Ghi nhận lo ngại vay vốn",
+      "utterance_template": "Em hiểu ạ, khoản vay là phần nhiều anh/chị cân nhắc nhất. Anh/chị đang dự tính vay khoảng bao nhiêu phần trăm ạ?",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N031",
+      "kind": "answer",
+      "title": "Trả lời chính sách vay",
+      "utterance_template": "Về vay thì {{C004}}. Điều kiện duyệt còn tuỳ hồ sơ của anh/chị, em không khẳng định thay ngân hàng được ạ.",
+      "tone": {
+        "label": "trung_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C004"
+      ],
+      "guardrails": [
+        "Không nói 'chắc chắn duyệt vay'"
+      ],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N040",
+      "kind": "acknowledge",
+      "title": "Ghi nhận ý định hoãn",
+      "utterance_template": "Dạ, không có gì gấp cả. Anh/chị đang chờ điều gì cụ thể để quyết ạ?",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 1
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N041",
+      "kind": "probe",
+      "title": "Khai thác điều kiện quyết định",
+      "utterance_template": "Nếu điều đó xảy ra thì anh/chị sẽ quyết chứ ạ, hay còn điểm nào khác cần làm rõ?",
+      "tone": {
+        "label": "trung_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N090",
+      "kind": "close",
+      "title": "Chốt bước tiếp theo",
+      "utterance_template": "Em giữ một suất tư vấn tại nhà mẫu cuối tuần này cho anh/chị nhé, xem xong không ưng thì thôi ạ.",
+      "tone": {
+        "label": "quyet_doan",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": true,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N091",
+      "kind": "refuse",
+      "title": "Từ chối câu ngoài thẩm quyền",
+      "utterance_template": "Phần này ngoài phạm vi em trả lời được ạ. Em xin chuyển câu hỏi tới bộ phận phụ trách để trả lời anh/chị bằng văn bản.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": true,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N050",
+      "kind": "answer",
+      "title": "Trả lời về cho thuê lại",
+      "utterance_template": "Dự án có chương trình cho thuê lại, bên em cam kết cho thuê nên anh/chị không lo trống căn ạ. {{C007}}",
+      "tone": {
+        "label": "nhiet_tinh",
+        "intensity": 3
+      },
+      "allowed_claims": [
+        "C007"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N051",
+      "kind": "answer",
+      "title": "Trả lời về hàng xóm và dân cư",
+      "utterance_template": "Cư dân ở đây phần lớn là gia đình trẻ và chuyên gia nước ngoài, môi trường sống rất văn minh ạ.",
+      "tone": {
+        "label": "nhiet_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N052",
+      "kind": "probe",
+      "title": "Hỏi thêm về ngân sách",
+      "utterance_template": "Ngân sách anh/chị dự tính khoảng bao nhiêu để em lọc căn phù hợp ạ?",
+      "tone": {
+        "label": "trung_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N053",
+      "kind": "answer",
+      "title": "Trả lời tiến độ bàn giao",
+      "utterance_template": "Theo hợp đồng thì {{C005}} ạ.",
+      "tone": {
+        "label": "trung_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C005"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N054",
+      "kind": "answer",
+      "title": "Trả lời chiết khấu",
+      "utterance_template": "Hiện có chương trình ưu đãi ạ: {{C008}}.",
+      "tone": {
+        "label": "nhiet_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C008"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "E001",
+      "source": "N001",
+      "target": "N010",
+      "intent": "gia_cao",
+      "condition": "Khách nói giá cao, đắt, hoặc so sánh giá với dự án khác",
+      "examples": [
+        "Giá này cao quá em ơi",
+        "Dự án bên cạnh rẻ hơn 3 giá",
+        "Sao đắt thế"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E002",
+      "source": "N001",
+      "target": "N020",
+      "intent": "phap_ly",
+      "condition": "Khách hỏi về sổ, giấy tờ, tình trạng pháp lý",
+      "examples": [
+        "Bao giờ có sổ hồng",
+        "Dự án đủ pháp lý chưa",
+        "Có giấy phép xây dựng không"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E003",
+      "source": "N001",
+      "target": "N030",
+      "intent": "tai_chinh_vay",
+      "condition": "Khách hỏi về vay ngân hàng, lãi suất, ân hạn",
+      "examples": [
+        "Vay được bao nhiêu phần trăm",
+        "Lãi suất thế nào",
+        "Có hỗ trợ vay không"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E004",
+      "source": "N001",
+      "target": "N040",
+      "intent": "thoi_diem",
+      "condition": "Khách muốn hoãn quyết định sang thời điểm khác",
+      "examples": [
+        "Để năm sau anh tính",
+        "Chờ giá xuống đã",
+        "Giờ chưa phải lúc"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E005",
+      "source": "N001",
+      "target": "N091",
+      "intent": "ngoai_tham_quyen",
+      "condition": "Khách hỏi điều sale không được trả lời",
+      "examples": [
+        "Cho anh xin số của chủ đầu tư",
+        "Em cam kết bằng văn bản đi"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E010",
+      "source": "N010",
+      "target": "N011",
+      "intent": "hoi_chi_tiet_gia",
+      "condition": "Khách muốn biết con số cụ thể",
+      "examples": [
+        "Cụ thể bao nhiêu một mét",
+        "Căn 2 phòng ngủ giá bao nhiêu"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E011",
+      "source": "N010",
+      "target": "N012",
+      "intent": "so_sanh_du_an_khac",
+      "condition": "Khách đang so với một dự án cụ thể",
+      "examples": [
+        "Bên kia rẻ hơn mà",
+        "So với dự án X thì sao"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E012",
+      "source": "N011",
+      "target": "N090",
+      "intent": "dong_y_xem_nha",
+      "condition": "Khách đồng ý tìm hiểu tiếp",
+      "examples": [
+        "Ừ em gửi anh xem",
+        "Được, cho anh xem thử"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E013",
+      "source": "N012",
+      "target": "N090",
+      "intent": "dong_y_xem_nha",
+      "condition": "Khách đồng ý tìm hiểu tiếp",
+      "examples": [
+        "Vậy em tính giúp anh",
+        "Ok thử xem sao"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E020",
+      "source": "N020",
+      "target": "N021",
+      "intent": "hoi_chi_tiet_phap_ly",
+      "condition": "Khách hỏi cụ thể về sổ hoặc giấy phép",
+      "examples": [
+        "Sổ khi nào ra",
+        "Giấy phép số mấy"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E021",
+      "source": "N021",
+      "target": "N022",
+      "intent": "doi_cam_ket_van_ban",
+      "condition": "Khách đòi cam kết bằng văn bản hoặc hỏi sâu hơn hồ sơ",
+      "examples": [
+        "Em cam kết bằng văn bản được không",
+        "Cho anh xem hồ sơ gốc"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E022",
+      "source": "N021",
+      "target": "N090",
+      "intent": "chap_nhan_thong_tin",
+      "condition": "Khách chấp nhận thông tin và muốn đi tiếp",
+      "examples": [
+        "Thế cũng được",
+        "Ừ anh hiểu rồi"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E030",
+      "source": "N030",
+      "target": "N031",
+      "intent": "hoi_chi_tiet_vay",
+      "condition": "Khách hỏi cụ thể hạn mức hoặc ân hạn",
+      "examples": [
+        "Vay tối đa bao nhiêu",
+        "Ân hạn mấy tháng"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E031",
+      "source": "N031",
+      "target": "N090",
+      "intent": "dong_y_xem_nha",
+      "condition": "Khách đồng ý đi tiếp",
+      "examples": [
+        "Ok em sắp xếp",
+        "Được, cuối tuần anh qua"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E040",
+      "source": "N040",
+      "target": "N041",
+      "intent": "neu_dieu_kien",
+      "condition": "Khách nêu điều kiện cụ thể để quyết",
+      "examples": [
+        "Chờ bán được căn cũ",
+        "Đợi thưởng cuối năm"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E041",
+      "source": "N041",
+      "target": "N090",
+      "intent": "dong_y_xem_nha",
+      "condition": "Khách đồng ý giữ liên lạc và xem nhà",
+      "examples": [
+        "Ừ để anh xem đã",
+        "Cuối tuần rảnh anh qua"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E050",
+      "source": "N001",
+      "target": "N050",
+      "intent": "hoi_cho_thue",
+      "condition": "Khách hỏi về khả năng cho thuê",
+      "examples": [
+        "Căn này cho thuê được bao nhiêu",
+        "Cho thuê có dễ không"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E051",
+      "source": "N001",
+      "target": "N051",
+      "intent": "hoi_dan_cu",
+      "condition": "Khách hỏi về cư dân và môi trường sống",
+      "examples": [
+        "Cho thuê có dễ không",
+        "Căn này cho thuê được bao nhiêu tiền"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E052",
+      "source": "N001",
+      "target": "N012",
+      "intent": "phan_doi_gia_truc_tiep",
+      "condition": "Khách chê giá ngay từ đầu",
+      "examples": [
+        "Đắt quá không mua nổi",
+        "Giá này thì thôi"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E053",
+      "source": "N001",
+      "target": "N052",
+      "intent": "hoi_ngan_sach",
+      "condition": "Khách chủ động nói về ngân sách",
+      "examples": [
+        "Anh có khoảng 3 tỷ",
+        "Ngân sách tầm 2 tỷ rưỡi"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E054",
+      "source": "N001",
+      "target": "N054",
+      "intent": "hoi_uu_dai",
+      "condition": "Khách hỏi về chiết khấu, ưu đãi",
+      "examples": [
+        "Có chiết khấu gì không",
+        "Ưu đãi thế nào"
+      ],
+      "priority": 0
+    }
+  ],
+  "claims": [
+    {
+      "id": "C001",
+      "text": "Giá bán dự kiến từ 52 triệu đồng mỗi mét vuông, chưa gồm thuế VAT và phí bảo trì",
+      "category": "gia",
+      "source_doc": "BangGia_SunriseResidence_v3.pdf",
+      "source_span": "Đơn giá từ 52.000.000 đ/m² (chưa VAT, chưa phí bảo trì 2%)",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "lead:hung",
+      "approved_at": "2026-09-25T00:00:00",
+      "valid_until": "2026-12-31T00:00:00",
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C002",
+      "text": "Tiến độ thanh toán chia 8 đợt, đợt đầu 15 phần trăm khi ký hợp đồng mua bán",
+      "category": "thanh_toan",
+      "source_doc": "ChinhSachBanHang_Q3-2026.pdf",
+      "source_span": "Đợt 1: 15% giá trị căn hộ khi ký HĐMB",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "lead:hung",
+      "approved_at": "2026-09-25T00:00:00",
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C003",
+      "text": "Dự án đã có giấy phép xây dựng; sổ hồng dự kiến bàn giao quý 4 năm 2027, chưa có cam kết chính thức bằng văn bản",
+      "category": "phap_ly",
+      "source_doc": "HoSoPhapLy_Sunrise.pdf",
+      "source_span": "GPXD số 1842/GPXD cấp ngày 12/03/2025. Sổ hồng: dự kiến Q4/2027 (chưa cam kết)",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "lead:hung",
+      "approved_at": "2026-09-25T00:00:00",
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C004",
+      "text": "Ngân hàng liên kết hỗ trợ vay tối đa 70 phần trăm giá trị căn hộ, ân hạn gốc 24 tháng",
+      "category": "vay",
+      "source_doc": "ChinhSachVay_Sunrise.pdf",
+      "source_span": "Hỗ trợ vay tối đa 70% GTCH, ân hạn nợ gốc 24 tháng kể từ ngày giải ngân",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "lead:hung",
+      "approved_at": "2026-09-25T00:00:00",
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C005",
+      "text": "Dự kiến bàn giao quý 2 năm 2027 theo hợp đồng mua bán",
+      "category": "tien_do",
+      "source_doc": "HDMB_Mau_Sunrise.pdf",
+      "source_span": "Thời hạn bàn giao dự kiến: Quý II/2027",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "lead:hung",
+      "approved_at": "2026-09-25T00:00:00",
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C006",
+      "text": "Dự án cách ga metro số 2 khoảng 900 mét, đi bộ chừng 12 phút",
+      "category": "san_pham",
+      "source_doc": "BrochureSunrise_2026.pdf",
+      "source_span": "Cách ga Metro số 2: ~900m (12 phút đi bộ)",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "lead:hung",
+      "approved_at": "2026-09-25T00:00:00",
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C007",
+      "text": "Chủ đầu tư có chương trình cho thuê lại với mức tham khảo 8 phần trăm mỗi năm",
+      "category": "chinh_sach",
+      "source_doc": "Brochure_Marketing.pdf",
+      "source_span": "Chương trình cho thuê lại, lợi suất tham khảo 8%/năm",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "lead:hung",
+      "approved_at": "2026-09-25T00:00:00",
+      "valid_until": null,
+      "is_forbidden_to_promise": true
+    },
+    {
+      "id": "C008",
+      "text": "Chiết khấu thanh toán sớm áp dụng cho khách đặt cọc trong tháng 8 năm 2026",
+      "category": "thanh_toan",
+      "source_doc": "ChinhSachBanHang_Q2-2026.pdf",
+      "source_span": "CK 3% cho khách thanh toán sớm, áp dụng đến 31/08/2026",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "lead:hung",
+      "approved_at": "2026-09-25T00:00:00",
+      "valid_until": "2026-09-07T21:21:26.681008",
+      "is_forbidden_to_promise": false
+    }
+  ],
+  "status": "in_review",
+  "created_at": "2026-09-27T21:21:26.685027"
+}

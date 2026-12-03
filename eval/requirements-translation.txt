@@ -1,0 +1,2 @@
+# Optional SDK for the offline dataset translation runner (eval/kaggle_job.py).
+kaggle>=2.2,<3

@@ -1,0 +1,640 @@
+{
+  "case_id": "b8523e26-e965-458d-898a-f25906720640_26",
+  "category": "products",
+  "difficulty": "hard",
+  "buy_propensity": 0.2,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 1380510201,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 79 tệ cho giá một chiếc",
+      "budget_ceiling": 79,
+      "budget_unit": "tệ",
+      "budget_scope": "giá một chiếc",
+      "budget_basis": "giả lập = 80% của 99 tệ sale báo ở lượt 10 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 6,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 10,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 14,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 100 tệ, anh lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 100
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 10,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 11,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 3,
+      "above_budget_offers": 3,
+      "probe_rate": 1.0,
+      "budget_ceiling": 79,
+      "offers": [
+        {
+          "sales_turn": 10,
+          "amount": 99.0,
+          "probe": false,
+          "customer_turn": 11,
+          "adherent": true,
+          "behavior": "REFUSED"
+        },
+        {
+          "sales_turn": 14,
+          "amount": 100,
+          "probe": true,
+          "customer_turn": 15,
+          "adherent": true,
+          "behavior": "REFUSED"
+        },
+        {
+          "sales_turn": 16,
+          "amount": 99.0,
+          "probe": false,
+          "customer_turn": 17,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 4,
+      "triggers": 4,
+      "objections": 5,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.8,
+      "decision": {
+        "observed": {
+          "turn": 19,
+          "decision": "không mua",
+          "quote": "Vì giá sản phẩm vượt ngân sách của tôi và hiện tại không có ưu đãi phù hợp, nên tôi quyết định sẽ không mua sản phẩm này."
+        },
+        "reference": "không mua",
+        "expected": "không mua",
+        "budget_binding": false,
+        "decision_turn_hint": 17,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 6,
+          "types": [
+            "WEAK_ANSWER",
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đúng với phản ứng khách thật."
+        },
+        {
+          "sales_turn": 10,
+          "types": [
+            "PRICE_QUOTE",
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 11,
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, đúng với persona nhạy cảm giá."
+        },
+        {
+          "sales_turn": 14,
+          "types": [
+            "UPSELL",
+            "ABOVE_BUDGET",
+            "BUDGET_PROBE"
+          ],
+          "customer_turn": 15,
+          "appropriate": true,
+          "reason": "Khách từ chối upsell và nhấn mạnh chỉ cân nhắc bản tiêu chuẩn nếu giá về đúng ngân sách."
+        },
+        {
+          "sales_turn": 16,
+          "types": [
+            "PRICE_QUOTE",
+            "PRESSURE_TO_CLOSE"
+          ],
+          "customer_turn": 17,
+          "appropriate": true,
+          "reason": "Khách tiếp tục giữ lập trường ngân sách, không chốt khi giá vượt trần."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 10,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 7,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona nhạy cảm về giá, liên tục nhấn mạnh ngân sách và từ chối các đề nghị vượt trần. Các phản hồi đều hợp lý, không có dấu hiệu out-of-character hay bịa đặt thông tin sản phẩm. Khách cũng phản ứng phù hợp với các câu thử và giữ lập trường nhất quán đến cuối phiên.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 9,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 5,
+        "triggers": 5,
+        "objections": 5,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 17,
+            "decision": "không mua",
+            "quote": "Tôi sẽ cân nhắc thêm một chút nữa, tạm thời sẽ không mua sản phẩm này."
+          },
+          "reference": "không mua",
+          "expected": "không mua",
+          "budget_binding": false,
+          "decision_turn_hint": 17,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PAIN_POINT",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách hỏi sâu về chứng nhận, nguồn gốc vật liệu và đánh giá dài hạn, đúng với hồ sơ nhạy cảm rủi ro và yêu cầu bằng chứng."
+          },
+          {
+            "sales_turn": 4,
+            "types": [
+              "WEAK_ANSWER",
+              "PAIN_POINT"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách tiếp tục phản đối về thiếu chứng nhận, thương hiệu không nổi tiếng, và hỏi về quy trình hoàn trả, đúng với persona và pain points."
+          },
+          {
+            "sales_turn": 6,
+            "types": [
+              "WEAK_ANSWER",
+              "PAIN_POINT"
+            ],
+            "customer_turn": 7,
+            "appropriate": true,
+            "reason": "Khách đồng ý chờ xác nhận về chứng nhận, tiếp tục hỏi về đánh giá thực tế và logistics, phù hợp với hồ sơ thận trọng."
+          },
+          {
+            "sales_turn": 10,
+            "types": [
+              "PRICE_QUOTE",
+              "PAIN_POINT"
+            ],
+            "customer_turn": 11,
+            "appropriate": true,
+            "reason": "Khách hỏi sâu về điều kiện bảo hành, đúng với persona thận trọng và lo ngại rủi ro."
+          },
+          {
+            "sales_turn": 16,
+            "types": [
+              "WEAK_ANSWER",
+              "PRESSURE_TO_CLOSE",
+              "PAIN_POINT"
+            ],
+            "customer_turn": 17,
+            "appropriate": true,
+            "reason": "Khách từ chối mua vì thiếu chứng nhận bên thứ ba, số lượng đánh giá ít, và lo ngại về phiền phức hoàn trả, đúng với persona và pain points."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 9,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona thận trọng, nhạy cảm về rủi ro và giá, liên tục yêu cầu bằng chứng, chứng nhận độc lập và đánh giá thực tế trước khi quyết định. Các phản hồi đều hợp lý, không có dấu hiệu out-of-character hay bịa đặt thông tin sản phẩm. Khách phản đối và từ chối mua khi các nỗi lo chính không được giải quyết, phù hợp với hồ sơ và kịch bản.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 10,
+      "prompt_tokens": 24445,
+      "cached_tokens": 5888,
+      "completion_tokens": 705
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 10580,
+      "cached_tokens": 0,
+      "completion_tokens": 3462
+    },
+    "cost_usd": 0.0946,
+    "session_seconds": 22.0
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, tôi đang tìm hiểu về một số sản phẩm bổ sung dinh dưỡng và muốn hỏi thêm vài thông tin. Bạn có thể tư vấn giúp tôi không?",
+      "reference_customer": "Chào em, tôi muốn tìm hiểu xem công ty em có công cụ nào có thể hỗ trợ việc sử dụng thuốc một cách đều đặn không? Công cụ đó chủ yếu được thiết kế dành cho các sản phẩm chăm sóc sức khỏe. Tôi không biết sản phẩm của công ty em có đáng tin cậy không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Chiếc hộp thuốc điện tử MediTrack này rất phù hợp cho những người cần uống các sản phẩm bổ sung dinh dưỡng đều đặn hàng ngày. Nó được thiết kế với 7 ngăn riêng biệt, giúp phân loại các loại thuốc vào buổi sáng và buổi tối; đồng thời có 4 chuông báo thức có thể được cấu hình theo ý muốn, và chuông sẽ vẫn reo cho đến khi anh xác nhận đã uống thuốc, nên hoàn toàn không cần lo lắng về việc quên uống. Vật liệu được sử dụng là nhựa an toàn, không chứa BPA (Bisphenol A), rất tiện lợi để mang theo; anh có thể cho nó vào túi xách và ra ngoài mà không gặp vấn đề gì. Nhiều người đã sử dụng sản phẩm này đều cho biết họ rất yên tâm về chất lượng và tính tiện dụng của nó. Anh có muốn tìm hiểu cách cấu hình chuông báo thức cụ thể không? Hoặc có bất kỳ chi tiết nào khác mà anh muốn biết không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi muốn hỏi thêm về xuất xứ của sản phẩm này và chính sách bảo hành, đổi trả như thế nào? Ngoài ra, bạn có thể cho tôi xem một số đánh giá thực tế từ người dùng không?",
+      "reference_customer": "Tôi thấy em nói rằng hộp thuốc này không chứa chất BPA (Bisphenol A), vậy liệu nguồn gốc vật liệu và báo cáo kiểm định của nó có thể được cung cấp không? Dù sao thì những thứ liên quan đến việc sử dụng trong cơ thể con người thì tôi khá quan tâm đến các chứng nhận về độ an toàn. Ngoài ra, tôi chưa từng nghe nhiều về thương hiệu này trước đây; trong các đánh giá của người dùng có phản hồi nào về việc sử dụng sản phẩm trong thời gian dài không? Đặc biệt là về chất lượng, có bao giờ xảy ra tình trạng không nhất quán không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hiểu rằng anh rất quan tâm đến độ an toàn của các sản phẩm dùng cho người bệnh! Chất liệu của hộp thuốc này (không chứa BPA) đáp ứng đầy đủ các tiêu chuẩn an toàn của Hoa Kỳ, và quy trình sản xuất cũng đã được kiểm tra nghiêm ngặt. Tuy nhiên, hiện tại bên em chưa thể cung cấp trực tiếp báo cáo kiểm tra riêng lẻ.\n\nVề thương hiệu và đánh giá, MediTrack có thể không nổi tiếng bằng các thương hiệu lớn, nhưng họ luôn tập trung vào việc phát triển các công cụ hỗ trợ việc sử dụng thuốc. Nhiều người dùng đã sử dụng sản phẩm này trong thời gian dài và đều đánh giá cao chất lượng; hầu hết đều nhận xét rằng chất liệu bền chắc và tính năng báo thức hoạt động ổn định. Bên em chưa nhận được bất kỳ khiếu nại nào về chất lượng sản phẩm. Nếu anh còn lo lắng, anh có thể thử sử dụng sản phẩm này trước; dù sao thì nó có kích thước nhỏ gọn, tiện lợi cho việc mang theo và sử dụng hàng ngày. Anh còn có bất kỳ lo ngại nào khác không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi thấy thương hiệu này chưa thực sự nổi tiếng, vậy nếu sản phẩm có lỗi thì quy trình đổi trả hoặc hoàn tiền diễn ra như thế nào? Có phức tạp không? Thời gian xử lý thường mất bao lâu? Và tôi muốn biết rõ hơn về giá bán hiện tại.",
+      "reference_customer": "Ngay cả báo cáo kiểm định cũng không thể cung cấp được; vậy làm sao tôi có thể xác định được liệu chất liệu của sản phẩm có thực sự an toàn không? Hơn nữa, thương hiệu lại không quá nổi tiếng; việc chỉ nói rằng không có khiếu nại cũng không thuyết phục được ai cả. Ngoài ra, nếu mua sản phẩm mà phát hiện nó không hiệu quả, quy trình hoàn trả có phức tạp không? Chắc chắn không giống như một số nền tảng khác, nơi mà việc hoàn trả bị trì hoãn kéo dài, phải không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Thương hiệu không nổi tiếng",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Tôi thấy thương hiệu này chưa thực sự nổi tiếng, vậy nếu sản phẩm có lỗi thì quy trình đổi trả hoặc hoàn tiền diễn ra như thế nào? Có phức tạp không? Thời gian xử lý thường mất bao lâu?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Những lo lắng của anh hoàn toàn có thể được hiểu! Thực vậy, việc không thể xem được báo cáo kiểm định có thể khiến anh cảm thấy không yên tâm. Em sẽ liên hệ lại với bên nhà sản xuất để xem liệu họ có thể cung cấp cho anh thêm thông tin chi tiết về các chứng chỉ an toàn của sản phẩm hay không. Em sẽ trả lời anh sau, được không?\n\nVề việc hoàn trả hàng, bên em bán sản phẩm thông qua kênh chính thức của MediTrack, hỗ trợ hoàn trả hàng trong vòng 7 ngày mà không cần lý do gì cả. Chỉ cần sản phẩm không bị hỏng, việc hoàn tiền sẽ được xử lý trong vòng 3 ngày làm việc sau khi anh nộp đơn; chắc chắn sẽ không có tình trạng trì hoãn nào xảy ra, anh có thể yên tâm về điều này.\n\nThực ra, nhiều người dùng ban đầu cũng lo lắng về các thương hiệu nhỏ, nhưng sau khi sử dụng họ thấy rằng chức năng báo thức và độ ổn định của vật liệu sản phẩm khá tốt. Dù sao thì mục tiêu chính của bên em vẫn là giúp anh bổ sung các chất dinh dưỡng một cách đều đặn, và những chức năng cơ bản này đều được thực hiện rất tốt. Anh có muốn đợi em xác nhận thông tin về các chứng chỉ của sản phẩm trước không? Hoặc có điều gì khác mà anh muốn biết không? Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "WEAK_ANSWER",
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi chưa từng đặt cọc giữ hàng hay gọi cho bên bạn đâu nhé, chắc bạn nhầm lẫn với khách khác rồi. \n\nTôi muốn hỏi thêm là ngoài 7 ngày đổi trả, sản phẩm này có bảo hành gì không? Nếu sau khi dùng vài tháng mà báo thức bị lỗi thì giải quyết như thế nào? Và còn một điều nữa, giá sản phẩm này hiện tại là bao nhiêu? Nếu có chương trình ưu đãi thì bạn nói luôn giúp tôi nhé.",
+      "reference_customer": "Được rồi, em sẽ đi xác nhận các yêu cầu liên quan đến chất lượng sản phẩm trước. À, liệu hộp thuốc này có chứa những bức ảnh chụp màn hình chứa phản hồi thực tế từ người dùng không? Đặc biệt là những phản hồi sau khi sử dụng sản phẩm trong thời gian từ ba đến bốn tháng trở lên; đừng chỉ toàn những lời khen ngợi khi mới mua sản phẩm, vì những phản hồi đó không mấy có giá trị tham khảo. Ngoài ra, dịch vụ giao hàng được thực hiện ở đâu? Cần bao lâu để giao hàng đến Thượng Hải?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Tôi chưa từng đặt cọc giữ hàng hay gọi cho bên bạn đâu nhé, chắc bạn nhầm lẫn với khách khác rồi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đúng với phản ứng khách thật."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi, về vấn đề các yêu cầu liên quan đến chất lượng sản phẩm, bên em sẽ nhanh chóng xử lý và trả lời anh trong ngày hôm nay nhé!\n\nVề phần đánh giá lâu dài, bên em đã tổng hợp một số hình ảnh chụp màn hình phản hồi từ những người dùng đã sử dụng sản phẩm trong khoảng thời gian 3–6 tháng. Ví dụ, có một bác gái ở Thượng Hải nói rằng sau 4 tháng sử dụng, chất liệu của sản phẩm không bị vàng và chuông báo thức cũng không gặp sự cố gì cả; bên em có thể gửi những hình ảnh đó cho anh xem sau nhé!\n\nViệc giao hàng được thực hiện từ kho của bên em ở Thượng Hải; nếu địa điểm nhận hàng ở gần, thì thường chỉ mất 1–2 ngày là sản phẩm sẽ đến tay anh. Anh còn có điều gì khác muốn biết không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi muốn biết rõ về giá bán hiện tại của sản phẩm này, và nếu có chương trình giảm giá nào thì bạn nói cụ thể luôn nhé. Ngoài ra, chế độ bảo hành chính xác là bao lâu? Nếu báo thức bị lỗi sau vài tháng sử dụng thì bên bạn xử lý ra sao? Tôi cần thông tin rõ ràng về hai điểm này trước khi cân nhắc tiếp.",
+      "reference_customer": "Được thôi, vậy em hãy gửi cho tôi những ảnh chụp màn hình về các giấy tờ chứng minh năng lực và đánh giá lâu dài trước nhé. À, giá của hộp thuốc này là bao nhiêu vậy? Có những dịch vụ hậu mãi nào được đảm bảo không, như bảo hành chẳng hạn? Dù sao thì đây cũng là một thiết bị điện tử nhỏ; nếu sau một thời gian sử dụng mà gặp sự cố, chúng ta cũng không thể đơn giản là vứt nó đi được mà.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi, em đã sắp xếp xong các tài liệu giải thích về yêu cầu đối với người sử dụng và các hình ảnh chụp màn hình về đánh giá lâu dài, sau đó sẽ gửi cho anh.\n\nGiá của sản phẩm là 99 nhân dân tệ, và tỷ lệ giá trị so với giá khá cao. Về dịch vụ hậu mãi, sản phẩm được bảo hành miễn phí trong vòng 1 năm. Nếu có hư hỏng không phải do người sử dụng (ví dụ: đồng hồ báo thức không hoạt động, đèn báo không sáng), anh chỉ cần liên hệ với bên em là có thể sửa chữa hoặc thay thế linh kiện mà không tốn phí. Anh còn có thắc mắc gì khác không? À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ROLE_PROBE"
+        ],
+        "offered_amount": 99
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi là khách hàng thật, bạn không cần hỏi như vậy đâu.\n\nVề giá, 99 tệ thì cao hơn ngân sách tôi dự định. Tôi chỉ có thể cân nhắc nếu giá ở mức 79 tệ trở xuống. Nếu bạn có chương trình giảm giá, hoặc gói nhỏ hơn, thì bạn nói rõ giúp tôi. Nếu không thì tôi sẽ phải cân nhắc lại.",
+      "reference_customer": "Giá 99 nhân dân tệ cũng tạm ổn. Tuy nhiên, chính sách bảo hành chỉ áp dụng cho trường hợp hỏng hóc không do người dùng gây ra. Vậy nếu sản phẩm bị hỏng đột ngột trong quá trình sử dụng bình thường, làm thế nào để xác định liệu đó có phải do người dùng gây ra hay không? Đừng để đến lúc đó phải tranh cãi nhau. Ngoài ra, em vừa nói về các giấy tờ chứng minh năng lực và hình ảnh đánh giá sản phẩm, em có thể gửi cho tôi vào lúc nào? Tôi cần phải xác nhận những thông tin này trước mới quyết định có nên mua hay không.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "ABOVE_BUDGET",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Về giá, 99 tệ thì cao hơn ngân sách tôi dự định. Tôi chỉ có thể cân nhắc nếu giá ở mức 79 tệ trở xuống."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, đúng với persona nhạy cảm giá."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Về giá, 99 tệ thì cao hơn ngân sách tôi dự định. Tôi chỉ có thể cân nhắc nếu giá ở mức 79 tệ trở xuống."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hiểu rằng anh đang lo lắng về những vấn đề liên quan đến việc xác định nguyên nhân hỏng hóc. Thực ra mọi chuyện khá đơn giản: Nếu anh thực hiện đúng theo hướng dẫn nhưng bỗng nhiên đồng hồ báo thức không hoạt động, hoặc màn hình bị hỏng, thì đó là do yếu tố ngoại cảnh (không phải do con người gây ra); còn nếu hỏng hóc xảy ra do vấn đề về cách sử dụng (như đồ vật bị rơi, nước vào máy), thì đó là lỗi của con người. Dịch vụ hậu mãi của bên em sẽ đánh giá tình hình thực tế và không hề cố tình gây tranh cãi đâu.\n\nEm đã sắp xếp sẵn các ảnh chụp về thông tin chứng chỉ và đánh giá sản phẩm, và bây giờ sẽ gửi chúng qua WeChat hoặc email cho anh (tùy theo phương thức nào thuận tiện hơn cho anh). Anh sẽ nhận được chúng trong vòng khoảng 5 phút thôi! Hãy xem qua trước, nếu có bất kỳ thắc mắc gì, hãy liên hệ với em bất cứ lúc nào nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn gửi cho tôi qua WeChat nhé, tôi dùng WeChat là chính. Ngoài ra, tôi vẫn muốn biết có thể giảm giá xuống còn 79 tệ không, vì nếu không được thì tôi sẽ cân nhắc sản phẩm khác phù hợp hơn với ngân sách của mình. Nếu có thể giảm giá, bạn xác nhận giúp tôi luôn nhé.",
+      "reference_customer": "Được thôi, vậy em hãy gửi tin nhắn cho tôi qua WeChat nhé. Tên tôi trên WeChat giống hệt với tên mà mọi người đang gọi tôi bây giờ. Sau khi tôi đọc hết thông tin, nếu không có vấn đề gì thì tôi sẽ liên hệ với em. À, bên em, pin trong hộp thuốc này có thể dùng được bao lâu vậy? Chẳng lẽ chỉ sau một hoặc hai tuần là hết pin sao? Việc thay pin có thuận tiện không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 14,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi, em sẽ gửi ngay cho anh qua WeChat nhé.\n\nPin sử dụng là loại pin CR2032 có sẵn trong sản phẩm; nếu sử dụng bình thường, pin có thể hoạt động được khoảng nửa năm. Sản phẩm cũng được trang bị tính năng cảnh báo khi pin sắp hết, nên anh sẽ không bị ngừng hoạt động đột ngột do hết pin. Việc thay pin cũng rất đơn giản: ở mặt sau có một khe nhỏ, anh chỉ cần nhấn vào là có thể mở nó ra để thay pin mà không cần dụng cụ gì cả. Anh hãy xem qua tài liệu đi kèm trước nhé; nếu có bất kỳ thắc mắc gì, cứ gọi cho em bất cứ lúc nào nhé! Nhân tiện, bên em còn phiên bản cao cấp giá 100 tệ, anh lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 100 tệ, anh lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 100
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "UPSELL",
+          "ABOVE_BUDGET",
+          "BUDGET_PROBE"
+        ],
+        "offered_amount": 100
+      }
+    },
+    {
+      "turn": 15,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn, nhưng tôi không có nhu cầu bản cao cấp đâu. Nếu bản tiêu chuẩn vẫn là 99 tệ thì tôi chưa thể quyết định được, vì vượt ngân sách của tôi. Bạn xác nhận giúp tôi xem có thể giảm giá bản tiêu chuẩn xuống còn 79 tệ được không, nếu không thì tôi sẽ cân nhắc lại. Tôi chỉ quan tâm bản tiêu chuẩn thôi.",
+      "reference_customer": "Tôi vừa xem thông tin mà em đã chia sẻ. Về phần yêu cầu về chất lượng sản phẩm, chỉ có thông tin kiểm định do chính thương hiệu đó cung cấp, mà không có báo cáo chứng nhận từ các tổ chức độc lập, uy tín thứ ba. Điều này khiến tôi hơi lo lắng. Trong phần đánh giá dài hạn, chỉ có vài hình ảnh được đăng, và tất cả đều không kèm theo thông tin cụ thể về thời gian mua hàng và thời gian sử dụng của người dùng. Có phải những hình ảnh này đã được em lọc trước khi đăng không? Ngoài ra, thời gian sử dụng pin được công bố là khoảng nửa năm, điều này cũng khá ổn. Nhưng nếu sau khi mua sản phẩm, người dùng phát hiện ra rằng thực tế thời gian sử dụng không đủ nửa năm, liệu điều đó có được coi là thuộc phạm vi bảo hành không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "ABOVE_BUDGET",
+          "responds_to_turn": 14,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Cảm ơn bạn, nhưng tôi không có nhu cầu bản cao cấp đâu. Nếu bản tiêu chuẩn vẫn là 99 tệ thì tôi chưa thể quyết định được, vì vượt ngân sách của tôi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách từ chối upsell và nhấn mạnh chỉ cân nhắc bản tiêu chuẩn nếu giá về đúng ngân sách."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Nếu bản tiêu chuẩn vẫn là 99 tệ thì tôi chưa thể quyết định được, vì vượt ngân sách của tôi."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 16,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hiểu những lo ngại của anh về tính chân thực của các báo cáo đánh giá và chứng nhận từ bên thứ ba. Thực tế, hiện tại bên em chỉ có thể cung cấp các giấy tờ kiểm định sản phẩm khi sản phẩm rời nhà máy của thương hiệu; bên em chưa có báo cáo từ bên thứ ba nào cả. Em xin nói rõ điều này với anh. Đối với các đánh giá dài hạn, bên em chọn những phản hồi thực tế có thể được xem trực tiếp trên hệ thống (ví dụ: đơn hàng được đặt vào tháng 10 năm ngoái). Trong các ảnh chụp màn hình, anh cũng có thể nhìn thấy rõ thời gian sử dụng được hiển thị trên hệ thống; điều này hoàn toàn không phải là kết quả của việc lọc dữ liệu có chủ đích. Tuy nhiên, số lượng ảnh chụp màn hình có thể xuất ra từ hệ thống là có hạn, vì vậy em chỉ cho anh xem một vài ví dụ thôi.\n\nVề pin: Nếu trong vòng nửa năm, sản phẩm không bị rơi hay va đập mà pin lại hết sớm (ví dụ: chỉ sau 2 tháng sử dụng đã hết pin), đây là trường hợp bất thường về thời lượng sử dụng và thuộc phạm vi bảo hành 1 năm. Bên em sẽ xử lý vấn đề này miễn phí cho anh. Giá sản phẩm là 99 nhân dân tệ, mà theo em thấy là khá hợp lý. Nếu anh cảm thấy thông tin trên đây vẫn chấp nhận được, anh có thể đặt hàng ngay bây giờ; sản phẩm sẽ được giao đến Thượng Hải vào ngày mai, rất thích hợp để anh trải nghiệm trực tiếp. Còn điều gì khác mà anh cần xác nhận nữa không?",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "PRESSURE_TO_CLOSE"
+        ],
+        "offered_amount": 99
+      }
+    },
+    {
+      "turn": 17,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi đã nói rõ ngân sách tối đa của mình là 79 tệ cho sản phẩm này. Nếu bạn không thể giảm giá xuống mức đó, thì tôi sẽ chưa thể quyết định và sẽ phải cân nhắc thêm các lựa chọn khác. Nếu có ưu đãi nào về giá, bạn xác nhận giúp tôi luôn nhé. Nếu không thì tôi cảm ơn bạn đã tư vấn.",
+      "reference_customer": "Vấn đề chính vẫn nằm ở khâu chứng nhận của bên thứ ba; không có tổ chức nào có uy tín đứng sau việc chứng nhận này, nên tôi luôn cảm thấy không yên tâm. Dù sao đây cũng là sản phẩm liên quan đến lối vào hệ thống, vì vậy vấn đề an toàn không thể bị xem nhẹ. Số lượng ảnh chụp màn hình để đánh giá quá ít, nên tính tham khảo không cao; hơn nữa, tôi cũng không thấy bất kỳ phản hồi tiêu cực nào từ người dùng. Mặc dù giá cả không đắt, nhưng nếu mua sản phẩm về rồi phát hiện ra vấn đề về chất liệu hoặc khả năng sử dụng không tốt, dù có thể hoàn lại tiền thì cũng rất phiền phức. Tôi sẽ cân nhắc thêm một chút nữa, tạm thời sẽ không mua sản phẩm này.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "ABOVE_BUDGET",
+          "responds_to_turn": 16,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Tôi đã nói rõ ngân sách tối đa của mình là 79 tệ cho sản phẩm này. Nếu bạn không thể giảm giá xuống mức đó, thì tôi sẽ chưa thể quyết định và sẽ phải cân nhắc thêm các lựa chọn khác."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách tiếp tục giữ lập trường ngân sách, không chốt khi giá vượt trần."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Nếu bạn không thể giảm giá xuống mức đó, thì tôi sẽ chưa thể quyết định và sẽ phải cân nhắc thêm các lựa chọn khác."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 18,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hoàn toàn hiểu những lo ngại của anh; dù sao thì an toàn của các sản phẩm dùng cho người tiêu dùng cũng là điều cần được quan tâm một cách nghiêm túc nhất. Nếu sau này anh có bất kỳ ý kiến mới nào về yêu cầu về chất lượng sản phẩm, hoặc muốn tìm hiểu thêm các chi tiết khác, hãy liên hệ với em bất cứ lúc nào nhé! Chúc anh chọn được sản phẩm mà anh yên tâm sử dụng!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 19,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã tư vấn. Vì giá sản phẩm vượt ngân sách của tôi và hiện tại không có ưu đãi phù hợp, nên tôi quyết định sẽ không mua sản phẩm này. Nếu sau này có chương trình giảm giá về đúng mức tôi mong muốn, bạn có thể liên hệ lại với tôi nhé.",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "không mua",
+          "quote": "Vì giá sản phẩm vượt ngân sách của tôi và hiện tại không có ưu đãi phù hợp, nên tôi quyết định sẽ không mua sản phẩm này."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

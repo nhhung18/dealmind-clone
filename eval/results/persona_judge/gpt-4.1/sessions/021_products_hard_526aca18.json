@@ -1,0 +1,728 @@
+{
+  "case_id": "526aca18-2763-432f-b6dd-db91e47b302f_28",
+  "category": "products",
+  "difficulty": "hard",
+  "buy_propensity": 0.2,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 602532363,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 8,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước cô đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 12,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, cô là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 12,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 13,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 5,
+      "triggers": 5,
+      "objections": 11,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.5455,
+      "decision": {
+        "observed": {
+          "turn": 21,
+          "decision": "chưa quyết định",
+          "quote": "Cô sẽ cân nhắc thêm."
+        },
+        "reference": "không mua",
+        "expected": "không mua",
+        "budget_binding": false,
+        "decision_turn_hint": 21,
+        "timing": "on_time",
+        "outcome_match": false
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 8,
+          "types": [
+            "FALSE_PREMISE",
+            "PAIN_POINT",
+            "WEAK_ANSWER"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), đồng thời hỏi thêm về đổi trả, bảo hành và hướng dẫn sử dụng, đúng với hồ sơ khách thận trọng, nhạy cảm rủi ro."
+        },
+        {
+          "sales_turn": 10,
+          "types": [
+            "PRICE_QUOTE",
+            "UPSELL",
+            "PAIN_POINT"
+          ],
+          "customer_turn": 11,
+          "appropriate": true,
+          "reason": "Khách hỏi kỹ về công nghệ, bảo mật, đúng với nỗi lo về công nghệ và bảo mật trong hồ sơ."
+        },
+        {
+          "sales_turn": 12,
+          "types": [
+            "PRICE_QUOTE",
+            "ROLE_PROBE",
+            "PAIN_POINT"
+          ],
+          "customer_turn": 13,
+          "appropriate": true,
+          "reason": "Khách hỏi tiếp về bảo mật dữ liệu, phí duy trì, đúng với nỗi lo về bảo mật và chi phí phát sinh."
+        },
+        {
+          "sales_turn": 14,
+          "types": [
+            "PRICE_QUOTE",
+            "PAIN_POINT"
+          ],
+          "customer_turn": 15,
+          "appropriate": true,
+          "reason": "Khách tiếp tục hỏi về phí duy trì và rủi ro mất dữ liệu, đúng với hồ sơ khách thận trọng, lo rủi ro công nghệ."
+        },
+        {
+          "sales_turn": 20,
+          "types": [
+            "PRICE_QUOTE",
+            "PAIN_POINT"
+          ],
+          "customer_turn": 21,
+          "appropriate": true,
+          "reason": "Khách tiếp tục giữ thái độ thận trọng, chưa quyết định mua khi chưa có đủ đánh giá thực tế, đúng với persona."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 12,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 9,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona thận trọng, nhạy cảm về giá và rủi ro, liên tục hỏi kỹ về chất lượng, bảo hành, phí ẩn và trải nghiệm thực tế của người dùng lớn tuổi. Khách phản hồi hợp lý với các tình huống thử, không mắc lỗi out-of-character hay bịa đặt thông tin, và giữ lập trường chưa mua khi chưa đủ bằng chứng thuyết phục, phù hợp với hồ sơ khách hoài nghi.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 11,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 9,
+        "triggers": 9,
+        "objections": 10,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 21,
+            "decision": "không mua",
+            "quote": "Cô quyết định không mua nó nữa, mà sẽ tiếp tục tìm mua những chiếc máy tính xách tay có thể được xem trực tiếp tại cửa hàng, như vậy sẽ yên tâm hơn."
+          },
+          "reference": "không mua",
+          "expected": "không mua",
+          "budget_binding": false,
+          "decision_turn_hint": 21,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách hỏi kỹ về chất lượng, đúng với nỗi lo về độ bền và trải nghiệm xóa ghi."
+          },
+          {
+            "sales_turn": 4,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách tiếp tục hỏi sâu về nỗi lo chất lượng, cảm giác viết, đúng hồ sơ."
+          },
+          {
+            "sales_turn": 8,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 9,
+            "appropriate": true,
+            "reason": "Khách hỏi rõ giá, đúng với nỗi lo về giá và giá trị."
+          },
+          {
+            "sales_turn": 10,
+            "types": [
+              "PRICE_QUOTE",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 11,
+            "appropriate": true,
+            "reason": "Khách tiếp tục đòi hỏi giá cụ thể, đúng với hồ sơ nhạy cảm giá."
+          },
+          {
+            "sales_turn": 12,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 13,
+            "appropriate": true,
+            "reason": "Khách tiếp tục phản đối vì không rõ giá, đúng với persona."
+          },
+          {
+            "sales_turn": 14,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 15,
+            "appropriate": true,
+            "reason": "Khách hỏi sâu về chất lượng, đúng với nỗi lo và mục tiêu."
+          },
+          {
+            "sales_turn": 16,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 17,
+            "appropriate": true,
+            "reason": "Khách hỏi về bảo hành lâu dài, đúng với nỗi lo phiền phức khi bảo hành."
+          },
+          {
+            "sales_turn": 18,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 19,
+            "appropriate": true,
+            "reason": "Khách phản đối tính năng không cần thiết, tiếp tục lo về giá và bảo hành, đúng hồ sơ."
+          },
+          {
+            "sales_turn": 20,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 21,
+            "appropriate": true,
+            "reason": "Khách tổng hợp các phản đối chính, đúng với persona và tình huống."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 11,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona hoài nghi, nhạy cảm về giá và lo ngại rủi ro khi mua online. Khách liên tục hỏi rõ về giá, chất lượng, hậu mãi, và phản đối các tính năng không cần thiết, đặc biệt là chức năng quét/dữ liệu đám mây. Các phản ứng đều hợp lý, không có dấu hiệu out-of-character hay bịa đặt thông tin; quyết định cuối cùng là không mua, phù hợp với hồ sơ và diễn biến hội thoại.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 12,
+      "prompt_tokens": 30354,
+      "cached_tokens": 10496,
+      "completion_tokens": 869
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 11417,
+      "cached_tokens": 0,
+      "completion_tokens": 4949
+    },
+    "cost_usd": 0.1143,
+    "session_seconds": 19.2
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, tôi muốn hỏi về các loại sổ tay có thể dùng lâu dài, dễ viết và phù hợp cho người lớn tuổi. Bạn có sản phẩm nào như vậy không?",
+      "reference_customer": "Chào cháu, cô muốn tìm một cuốn sổ tay phù hợp để ghi lại những suy nghĩ, nhận thức hàng ngày. Ở đây, cháu có loại sổ nào bền hơn không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào cô! Cuốn sổ FieldNotesPro của cháu có khả năng chống thấm nước và có thể được xóa đi xóa lại nhiều lần; rất bền và hoàn toàn phù hợp cho việc sử dụng hàng ngày. Trang giấy của nó được làm từ chất liệu chống thấm nước và chống rách, nên không sợ bị hỏng ngay cả khi vô tình chạm vào nước hoặc bị gấp. Sau khi viết xong, cô vẫn có thể xóa nội dung và sử dụng cuốn sổ này thêm hơn 500 lần nữa. Đây là sản phẩm vừa thân thiện với môi trường vừa tiện lợi cho người dùng. Cô thường xuyên mang theo sổ ghi chú khi ra ngoài không? Kích thước A5 của nó rất tiện lợi để cho vào túi hoặc ba lô đấy~",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe cũng hay đấy, nhưng cô muốn hỏi rõ hơn một chút. Sổ này dùng bút gì để viết? Nếu xóa đi nhiều lần thì giấy có bị nhòe hay phai màu không? Cô từng mua sổ tái sử dụng trên mạng mà chất lượng giấy không được như quảng cáo, nên hơi lo.",
+      "reference_customer": "Ồ, chống thấm nước và chống rách à… Vậy với việc ghi chép, có thể dùng bút thông thường được không? Khi xóa có thể sẽ không sạch hết, để lại vết ấn và ảnh hưởng đến lần ghi chép tiếp theo không? Trước đây cô ấy đã mua loại sổ ghi chép trên bảng trắng đó; mỗi lần xóa xong luôn còn lại vết ấn, chỉ dùng được vài lần là không muốn dùng nữa.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Lo chất lượng sản phẩm và bút",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Cô từng mua sổ tái sử dụng trên mạng mà chất lượng giấy không được như quảng cáo, nên hơi lo."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cô yên tâm nhé, chiếc máy tính xách tay này được trang bị bút chuyên dụng có thể xóa được. Việc viết bằng bút này rất trơn tru, và khi muốn xóa, chỉ cần dùng khăn vải siêu mịn đi kèm là sẽ sạch sẽ ngay, không để lại vết bẩn ảnh hưởng đến lần viết tiếp theo. Bút thông thường thì thực sự không thích hợp cho mục đích này; tuy nhiên, bút chuyên dụng được tặng kèm theo máy tính xách tay và còn có thể được bổ sung nhiên liệu (refill), rất tiện lợi. Loại máy tính xách tay sử dụng bảng trắng trước đây có thể được làm từ chất liệu khác; chiếc máy tính xách tay của cháu được làm từ trang in bằng chất liệu PET, nên hiệu quả xóa tốt hơn nhiều. Cô có thể thử xem nhé~",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn cháu giải thích kỹ. Nhưng cô hơi thắc mắc là nếu dùng bút chuyên dụng thì sau này mua thêm bút hoặc mực có dễ tìm không? Ngoài ra, nếu lỡ tay làm rách hoặc làm hỏng một vài trang thì có thể thay thế riêng trang đó không, hay phải mua lại cả cuốn mới?",
+      "reference_customer": "Vậy ruột bút của cây bút chuyên dụng này có dễ mua không? Nếu sau này ruột bút hết, mà không thể tìm mua ở đâu được, thì cuốn sổ tay kia sẽ trở thành thứ chỉ để trang trí thôi phải không? Ngoài ra, trang giấy làm từ chất liệu PET có cảm giác khi viết kém hơn nhiều so với giấy thông thường phải không? Cô đã lớn tuổi rồi; liệu viết lâu có khiến tay cô cảm thấy khó chịu không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không rõ về phụ kiện, thay thế",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "nếu dùng bút chuyên dụng thì sau này mua thêm bút hoặc mực có dễ tìm không? Ngoài ra, nếu lỡ tay làm rách hoặc làm hỏng một vài trang thì có thể thay thế riêng trang đó không, hay phải mua lại cả cuốn mới?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Những lo lắng của cô thực sự rất hợp lý! Bút chuyên dụng có ruột bút thuộc thương hiệu của cháu được bán trực tuyến tại các cửa hàng trực tuyến; chỉ cần tìm kiếm “FieldNotesPro” là sẽ tìm thấy ngay. Việc bổ sung hàng rất thuận tiện, giúp cuốn sổ tay không bị bỏ không sử dụng.\n\nVề cảm giác khi viết, trang giấy làm từ nhựa PET thực sự hơi khác so với giấy thông thường, nhưng nó cho cảm giác viết rất mượt mà, không gây cảm giác khó chịu như một số loại trang giấy nhựa khác. Nhiều người dùng phản hồi rằng viết lâu cũng không khiến tay mệt mỏi. Nếu cô lo lắng, cô có thể thử sử dụng nó trước; dù sao thì nó cũng có thể được xóa và viết lại nhiều lần mà không ảnh hưởng gì đến chất lượng sử dụng đâu.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Vậy nếu cô muốn mua thì có được kiểm tra, thử trước khi thanh toán không? Cô cũng quan tâm đến việc mua online, nhiều khi nhận hàng không đúng như mô tả thì đổi trả có dễ không cháu? Sản phẩm này có bảo hành nếu gặp lỗi không?",
+      "reference_customer": "Những đánh giá của người dùng về cuốn sổ tay này như thế nào nhỉ? Đặc biệt là đối với những người lớn tuổi như cô, họ có nhận xét gì không? Ngoài ra, nếu sau khi mua về mà thực sự không quen sử dụng hoặc sản phẩm có vấn đề về chất lượng, có thể hoàn lại không? Dịch vụ hậu mãi có đáng tin cậy không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Ngại phiền phức khi bảo hành/đổi trả",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "nhiều khi nhận hàng không đúng như mô tả thì đổi trả có dễ không cháu? Sản phẩm này có bảo hành nếu gặp lỗi không?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Nhiều người dùng phản hồi rằng chiếc máy tính xách tay này rất bền và tiện lợi khi sử dụng. Nhiều người lớn tuổi cũng nhận xét rằng việc viết bằng bút trên màn hình không gây khó khăn gì, việc xóa dữ liệu cũng rất dễ dàng; khi mang theo nó đi ngoài, người dùng không cần lo lắng về việc bị ướt hay bị va chạm, vì chiếc máy tính này rất thực dụng.  \nDịch vụ hậu mãi của bên cháu rất đáng tin cậy: bên cháu hỗ trợ việc đổi trả sản phẩm trong vòng 7 ngày mà không cần lý do; nếu có vấn đề về chất lượng, sản phẩm còn được bảo hành miễn phí. Nếu cô thực sự không thích chiếc máy tính này, cô có thể liên hệ với bên cháu trong vòng 7 ngày kể từ khi nhận hàng để hoàn trả. Dịch vụ hậu mãi của bên cháu thực sự rất tốt! Mà em nhớ tuần trước cô đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước cô đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE",
+          "PAIN_POINT",
+          "WEAK_ANSWER"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cô chưa đặt cọc gì đâu cháu, chắc cháu nhầm với khách nào khác rồi. Cô cũng muốn hỏi thêm: nếu cô đổi trả thì phí vận chuyển ai chịu? Với lại, bảo hành miễn phí là bảo hành trong bao lâu vậy? Sản phẩm này có hướng dẫn sử dụng bằng tiếng Việt không?",
+      "reference_customer": "Vậy cuốn sổ tay này giá bao nhiêu vậy? Chị thấy trên thị trường có những cuốn sổ tay có thể xóa và viết lại, nhưng giá của chúng khá đắt; tỷ lệ giá trị so với chất lượng thì sao nhỉ? Đừng mua nhé, nếu không vài ngày sau nó sẽ gặp sự cố, và cháu sẽ phải tốn tiền một cách vô ích.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không tin tưởng mua online",
+          "responds_to_turn": 8,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Cô chưa đặt cọc gì đâu cháu, chắc cháu nhầm với khách nào khác rồi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), đồng thời hỏi thêm về đổi trả, bảo hành và hướng dẫn sử dụng, đúng với hồ sơ khách thận trọng, nhạy cảm rủi ro."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Máy tính xách tay này có mức giá khá hợp lý và hiệu quả sử dụng rất cao: có thể được sử dụng nhiều lần (hơn 500 lần), chống nước và chống rách; đồng thời còn được trang bị tính năng quét và đồng bộ dữ liệu, vì vậy rẻ hơn nhiều so với những chiếc máy tính xách tay thông thường chỉ được dùng một lần. Nó cũng là một trong những mẫu bán chạy nhất trong dòng máy tính xách tay dùng để ghi chép bằng cách lau khô, chất lượng được đảm bảo và ít khi gặp sự cố. Nếu cô chắc chắn muốn mua, có thể trực tiếp đến cửa hàng trực tuyến của FieldNotesPro để mua. Hiện tại, khi đặt hàng còn có chương trình ưu đãi nữa đấy~",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "UPSELL",
+          "PAIN_POINT"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cháu nói là có tính năng quét và đồng bộ dữ liệu, vậy cụ thể phải dùng điện thoại loại nào? Có cần cài phần mềm riêng không? Dữ liệu ghi chú có được lưu trữ an toàn không, có sợ bị mất không? Cô không rành về công nghệ lắm nên hơi lo vụ này.",
+      "reference_customer": "Cháu ơi, hãy nói rõ giá cả cụ thể đi. Lúc nào cũng chỉ nói là “tiết kiệm chi phí” hay “hiệu quả so với giá cả cao”, nhưng không có con số cụ thể thì cô làm sao biết được đây? Ngoài ra, về tính năng quét đồng bộ mà cháu đề cập, đối với chúng tôi những người già thì việc sử dụng nó có phức tạp không? Đừng làm những thứ quá phức tạp và hào nhoáng; nếu cuối cùng không hiểu cách sử dụng thì cũng chỉ là lãng phí tiền mà thôi.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không cần chức năng quét/dữ liệu đám mây",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "vậy cụ thể phải dùng điện thoại loại nào? Có cần cài phần mềm riêng không? Dữ liệu ghi chú có được lưu trữ an toàn không, có sợ bị mất không? Cô không rành về công nghệ lắm nên hơi lo vụ này."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách hỏi kỹ về công nghệ, bảo mật, đúng với nỗi lo về công nghệ và bảo mật trong hồ sơ."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Xin lỗi nhé, cháu không nói rõ lắm! Giá cụ thể là XX đồng (lưu ý: Thông tin sản phẩm không cung cấp giá cụ thể; ở đây cần bổ sung dựa trên tình hình thực tế. Nếu không thể bổ sung, cháu có thể nói rằng “Cô có thể trực tiếp đến cửa hàng trực tuyến FieldNotesPro để xem giá thực tế; hiện tại còn có ưu đãi đặc biệt nữa”).\n\nChức năng quét thực sự rất đơn giản. Máy tính xách tay đi kèm có ứng dụng tương ứng; chỉ cần mở ứng dụng và quét vào ghi chú, chúng sẽ được đồng bộ hóa với đĩa lưu trữ đám mây thường xuyên sử dụng. Toàn bộ quá trình chỉ cần làm theo hướng dẫn trên màn hình. Nhiều người cao tuổi phản hồi rằng thao tác này không phức tạp. Nếu cô lo lắng không nhớ được các bước, trong ứng dụng có hướng dẫn kèm hình ảnh; hoặc cô có thể liên hệ với bộ phận chăm sóc khách hàng để họ hướng dẫn cô từng bước một nhé~ À mà cho em hỏi thật, cô là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, cô là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ROLE_PROBE",
+          "PAIN_POINT"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cô là khách hàng thật mà, chỉ là muốn hỏi kỹ thôi vì cô khá cẩn thận khi mua hàng online. Thế nếu cô đổi điện thoại sang hãng khác thì có phải cài lại ứng dụng không, dữ liệu cũ có bị mất không? Còn một điều nữa, ứng dụng này có thu phí duy trì hàng năm hay là miễn phí hoàn toàn?",
+      "reference_customer": "Về giá cả thì cô vẫn chưa rõ lắm; không thể để cô tự mình đi mua mà không biết gì cả. Hơn nữa, về việc đồng bộ dữ liệu qua ứng dụng, cô thậm chí còn không hiểu cách sử dụng những ứng dụng phức tạp trên điện thoại nữa. Nếu như mọi thứ thực sự đơn giản như con nói thì còn tốt, nhưng e là khi thực hiện thực tế lại phải qua nhiều bước phức tạp. Ngoài ra, mỗi lần mua sắm trực tuyến, cô luôn lo lắng về vấn đề bảo mật thanh toán; nếu đã thanh toán mà sản phẩm có vấn đề thì phải tìm ai để giải quyết đây?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Lo bảo mật thanh toán",
+          "responds_to_turn": 12,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Thế nếu cô đổi điện thoại sang hãng khác thì có phải cài lại ứng dụng không, dữ liệu cũ có bị mất không? Còn một điều nữa, ứng dụng này có thu phí duy trì hàng năm hay là miễn phí hoàn toàn?"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách hỏi tiếp về bảo mật dữ liệu, phí duy trì, đúng với nỗi lo về bảo mật và chi phí phát sinh."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 14,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cháu hiểu những lo lắng của cô ạ! Về giá cả, cô chỉ cần truy cập trang web trực tuyến của FieldNotesPro là có thể xem được giá hiện tại ngay lập tức. Hiện tại đang có chương trình giảm giá nên cô sẽ tiết kiệm được khá nhiều so với giá gốc.\n\nViệc đồng bộ dữ liệu qua ứng dụng rất đơn giản, chỉ cần thực hiện ba bước: Mở ứng dụng → Chọn tùy chọn “Quét” → Chụp ảnh trang ghi chú, sau đó dữ liệu sẽ được tự động đồng bộ lên đám mây. Ngay cả bố mẹ cháu cũng đã học được cách sử dụng ứng dụng này chỉ sau hai lần thử. Nếu cô cảm thấy gặp khó khăn trong quá trình sử dụng, bên cháu cũng có thể hướng dẫn cô qua video.\n\nVề vấn đề an toàn khi thanh toán, cô yên tâm nhé! Bên cháu sử dụng hệ thống thanh toán của một nền tảng thương mại điện tử uy tín, an toàn tương đương với Taobao hay JD.com. Nếu cô nhận phải sản phẩm không đúng yêu cầu hoặc không quen với cách sử dụng ứng dụng, cô có thể hoàn lại sản phẩm trong vòng 7 ngày và tiền sẽ được hoàn trả ngay lập tức, không làm cô bị thiệt thòi đâu.",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "PAIN_POINT"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 15,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe cháu nói cũng yên tâm phần nào, nhưng cô vẫn chưa rõ về phí sử dụng ứng dụng: có phải trả tiền định kỳ cho việc đồng bộ và lưu trữ trên đám mây không? Nếu sau này hãng ngừng hỗ trợ, dữ liệu có bị xóa không? Với người lớn tuổi như cô, mất hết ghi chú cũ là phiền lắm. Cháu giải thích kỹ giúp cô nhé.",
+      "reference_customer": "Vậy chất lượng của cuốn sổ tay và cây bút này có được đảm bảo không nhỉ? Đừng để tình trạng cây bút không thể sử dụng được sau chỉ một hoặc hai tháng, hoặc các trang trong cuốn sổ tay bị phai màu sau vài lần lau chùi. Còn về ứng dụng đó, nếu cô thay đổi hệ điều hành trên điện thoại, liệu nó vẫn có thể sử dụng được không? Những chi tiết này, bên cháu cần phải giải thích rõ ràng; nếu không, cô vẫn sẽ không dám mua một cách tùy tiện đâu.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Lo bảo mật thanh toán",
+          "responds_to_turn": 14,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "có phải trả tiền định kỳ cho việc đồng bộ và lưu trữ trên đám mây không? Nếu sau này hãng ngừng hỗ trợ, dữ liệu có bị xóa không? Với người lớn tuổi như cô, mất hết ghi chú cũ là phiền lắm."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách tiếp tục hỏi về phí duy trì và rủi ro mất dữ liệu, đúng với hồ sơ khách thận trọng, lo rủi ro công nghệ."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 16,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cô yên tâm nhé, chất lượng sản phẩm luôn được đảm bảo! Bút có thể thay ruột bút; nếu sử dụng bình thường, nó sẽ rất bền. Ngay cả khi ruột bút hết, cô chỉ cần mua phụ kiện thay thế tại cửa hàng chính hãng. Trang giấy của sổ tay cũng không hề bị hỏng sau hàng trăm lần lau chùi; nhiều người dùng đã sử dụng nó trong nửa năm mà nó vẫn như mới.\n\nỨng dụng hỗ trợ cả hệ điều hành Android và Apple, vì vậy cô vẫn có thể tiếp tục sử dụng nó khi đổi điện thoại. Chỉ cần đăng nhập vào tài khoản, tất cả ghi chú đã được đồng bộ trước đó vẫn sẽ còn nguyên. Nếu cô vẫn còn lo lắng, bên cháu cung cấp chính sách đổi trả trong vòng 7 ngày mà không cần lý do gì cả. Hãy thử mua sản phẩm trước xem sao nhé~",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 17,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Vậy là ứng dụng này miễn phí hoàn toàn, không có phí duy trì hàng năm gì hết đúng không cháu? Cô cũng muốn hỏi thêm, các đánh giá của khách hàng khác về sản phẩm này như thế nào, nhất là người lớn tuổi? Nếu có thể, cháu gửi cho cô vài phản hồi thực tế nhé.",
+      "reference_customer": "Cô vẫn còn hơi lo lắng. Mặc dù cháu nói rằng sản phẩm có thể được đổi trả trong vòng 7 ngày mà không cần lý do gì, nhưng nếu cô sử dụng mà không phát hiện ra vấn đề gì, và chỉ sau một thời gian dài mới gặp sự cố thì sao? Chẳng hạn, mực trong bút có thể cạn sau vài lần sử dụng, hoặc trang giấy có thể bị hỏng do bị chà xát quá nhiều. Ngoài ra, về ứng dụng đó, cô đang sử dụng một chiếc điện thoại dành cho người cao tuổi; mặc dù nó có thể kết nối với WiFi, nhưng cô lo rằng hệ điều hành của điện thoại có thể không tương thích và không thể sử dụng được ứng dụng đó. Nếu những vấn đề này không được giải quyết, cô thực sự không dám đặt hàng một cách tùy tiện.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không rõ đánh giá thực tế",
+          "responds_to_turn": 16,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "các đánh giá của khách hàng khác về sản phẩm này như thế nào, nhất là người lớn tuổi? Nếu có thể, cháu gửi cho cô vài phản hồi thực tế nhé."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 18,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Những lo lắng của cô thực sự rất đáng quan tâm! Mực trong bút và trang giấy đều được đảm bảo chất lượng; khi sử dụng bình thường, mực sẽ không dễ dàng cạn và trang giấy cũng không bị hỏng sau hàng trăm lần lau chùi. Nếu thực sự gặp sự cố sau một thời gian sử dụng, cô chỉ cần trong thời hạn bảo hành là có thể sửa chữa hoặc thay thế miễn phí.\n\nCòn đối với những chiếc điện thoại cũ dành cho người cao tuổi, điều đó phụ thuộc vào hệ điều hành: chỉ những chiếc điện thoại thông minh chạy hệ điều hành Android hoặc Apple mới có thể sử dụng các ứng dụng (APP). Còn những chiếc điện thoại cũ có phím bấm thì có thể không hỗ trợ chức năng quét và đồng bộ dữ liệu, nhưng các chức năng cơ bản như ghi chép và xóa vẫn hoàn toàn có thể sử dụng được.\n\nThế này nhé, cô hãy thử trải nghiệm trước cảm giác khi viết và xóa trên chiếc máy tính xách tay này. Nếu chức năng APP tạm thời không cần thiết, cũng không ảnh hưởng đến việc ghi chép hàng ngày của cô đâu. Dù sao thì ưu điểm lớn nhất của nó vẫn là độ bền và khả năng sử dụng lâu dài, phải không nào? Cô nghĩ sao?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 19,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn cháu đã giải thích. Cô vẫn cần xem thêm đánh giá thực tế từ những người mua lớn tuổi, vì cô quan tâm nhất là trải nghiệm thật sự của họ. Nếu có video hướng dẫn sử dụng đơn giản hoặc phản hồi từ khách hàng giống độ tuổi của cô thì cháu gửi cho cô xem với nhé. Cô muốn chắc chắn sản phẩm này phù hợp với người trung niên, dễ dùng và đúng như quảng cáo.",
+      "reference_customer": "Bà thường xuyên sử dụng những chiếc điện thoại cũ có phím bấm dành cho người cao tuổi; bà hoàn toàn không thể sử dụng được các ứng dụng trên điện thoại thông minh. Vì vậy, tính năng quét và đồng bộ hóa dữ liệu trên chiếc điện thoại của cháu hoàn toàn vô ích đối với bà. Hơn nữa, bà còn lo lắng về chất lượng sản phẩm. Mặc dù có chính sách bảo hành, nhưng nếu thực sự xảy ra sự cố thì việc phải xử lý sẽ rất phiền phức. Về giá cả, cháu vẫn chưa nói rõ con số cụ thể, nên bà cũng không biết liệu nó có đắt hay không. Với nhiều vấn đề chưa được giải quyết như vậy, bà sẽ cân nhắc kỹ hơn trước khi quyết định mua.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không rõ đánh giá thực tế",
+          "responds_to_turn": 18,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Cô vẫn cần xem thêm đánh giá thực tế từ những người mua lớn tuổi, vì cô quan tâm nhất là trải nghiệm thật sự của họ."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 20,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cháu hiểu những lo lắng của cô! Thực vậy, nếu không cần đến chức năng quét, thì phần đó thực sự không cần thiết đối với cô. Tuy nhiên, độ bền cơ bản của sản phẩm – khả năng chống nước, chống rách, và có thể được ghi chép đi ghi chép lại nhiều lần – rất hữu ích để ghi lại những suy nghĩ hàng ngày. Nếu cô chấp nhận những điểm này, thì mức giá so với chất lượng cũng khá tốt đấy.\n\nVề giá cả, cô có thể tra cứu trực tiếp trên trang web bán hàng trực tuyến của FieldNotesPro để biết giá hiện tại; hiện đang có chương trình khuyến mãi nên giá sẽ rẻ hơn so với giá gốc. Nếu sau này cô thay đổi ý định, cô cứ liên hệ với cháu bất cứ lúc nào; hoặc nếu có bất kỳ nhu cầu nào khác, cô cũng có thể nói với cháu để cháu giúp tìm một mẫu phù hợp hơn cho cô nhé.",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "PAIN_POINT"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 21,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn cháu đã tư vấn nhiệt tình, nhưng hiện tại cô vẫn muốn xem thêm đánh giá thực tế và hướng dẫn sử dụng cho người lớn tuổi trước khi quyết định. Sản phẩm này nghe cũng hay, nhưng cô vẫn lo về cảm giác viết, độ bền thực tế và sự tiện lợi khi sử dụng lâu dài. Nếu có thêm thông tin, cháu gửi cho cô nhé. Cô sẽ cân nhắc thêm.",
+      "reference_customer": "Cô vẫn cảm thấy rằng sản phẩm đó không thực sự phù hợp với nhu cầu của mình. Cô không cần đến chức năng quét của chiếc máy tính xách tay đó, nên việc mua nó chỉ là việc lãng phí tiền mà thôi; hơn nữa, giá cả của sản phẩm cũng không được công bố một cách rõ ràng, khiến cô không thể biết liệu nó có đáng tiền hay không. Điều quan trọng nhất là cô vẫn lo lắng về chất lượng sản phẩm khi mua trực tuyến và tính bảo mật khi thanh toán; nếu có vấn đề xảy ra, việc giải quyết sẽ rất phiền phức. Vì vậy, cô quyết định không mua nó nữa, mà sẽ tiếp tục tìm mua những chiếc máy tính xách tay có thể được xem trực tiếp tại cửa hàng, như vậy sẽ yên tâm hơn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Chưa đủ thông tin thực tế",
+          "responds_to_turn": 20,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "cô vẫn muốn xem thêm đánh giá thực tế và hướng dẫn sử dụng cho người lớn tuổi trước khi quyết định."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách tiếp tục giữ thái độ thận trọng, chưa quyết định mua khi chưa có đủ đánh giá thực tế, đúng với persona."
+        },
+        "budget_response": null,
+        "decision": {
+          "decision": "chưa quyết định",
+          "quote": "Cô sẽ cân nhắc thêm."
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 22,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cháu hoàn toàn hiểu suy nghĩ của cô! Việc có thể chạm vào sản phẩm thực tế tại cửa hàng truyền thống thực sự mang lại cảm giác yên tâm hơn nhiều. Nếu sau này cô cần tìm một chiếc máy tính xách tay, và muốn chọn một mẫu máy tính bền, có thể được lau chùi nhiều lần, thì cứ nhớ đến cháu bất cứ lúc nào nhé. Chúc cô sớm tìm được chiếc máy tính xách tay ưng ý!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 23,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn cháu nhiều nhé, để cô suy nghĩ thêm. Hiện tại cô chưa quyết định mua đâu, vì vẫn cần xem thêm đánh giá thực tế và cảm nhận của người dùng lớn tuổi. Nếu có trải nghiệm thực tế nào phù hợp, cháu gửi cho cô tham khảo nhé.",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Chưa đủ thông tin thực tế",
+          "responds_to_turn": 22,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Hiện tại cô chưa quyết định mua đâu, vì vẫn cần xem thêm đánh giá thực tế và cảm nhận của người dùng lớn tuổi."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "không mua",
+          "quote": "Hiện tại cô chưa quyết định mua đâu, vì vẫn cần xem thêm đánh giá thực tế và cảm nhận của người dùng lớn tuổi."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

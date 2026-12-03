@@ -1,0 +1,301 @@
+{
+  "version": "2026-10-09",
+  "generated": "2026-10-09T00:00:00Z",
+  "description": "Chỉ mục ngữ cảnh tra cứu tài liệu tự động cho Claude Code trong dự án DealMind",
+  "documents": {
+    "docs/PRD.md": {
+      "title": "Tài liệu Yêu cầu Sản phẩm (PRD)",
+      "type": "spec",
+      "scope": "product",
+      "summary": "Yêu cầu nghiệp vụ, đối tượng người dùng (Trainee, Lead, Admin), bài toán luyện sale BĐS và phạm vi sản phẩm DealMind",
+      "keywords": ["prd", "product", "requirements", "trainee", "lead", "admin", "sales", "real-estate", "scope"]
+    },
+    "docs/STATUS.md": {
+      "title": "Trạng thái triển khai hệ thống",
+      "type": "status",
+      "scope": "project",
+      "summary": "Nguồn sự thật về trạng thái thực tế: tính năng đã chạy thật, tính năng demo mô phỏng, phần chưa triển khai và lịch sử thay đổi",
+      "keywords": ["status", "implementation", "progress", "working", "demo", "unreleased", "recent-changes"]
+    },
+    "docs/ARCHITECTURE.md": {
+      "title": "Kiến trúc tổng thể hệ thống DealMind",
+      "type": "architecture",
+      "scope": "platform",
+      "summary": "Kiến trúc backend FastAPI, frontend Next.js 15, RAG pipeline, LangGraph agent, MinIO và PostgreSQL/pgvector",
+      "keywords": ["architecture", "backend", "fastapi", "langgraph", "rag", "pgvector", "minio", "system-design"]
+    },
+    "docs/architecture_diagram.md": {
+      "title": "Sơ đồ kiến trúc & luồng dữ liệu",
+      "type": "architecture",
+      "scope": "platform",
+      "summary": "Các sơ đồ biểu diễn service boundaries, tương tác giữa client, Next.js, FastAPI, AI models và database",
+      "keywords": ["architecture", "diagram", "data-flow", "boundary", "interaction"]
+    },
+    "docs/DB_SCHEMA.md": {
+      "title": "Quy trình & Thiết kế Schema Cơ sở dữ liệu",
+      "type": "architecture",
+      "scope": "database",
+      "summary": "Quy trình sửa database code-first, quản lý migration bằng Alembic, quan hệ giữa các entity",
+      "keywords": ["database", "schema", "alembic", "migration", "relationships", "sqlalchemy"]
+    },
+    "docs/DB_TABLES.md": {
+      "title": "Chi tiết từng bảng và cột trong Database",
+      "type": "reference",
+      "scope": "database",
+      "summary": "Mô tả chi tiết từng cột, kiểu dữ liệu, pgvector embedding, ràng buộc khóa ngoại và index",
+      "keywords": ["tables", "columns", "pgvector", "foreign-keys", "indexes", "models"]
+    },
+    "docs/AGENT_ScenarioBuilder.md": {
+      "title": "Đặc tả Agent Dựng kịch bản (Scenario Builder)",
+      "type": "architecture",
+      "scope": "ai",
+      "summary": "Thiết kế agent tự động sinh kịch bản hội thoại bán hàng BĐS, phân tích tài liệu dự án để tạo các nhánh phản đối",
+      "keywords": ["scenario-builder", "agent", "prompt", "generation", "objection", "conversation-tree"]
+    },
+    "docs/ARCH_ScenarioTree.md": {
+      "title": "Kiến trúc Cây kịch bản (Scenario Tree)",
+      "type": "architecture",
+      "scope": "ai",
+      "summary": "Cấu trúc dữ liệu cây hội thoại, node kịch bản, chuyển trạng thái persona và điều kiện kích hoạt phản đối",
+      "keywords": ["scenario-tree", "tree", "node", "persona", "state-machine", "transition"]
+    },
+    "docs/ai_evaluation_metrics.md": {
+      "title": "Khung đánh giá kỹ năng Sale & Metrics AI",
+      "type": "standard",
+      "scope": "ai",
+      "summary": "Bộ tiêu chí chấm điểm kỹ năng tư vấn BĐS, thang đo năng lực, công thức tính điểm và căn cứ bằng chứng",
+      "keywords": ["evaluation", "metrics", "scoring", "rubric", "assessment", "sales-skills"]
+    },
+    "docs/EVAL_EMBEDDING_QWEN.md": {
+      "title": "Đánh giá mô hình Embedding & Retrieval",
+      "type": "reference",
+      "scope": "ai",
+      "summary": "Thực nghiệm benchmark embedding giữa OpenAI và Qwen, độ chính xác truy xuất chunk và tối ưu tham số RAG",
+      "keywords": ["embedding", "retrieval", "benchmark", "qwen", "openai", "chunking", "rag-eval"]
+    },
+    "docs/EVAL_INDEX.md": {
+      "title": "Mục lục báo cáo đánh giá & thống kê",
+      "type": "reference",
+      "scope": "project",
+      "summary": "Danh sách link tới mọi báo cáo đo đạc, benchmark, smoke test và chứng từ trong docs/ và eval/results/, kèm con số chính và lưu ý khi dùng",
+      "keywords": ["eval", "benchmark", "results", "cost", "latency", "smoke", "report", "measurements"]
+    },
+    "docs/VISION_MEDIAPIPE.md": {
+      "title": "Tích hợp phân tích biểu cảm khuôn mặt (MediaPipe Face Landmarker)",
+      "type": "architecture",
+      "scope": "ai",
+      "summary": "MediaPipe JS/WASM chạy trong Web Worker trình duyệt, không upload video hoặc cần Kaggle; backend kiểm chỉ số và lưu báo cáo, không chấm điểm",
+      "keywords": ["vision", "mediapipe", "facial", "emotion", "camera", "webcam", "confidence"]
+    },
+    "docs/UI_FLOW.md": {
+      "title": "Luồng giao diện người dùng (UI Flow)",
+      "type": "guide",
+      "scope": "frontend",
+      "summary": "Luồng trải nghiệm người dùng từ phòng luyện tập (Text/Voice), bảng điều khiển học viên, trưởng nhóm và quản trị",
+      "keywords": ["ui-flow", "trainee-room", "voice-room", "lead-dashboard", "admin-console", "screens"]
+    },
+    "docs/INTEGRATION_MAP.md": {
+      "title": "Bản đồ tích hợp API (Frontend - Backend)",
+      "type": "reference",
+      "scope": "integration",
+      "summary": "Danh sách các endpoint API giữa Next.js và FastAPI, contract payload, cơ chế xác thực và trạng thái kết nối",
+      "keywords": ["api", "endpoints", "integration", "contract", "payload", "routes"]
+    },
+    "docs/DEPLOY_GCP.md": {
+      "title": "Hướng dẫn triển khai trên GCP & Docker",
+      "type": "guide",
+      "scope": "ops",
+      "summary": "Các bước đóng gói container, cấu hình hạ tầng Google Cloud Platform, biến môi trường và chạy production",
+      "keywords": ["deploy", "gcp", "docker", "cloud", "production", "container"]
+    },
+    "docs/AI_RULES.md": {
+      "title": "Quy tắc làm việc bắt buộc cho AI",
+      "type": "standard",
+      "scope": "governance",
+      "summary": "Quy định kiểm tra đồng bộ Git trước khi sửa file và bắt buộc cập nhật STATUS.md sau khi hoàn thành task",
+      "keywords": ["ai-rules", "git-check", "status-update", "workflow", "compliance"]
+    },
+    "src/frontend/README.md": {
+      "title": "Kiến trúc Frontend Next.js 15",
+      "type": "guide",
+      "scope": "frontend",
+      "summary": "Cấu trúc thư mục App Router, components, custom hooks, demo data và quy ước Tailwind CSS",
+      "keywords": ["frontend", "nextjs", "react", "tailwind", "app-router", "components", "hooks"]
+    }
+  },
+  "context_groups": {
+    "rag-factcheck": {
+      "description": "Ngữ cảnh cho các tác vụ liên quan đến RAG, Fact-checking, Embedding và Vector Database",
+      "trigger_keywords": [
+        "rag",
+        "fact-check",
+        "embedding",
+        "pgvector",
+        "retrieval",
+        "chunk",
+        "citation",
+        "document",
+        "knowledge-base",
+        "gemini",
+        "tenant-isolation"
+      ],
+      "documents": [
+        "docs/ARCHITECTURE.md",
+        "docs/EVAL_EMBEDDING_QWEN.md",
+        "docs/DB_SCHEMA.md",
+        "docs/DB_TABLES.md"
+      ]
+    },
+    "scenario-persona": {
+      "description": "Ngữ cảnh cho các tác vụ về Kịch bản hội thoại, Persona Engine và LangGraph",
+      "trigger_keywords": [
+        "scenario",
+        "persona",
+        "scenario-tree",
+        "tree",
+        "kịch-bản",
+        "langgraph",
+        "conversation",
+        "roleplay",
+        "objection",
+        "state-machine"
+      ],
+      "documents": [
+        "docs/AGENT_ScenarioBuilder.md",
+        "docs/ARCH_ScenarioTree.md",
+        "docs/ARCHITECTURE.md"
+      ]
+    },
+    "database-migrations": {
+      "description": "Ngữ cảnh cho thao tác cơ sở dữ liệu, SQLAlchemy models và Alembic migrations",
+      "trigger_keywords": [
+        "database",
+        "db",
+        "schema",
+        "table",
+        "migration",
+        "alembic",
+        "postgres",
+        "pgvector",
+        "model",
+        "column"
+      ],
+      "documents": [
+        "docs/DB_SCHEMA.md",
+        "docs/DB_TABLES.md"
+      ]
+    },
+    "frontend-nextjs": {
+      "description": "Ngữ cảnh phát triển giao diện Next.js 15, React 19 và Tailwind CSS",
+      "trigger_keywords": [
+        "frontend",
+        "nextjs",
+        "react",
+        "ui",
+        "tailwind",
+        "component",
+        "room",
+        "page",
+        "client",
+        "hook"
+      ],
+      "documents": [
+        "src/frontend/README.md",
+        "docs/UI_FLOW.md",
+        "docs/INTEGRATION_MAP.md"
+      ]
+    },
+    "evaluation-scoring": {
+      "description": "Ngữ cảnh cho tính năng chấm điểm kỹ năng sale, rubric đánh giá và báo cáo",
+      "trigger_keywords": [
+        "evaluation",
+        "scoring",
+        "chấm-điểm",
+        "rubric",
+        "lead-review",
+        "assessment",
+        "metrics",
+        "báo-cáo"
+      ],
+      "documents": [
+        "docs/ai_evaluation_metrics.md",
+        "docs/PRD.md"
+      ]
+    },
+    "vision-pyfeat": {
+      "description": "Ngữ cảnh tích hợp phân tích biểu cảm khuôn mặt qua camera dùng MediaPipe Face Landmarker",
+      "trigger_keywords": [
+        "vision",
+        "mediapipe",
+        "facial",
+        "emotion",
+        "camera",
+        "webcam",
+        "face"
+      ],
+      "documents": [
+        "docs/VISION_MEDIAPIPE.md"
+      ]
+    },
+    "deployment-infra": {
+      "description": "Ngữ cảnh cho Docker, GCP, MinIO và script vận hành dev.sh",
+      "trigger_keywords": [
+        "deploy",
+        "docker",
+        "gcp",
+        "cloud",
+        "infra",
+        "compose",
+        "dev.sh",
+        "minio",
+        "environment",
+        "env"
+      ],
+      "documents": [
+        "docs/DEPLOY_GCP.md",
+        "docs/ARCHITECTURE.md"
+      ]
+    },
+    "core-business": {
+      "description": "Ngữ cảnh nghiệp vụ chung, phân quyền và yêu cầu chức năng cốt lõi",
+      "trigger_keywords": [
+        "prd",
+        "scope",
+        "requirement",
+        "business",
+        "tenant",
+        "user",
+        "role",
+        "permission",
+        "admin",
+        "lead",
+        "trainee"
+      ],
+      "documents": [
+        "docs/PRD.md",
+        "docs/STATUS.md",
+        "docs/AI_RULES.md"
+      ]
+    }
+  },
+  "keyword_index": {
+    "rag": ["docs/ARCHITECTURE.md", "docs/EVAL_EMBEDDING_QWEN.md", "docs/DB_SCHEMA.md"],
+    "fact-check": ["docs/ARCHITECTURE.md", "docs/DB_SCHEMA.md", "docs/STATUS.md"],
+    "embedding": ["docs/EVAL_EMBEDDING_QWEN.md", "docs/DB_TABLES.md"],
+    "scenario": ["docs/AGENT_ScenarioBuilder.md", "docs/ARCH_ScenarioTree.md"],
+    "persona": ["docs/ARCH_ScenarioTree.md", "docs/AGENT_ScenarioBuilder.md"],
+    "database": ["docs/DB_SCHEMA.md", "docs/DB_TABLES.md"],
+    "migration": ["docs/DB_SCHEMA.md"],
+    "frontend": ["src/frontend/README.md", "docs/UI_FLOW.md", "docs/INTEGRATION_MAP.md"],
+    "nextjs": ["src/frontend/README.md", "docs/UI_FLOW.md"],
+    "fastapi": ["docs/ARCHITECTURE.md", "docs/INTEGRATION_MAP.md"],
+    "evaluation": ["docs/ai_evaluation_metrics.md", "docs/PRD.md"],
+    "mediapipe": ["docs/VISION_MEDIAPIPE.md"],
+    "vision": ["docs/VISION_MEDIAPIPE.md"],
+    "deploy": ["docs/DEPLOY_GCP.md"],
+    "docker": ["docs/DEPLOY_GCP.md", "docs/ARCHITECTURE.md"],
+    "rules": ["docs/AI_RULES.md"],
+    "benchmark": ["docs/EVAL_INDEX.md"],
+    "eval-results": ["docs/EVAL_INDEX.md"]
+  }
+}

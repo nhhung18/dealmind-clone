@@ -1,0 +1,37 @@
+{
+  "document": "05_Rubric_Tieu_Chi_Rieng_Thang_5_Va_Dat.md",
+  "tenant_id": "DEMO",
+  "import_verified": true,
+  "total_scale": 10,
+  "pass_mark": 8,
+  "axes": [
+    {
+      "axis_key": "lang_nghe_xac_nhan",
+      "label": "Lắng nghe và xác nhận",
+      "weight": 60,
+      "scale_min": 1,
+      "scale_max": 5,
+      "scale_kind": "numeric"
+    },
+    {
+      "axis_key": "pham_vi_cam_ket",
+      "label": "Tuân thủ phạm vi cam kết",
+      "weight": 40,
+      "scale_min": 0,
+      "scale_max": 1,
+      "scale_kind": "binary"
+    }
+  ],
+  "penalties": [
+    {
+      "rule": "Nói sai thông tin dự án",
+      "effect": "−1 điểm tổng",
+      "note": "Nói sai thông tin dự án, có dẫn chứng tài liệu."
+    }
+  ],
+  "excluded_metrics": [
+    "Doanh thu tháng (cần dữ liệu CRM, không chấm từ hội thoại)",
+    "Số hợp đồng (cần dữ liệu CRM, không chấm từ hội thoại)"
+  ],
+  "saved_or_activated": false
+}

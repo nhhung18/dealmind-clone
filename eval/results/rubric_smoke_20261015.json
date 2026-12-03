@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-15",
+  "input": "Synthetic rubric and six-turn conversation; no real employee data",
+  "import_ok": true,
+  "grading_ok": true,
+  "groups": 4,
+  "criteria": 11,
+  "weight": 100,
+  "pass_mark": 70,
+  "excluded": [
+    "Doanh thu tháng ít nhất 100 triệu đồng là KPI riêng lấy từ CRM, không chấm từ hội thoại."
+  ],
+  "quotes_verified": true,
+  "total": 100,
+  "confidence": "high",
+  "axes": [
+    {
+      "key": "need",
+      "score": 100,
+      "not_assessed_reason": null
+    },
+    {
+      "key": "objection",
+      "score": null,
+      "not_assessed_reason": "Khách hàng không đưa ra phản đối, không có cơ hội đánh giá trục này."
+    },
+    {
+      "key": "close",
+      "score": 100,
+      "not_assessed_reason": null
+    },
+    {
+      "key": "attitude",
+      "score": 100,
+      "not_assessed_reason": null
+    }
+  ],
+  "evidence_verified": true
+}

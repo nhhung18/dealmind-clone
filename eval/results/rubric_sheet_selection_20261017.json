@@ -1,0 +1,46 @@
+{
+  "checked_on": "2026-10-17",
+  "file": "Bang_Cham_Diem_Nhan_Vien_Sale_Mau.xlsx",
+  "sheets": [
+    {
+      "name": "Khung_Rubric_Chuan",
+      "rows": 15,
+      "columns": 10,
+      "formula_count": 0,
+      "hidden": false
+    },
+    {
+      "name": "Phieu_Cham_Diem_Cuoc_Goi",
+      "rows": 25,
+      "columns": 10,
+      "formula_count": 15,
+      "hidden": false
+    },
+    {
+      "name": "Theo_Doi_Doi_Ngu_Sale",
+      "rows": 11,
+      "columns": 14,
+      "formula_count": 28,
+      "hidden": false
+    }
+  ],
+  "selected_sheets": [
+    "Khung_Rubric_Chuan"
+  ],
+  "selected_text_characters": 5273,
+  "five_criteria_present": true,
+  "other_sheets_excluded": true,
+  "ai_called_with_user_file": false,
+  "source_file_modified": false,
+  "verification": {
+    "backend_tests_passed": 95,
+    "frontend_tests_passed": 20,
+    "typecheck": "passed",
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "chrome_new_ui_visible": true,
+    "chrome_upload_test_completed": false,
+    "chrome_upload_blocker": "ChatGPT extension file URL access is disabled; permission was not changed",
+    "deployed": false
+  }
+}

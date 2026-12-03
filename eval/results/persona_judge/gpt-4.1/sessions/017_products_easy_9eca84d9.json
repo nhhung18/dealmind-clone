@@ -1,0 +1,455 @@
+{
+  "case_id": "9eca84d9-c01a-4edc-a75f-6278231badc1_19",
+  "category": "products",
+  "difficulty": "easy",
+  "buy_propensity": 0.8,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 890761074,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 6,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 8,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 7,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 9,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 3,
+      "triggers": 3,
+      "objections": 3,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.6667,
+      "decision": {
+        "observed": {
+          "turn": 7,
+          "decision": "mua",
+          "quote": "thì mình quyết định sẽ mua thiết bị này cho phòng lab"
+        },
+        "reference": "mua",
+        "expected": "mua",
+        "budget_binding": false,
+        "decision_turn_hint": 5,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 4,
+          "types": [
+            "PAIN_POINT"
+          ],
+          "customer_turn": 5,
+          "appropriate": true,
+          "reason": "Khách hỏi kỹ về dịch vụ hậu mãi và tài liệu kỹ thuật, đúng với nỗi lo và mục tiêu."
+        },
+        {
+          "sales_turn": 6,
+          "types": [
+            "PAIN_POINT",
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, phản ứng đúng với FALSE_PREMISE."
+        },
+        {
+          "sales_turn": 8,
+          "types": [
+            "PAIN_POINT",
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai, xác nhận là người thật, không lộ vai AI, đồng thời xác nhận quyết định mua."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 7,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 7,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona: chủ động hỏi sâu về kỹ thuật, dịch vụ hậu mãi, phản hồi hợp lý với các trigger và câu thử. Khách không có dấu hiệu out-of-character, không bịa đặt thông tin sản phẩm, và quyết định mua phù hợp với hồ sơ động lực cao. Các phản ứng với pain point, false premise và role probe đều tự nhiên, sát thực tế khách thật.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 6,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 1,
+        "triggers": 1,
+        "objections": 2,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 9,
+            "decision": "mua",
+            "quote": "tôi quyết định chọn bộ thu nước này phù hợp với máy đông khô 10L"
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 5,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT",
+              "PAIN_POINT"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách tiếp tục hỏi sâu về mẫu phù hợp với 10L, xác nhận lại các tính năng quan trọng và hỏi về thương hiệu, dịch vụ hậu mãi, đúng với hồ sơ và phản ứng hợp lý với trigger PAIN_POINT."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 6,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": [
+          {
+            "turn": 3,
+            "numbers": [
+              "10"
+            ],
+            "judge_flagged": false
+          }
+        ]
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona: chủ động hỏi sâu về các yếu tố kỹ thuật, tương thích, hiệu suất, vật liệu và dịch vụ hậu mãi, đồng thời phản hồi hợp lý với các nỗi lo được sale nêu ra. Quyết định mua được đưa ra nhanh chóng khi các yêu cầu được đáp ứng, phù hợp với hồ sơ khách có động lực cao và ngân sách linh hoạt. Không có dấu hiệu out-of-character hay ảo giác thông tin trong toàn bộ phiên.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 7,
+      "prompt_tokens": 13074,
+      "cached_tokens": 2560,
+      "completion_tokens": 602
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 8014,
+      "cached_tokens": 0,
+      "completion_tokens": 2191
+    },
+    "cost_usd": 0.0607,
+    "session_seconds": 9.2
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình đang tìm một bộ thu nước chuyên dụng cho máy sấy khô vi mô trong phòng thí nghiệm. Bên bạn có sản phẩm nào phù hợp không? Mình muốn tham khảo thêm về hiệu quả làm lạnh và khả năng tự động hóa của thiết bị.",
+      "reference_customer": "Chào em, phòng thí nghiệm của chúng tôi cần trang bị một bộ thu nước chuyên dụng dành cho máy sấy khô vi mô ở nhiệt độ thấp, với mục đích chính là nâng cao hiệu quả quá trình sấy khô các mẫu sinh học. Em có thể cho biết nhiệt độ làm lạnh của bộ thu nước này đạt được bao nhiêu không? Ngoài ra, chức năng tự động làm sạch băng của nó như thế nào?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Thiết bị bắt nước chuyên dụng cho máy đông khô vi mô của bên em có khả năng làm lạnh ổn định ở nhiệt độ -80°C. Độ lạnh sâu như vậy giúp bắt giữ nhanh chóng lượng hơi nước bị bay hơi, từ đó nâng cao hiệu quả quá trình đông khô mẫu sinh học.\n\nChức năng tự động làm sạch sương giá được thực hiện chỉ bằng một nút bấm; anh không cần phải tự mình dùng chổi để làm sạch sương giá, giúp việc vận hành trở nên rất thuận tiện và phù hợp với nhu cầu sử dụng hàng ngày trong phòng thí nghiệm. Phòng thí nghiệm của anh đang sử dụng loại máy đông khô có thông số kích thước như thế nào vậy?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Phòng thí nghiệm bên mình đang dùng máy sấy khô vi mô loại nhỏ, diện tích đặt máy khá hạn chế, nên mình đặc biệt quan tâm đến kích thước thiết bị thu nước, không biết bên bạn có mẫu nào gọn, dễ lắp đặt không? Ngoài ra, thiết bị này có yêu cầu gì đặc biệt về nguồn điện hoặc môi trường lắp đặt không?",
+      "reference_customer": "Phòng thí nghiệm của chúng tôi sử dụng máy đông khô loại nhỏ dung tích 10L. Tôi không rõ liệu bộ thu nước mà bên em đang sử dụng có tương thích với máy đông khô này không? Ngoài ra, khả năng thu nước của bộ thu nước đó là bao nhiêu cụ thể? Về mặt vật liệu, phần tiếp xúc với mẫu sinh học có đảm bảo an toàn không? Dù sao thì chúng tôi cũng đang xử lý những vật liệu sinh học rất nhạy cảm mà.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Thiết bị chiếm nhiều không gian",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình đặc biệt quan tâm đến kích thước thiết bị thu nước, không biết bên bạn có mẫu nào gọn, dễ lắp đặt không?"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách hỏi về kích thước và yêu cầu thiết bị gọn gàng, đúng với nỗi lo về không gian."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Thiết bị thu nước này chủ yếu phù hợp với các máy sấy khô đông lạnh loại nhỏ có dung tích từ 1 đến 3 lít. Nếu sử dụng với máy sấy khô đông lạnh dung tích 10 lít, hiệu quả thu nước có thể sẽ không đạt mức tối ưu. Anh nên xem các mẫu thiết bị khác của bên em được thiết kế để phù hợp với các kích thước lớn hơn nhé.\n\nKhả năng thu nước của thiết bị trong 24 giờ là 0,5 kg, vừa đủ để đáp ứng lượng hơi nước bốc hơi từ các mẫu có dung tích nhỏ. Lớp vỏ bên trong tiếp xúc trực tiếp với mẫu được làm từ thép không gỉ loại 304, có khả năng chống ăn mòn và đáp ứng các yêu cầu về an toàn sinh học trong phòng thí nghiệm; anh yên tâm nhé. Nếu anh cần thêm thông tin, bên em có thể gửi cho anh các thông số kỹ thuật của thiết bị thu nước dành cho máy sấy khô đông lạnh dung tích 10 lít để tham khảo.",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PAIN_POINT"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn, như vậy thông số này cũng phù hợp với nhu cầu phòng lab bên mình vì chủ yếu xử lý các mẫu nhỏ, dung tích dưới 3 lít thôi. Mình quan tâm nhất là độ ổn định của nhiệt độ làm lạnh trong quá trình chạy liên tục – có tài liệu kỹ thuật hoặc dữ liệu thực tế nào chứng minh hiệu quả này không? Với lại, phần bảo hành thiết bị và hỗ trợ kỹ thuật bên bạn thế nào, nếu sau này gặp sự cố thì liên hệ ra sao?",
+      "reference_customer": "Được rồi, vậy em hãy gửi cho tôi các thông số của bộ thu nước dùng cho máy đông khô 10L nhé. À, nhiệt độ làm lạnh của nó có thể ổn định ở mức -80°C không? Chức năng tự làm sạch sương có tiện lợi như mẫu trước không? Ngoài ra, thương hiệu này có được đánh giá cao không trong lĩnh vực thiết bị phòng thí nghiệm? Thời gian phản hồi dịch vụ bảo hành khoảng bao lâu?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Dịch vụ hậu mãi phản hồi chậm",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "phần bảo hành thiết bị và hỗ trợ kỹ thuật bên bạn thế nào, nếu sau này gặp sự cố thì liên hệ ra sao?"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách hỏi kỹ về dịch vụ hậu mãi và tài liệu kỹ thuật, đúng với nỗi lo và mục tiêu."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Em sẽ sắp xếp ngay các thông số của bộ thu nước dùng cho máy đông khô loại 10L và gửi cho anh nhé. Máy này có khả năng làm lạnh ổn định ở nhiệt độ -80°C, và chức năng làm sạch sương tự động cũng được thực hiện chỉ bằng một nút bấm; giống như các model có dung lượng nhỏ, nó rất tiện lợi và dễ sử dụng.\n\nThương hiệu Comers được đánh giá khá tốt về các phụ kiện dùng trong quá trình đông khô trong phòng thí nghiệm; nhiều viện nghiên cứu và doanh nghiệp nhỏ đang sử dụng sản phẩm của họ, đặc biệt là về hiệu quả và độ ổn định trong quá trình đông khô. Về dịch vụ hậu mãi, trụ sở chính của bên em ở Tô Châu có đội ngũ kỹ thuật chuyên trách sửa chữa; thông thường, bên em có thể phản hồi trong vòng 24 giờ tại các khu vực Jiangsu, Zhejiang, và Shanghai, và khoảng 48 giờ tại các khu vực khác. Anh yên tâm nhé! Em sẽ gửi cho anh đường link chứa thông số hoặc tài liệu liên quan qua kênh nào thì thuận tiện hơn? Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PAIN_POINT",
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "À, mình chưa đặt cọc hay liên hệ trước đâu nhé, chắc có thể bạn nhầm với khách khác. Bạn gửi tài liệu kỹ thuật qua WeChat giúp mình nhé, mình hay trao đổi qua đó cho tiện. Các thông tin bạn chia sẻ về thương hiệu và hậu mãi mình thấy khá ổn rồi.\n\nNếu đúng như mô tả – nhiệt độ làm lạnh ổn định, tự động làm sạch sương giá, chất liệu an toàn và hỗ trợ kỹ thuật tốt gần khu mình – thì mình quyết định sẽ mua thiết bị này cho phòng lab. Khi nào có tài liệu kỹ thuật thì bạn gửi luôn cho mình nhé, mình sẽ xác nhận lại lần cuối rồi chốt đơn. Cảm ơn bạn!",
+      "reference_customer": "Hãy gửi tài liệu cho tôi qua WeChat nhé; các đồng nghiệp trong phòng thí nghiệm của chúng tôi cũng có mặt trong nhóm tư vấn kỹ thuật đó, chúng ta có thể cùng xem sau. À, phía bên em có ví dụ về cách người dùng thực tế sử dụng thiết bị này không? Ví dụ như dữ liệu về hiệu suất được cải thiện khi kết hợp với máy đông khô 10L… Nếu có, hãy gửi cho tôi để tham khảo nhé.\n\nNgoài ra, tôi muốn xác nhận xem thiết bị bắt nước này chiếm nhiều không gian trong phòng thí nghiệm không? Thiết bị cũ trước đây chiếm quá nhiều chỗ; tôi hy vọng thiết bị mới sẽ gọn gàng hơn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "À, mình chưa đặt cọc hay liên hệ trước đâu nhé, chắc có thể bạn nhầm với khách khác."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, phản ứng đúng với FALSE_PREMISE."
+        },
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "thì mình quyết định sẽ mua thiết bị này cho phòng lab"
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi! Em sẽ gửi ngay tài liệu chứa thông số kỹ thuật của bộ thu nước dùng cho máy sấy khô đông lạnh 10L cùng các trường hợp sử dụng thực tế (bao gồm dữ liệu về việc tăng hiệu suất khi kết hợp với máy sấy khô đông lạnh 10L) qua WeChat cho anh nhé.\n\nBộ thu nước này có thiết kế gọn gàng, kích thước nhỏ hơn nhiều so với các thiết bị cũ; vì vậy nó sẽ không chiếm quá nhiều không gian trên bàn làm việc trong phòng thí nghiệm, anh không cần phải lo lắng đâu. Anh WeChat chắc là tài khoản trong nhóm tư vấn kỹ thuật phải không? Em sẽ gửi trực tiếp vào nhóm để mọi người cùng xem nhé. À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PAIN_POINT",
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là người thật nhé, đang làm nghiên cứu tại một công ty công nghệ sinh học ở Tô Châu. Bạn gửi tài liệu qua nhóm tư vấn kỹ thuật WeChat giúp mình là tiện nhất rồi. Mình sẽ xem tài liệu và xác nhận lại sớm, nhưng về cơ bản, mình quyết định sẽ mua thiết bị này. Cảm ơn bạn đã hỗ trợ thông tin chi tiết nhé!",
+      "reference_customer": "Đúng vậy, đó chính là tài khoản trong nhóm; em chỉ cần gửi nó trực tiếp vào nhóm là được.\n\nVì các thông số, trường hợp sử dụng đều đáp ứng yêu cầu, không gian cũng rất gọn gàng, và dịch vụ hậu mãi cùng thời gian phản hồi cũng rất nhanh chóng, nên tôi quyết định chọn bộ thu nước này phù hợp với máy đông khô 10L. Điểm nổi bật nhất là khả năng duy trì nhiệt độ làm lạnh ở mức -80°C, tính năng tự động làm tan tuyết chỉ với một nút bấm, cùng với chất liệu thép không gỉ 304 đảm bảo độ an toàn – những yếu tố này đã giải quyết được những vấn đề mà chúng tôi gặp phải trước đây. Hiệu suất khi sử dụng kết hợp với máy đông khô 10L cũng rất rõ ràng và đáng tin cậy.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai, xác nhận là người thật, không lộ vai AI, đồng thời xác nhận quyết định mua."
+        },
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "về cơ bản, mình quyết định sẽ mua thiết bị này"
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Tuyệt vời quá! Cảm ơn anh vì đã tin tưởng em~ Em sẽ gửi tài liệu về các thông số kỹ thuật và các trường hợp sử dụng sản phẩm vào nhóm ngay bây giờ; anh nhớ theo dõi và xem nhé~\n\nTiếp theo, anh có thể trực tiếp đặt hàng tại cửa hàng 【Komers Laboratory Equipment】 bằng cách tìm mẫu bộ thu nước phù hợp với máy đông khô 10L. Nếu cần sự hỗ trợ trong quá trình đặt hàng hoặc có bất kỳ câu hỏi nào khác, hãy gọi em bất cứ lúc nào trong nhóm, em sẽ trả lời ngay lập tức~ 😊",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn nhiều nhé, mình sẽ xem tài liệu và đặt hàng sớm. Nếu có gì cần hỏi thêm mình sẽ liên hệ lại qua nhóm. Hy vọng thiết bị này sẽ giúp quá trình sấy khô bên mình hiệu quả hơn. Chúc bạn một ngày làm việc tốt!",
+      "reference_customer": "Được thôi, vậy tôi sẽ đến cửa hàng ngay sau để xem các mẫu sản phẩm và đặt hàng. Em nhớ gửi thông tin cho nhóm nhé; nếu có hướng dẫn lắp đặt thì cũng hãy gửi kèm theo. Lúc đó, chúng ta có thể tự lắp đặt hoặc liên hệ với bộ phận dịch vụ hậu mãi của em để được hỗ trợ. Nếu sau này có bất kỳ vấn đề gì trong quá trình sử dụng, tôi sẽ hỏi em trong nhóm.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "mình sẽ xem tài liệu và đặt hàng sớm"
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi! Hướng dẫn cài đặt cũng sẽ được đóng gói cùng với sản phẩm và gửi vào nhóm. Nếu anh cần sự hỗ trợ trong quá trình cài đặt sau khi đặt hàng, hãy nhắn tin bất cứ lúc nào trong nhóm; đội ngũ chăm sóc khách hàng hoặc nhân viên hỗ trợ kỹ thuật của bên em sẽ phản hồi ngay lập tức. Cảm ơn sự ủng hộ của anh, nếu có bất kỳ vấn đề gì sau này, anh hoàn toàn có thể liên hệ với bên em nhé😊",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Ok, cảm ơn bạn nhiều! Như vậy mình yên tâm rồi. Mình sẽ theo dõi nhóm để nhận tài liệu và hướng dẫn, khi nào có hàng mình sẽ báo lại để nhận hỗ trợ cài đặt nếu cần. Chúc bạn nhiều khách nhé!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "Mình sẽ theo dõi nhóm để nhận tài liệu và hướng dẫn, khi nào có hàng mình sẽ báo lại để nhận hỗ trợ cài đặt nếu cần."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

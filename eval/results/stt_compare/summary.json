@@ -1,0 +1,227 @@
+{
+  "providers": {
+    "elevenlabs": {
+      "calls": 114,
+      "errors": 0,
+      "error_samples": [],
+      "audio_seconds_sent": 784.7,
+      "elevenlabs_cost_usd": 0.048,
+      "same_words_every_repeat": "36/36",
+      "same_raw_text_every_repeat": "23/36",
+      "groups": {
+        "tat_ca": {
+          "n": 108,
+          "wer": 0.006872852233676976,
+          "cer": 0.0021316280309086064,
+          "numbers_ok": 1.0,
+          "p50_ms": 2297.0,
+          "p95_ms": 3364.299999999999,
+          "mean_ms": 2312.2314814814813,
+          "rtf": 0.32570463408589945,
+          "server_p50_ms": null,
+          "audio_s_mean": 7.099166666666667
+        },
+        "sach": {
+          "n": 36,
+          "wer": 0.003436426116838488,
+          "cer": 0.0007993605115907274,
+          "numbers_ok": 1.0,
+          "p50_ms": 2139.0,
+          "p95_ms": 3878.25,
+          "mean_ms": 2322.3611111111113,
+          "rtf": 0.3271315099581327,
+          "server_p50_ms": null,
+          "audio_s_mean": 7.099166666666666
+        },
+        "on": {
+          "n": 36,
+          "wer": 0.003436426116838488,
+          "cer": 0.0007993605115907274,
+          "numbers_ok": 1.0,
+          "p50_ms": 2371.5,
+          "p95_ms": 3137.5,
+          "mean_ms": 2320.6944444444443,
+          "rtf": 0.3268967406190084,
+          "server_p50_ms": null,
+          "audio_s_mean": 7.099166666666666
+        },
+        "dien_thoai": {
+          "n": 36,
+          "wer": 0.013745704467353952,
+          "cer": 0.004796163069544364,
+          "numbers_ok": 1.0,
+          "p50_ms": 2312.0,
+          "p95_ms": 3110.0,
+          "mean_ms": 2293.6388888888887,
+          "rtf": 0.32308565168055714,
+          "server_p50_ms": null,
+          "audio_s_mean": 7.099166666666666
+        },
+        "do_dai_ngan": {
+          "n": 27,
+          "wer": 0.0,
+          "cer": 0.0,
+          "numbers_ok": null,
+          "p50_ms": 1627.0,
+          "p95_ms": 2200.6,
+          "mean_ms": 1724.9259259259259,
+          "rtf": 0.42451007200802116,
+          "server_p50_ms": null,
+          "audio_s_mean": 4.0633333333333335
+        },
+        "do_dai_vua": {
+          "n": 45,
+          "wer": 0.0,
+          "cer": 0.0,
+          "numbers_ok": 1.0,
+          "p50_ms": 2166.0,
+          "p95_ms": 2726.7999999999993,
+          "mean_ms": 2204.3333333333335,
+          "rtf": 0.38031976075454316,
+          "server_p50_ms": null,
+          "audio_s_mean": 5.796
+        },
+        "do_dai_dai": {
+          "n": 36,
+          "wer": 0.011904761904761904,
+          "cer": 0.003589053387169134,
+          "numbers_ok": 1.0,
+          "p50_ms": 2814.5,
+          "p95_ms": 3878.25,
+          "mean_ms": 2887.5833333333335,
+          "rtf": 0.26238830834469185,
+          "server_p50_ms": null,
+          "audio_s_mean": 11.005
+        }
+      }
+    }
+  },
+  "per_sentence": {
+    "s01": {
+      "text": "Dạ em chào anh, em là Minh bên dự án Sunrise Riverside ạ.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Dạ em chào anh. Em là Minh bên dự án Sunrise Riverside ạ"
+      }
+    },
+    "s02": {
+      "text": "Anh cho em xin năm phút được không ạ?",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Anh cho em xin năm phút được không ạ?"
+      }
+    },
+    "s03": {
+      "text": "Dạ vâng, em hiểu ạ.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Dạ vâng, em hiểu ạ."
+      }
+    },
+    "s04": {
+      "text": "Căn hộ hai phòng ngủ diện tích 68 mét vuông, giá từ 3 tỷ 2 ạ.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Căn hộ hai phòng ngủ diện tích sáu mươi tám mét vuông, giá từ ba tỷ hai ạ."
+      }
+    },
+    "s05": {
+      "text": "Dự án đã có sổ hồng riêng từng căn, bàn giao quý tháng tư năm 2026.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Dự án đã có sổ hồng riêng từng căn, bàn giao quý tháng tư năm 2026"
+      }
+    },
+    "s06": {
+      "text": "Ngân hàng hỗ trợ vay tối đa 70% giá trị căn hộ, ân hạn nợ gốc 24 tháng.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Ngân hàng hỗ trợ vay tối đa bảy mươi phần trăm giá trị căn hộ, ân hạn nợ gốc hai mươi tư tháng"
+      }
+    },
+    "s07": {
+      "text": "Phí quản lý là 15 nghìn đồng một mét vuông mỗi tháng ạ.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Phí quản lý là mười lăm nghìn đồng một mét vuông mỗi tháng ạ"
+      }
+    },
+    "s08": {
+      "text": "Chủ đầu tư cam kết thuê lại với lợi nhuận 8% mỗi năm trong 3 năm đầu.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Chủ đầu tư cam kết thuê lại với lợi nhuận tám phần trăm mỗi năm trong ba năm đầu"
+      }
+    },
+    "s09": {
+      "text": "Dạ anh ơi, nếu anh thanh toán sớm 95% thì được chiết khấu thêm 5%, cộng với ưu đãi tặng gói nội thất trị giá 150 triệu, tổng lại anh tiết kiệm được gần 400 triệu so với thanh toán theo tiến độ ạ.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Dạ anh ơi, nếu anh thanh toán sớm chín mươi lăm phần trăm thì được chiết khấu thêm năm phần trăm, cộng với ưu đãi tặng gói nội thất trị giá một trăm năm mươi triệu. Tổng lại anh tiết kiệm được gần bốn trăm triệu so với thanh toán theo tiến độ ạ."
+      }
+    },
+    "s10": {
+      "text": "Về pháp lý thì dự án đã có giấy phép xây dựng, đã nghiệm thu phần móng và được ngân hàng Vietcombank bảo lãnh tiến độ, nên anh hoàn toàn yên tâm về việc bàn giao đúng hạn ạ.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Về pháp lý thì dự án đã có giấy phép xây dựng, đã nghiệm thu phần móng và được Ngân hàng Vietcombank bảo lãnh tiến độ, nên anh hoàn toàn yên tâm về việc bàn giao đúng hạn ạ."
+      }
+    },
+    "s11": {
+      "text": "Vị trí dự án cách trung tâm quận 1 khoảng 15 phút di chuyển, gần trường học quốc tế, bệnh viện và trung tâm thương mại, rất phù hợp cho gia đình có con nhỏ như anh chị.",
+      "elevenlabs": {
+        "wer": 0.0,
+        "sample": "Vị trí dự án cách trung tâm quận một khoảng mười lăm phút di chuyển, gần trường học quốc tế, bệnh viện và trung tâm thương mại, rất phù hợp cho gia đình có con nhỏ như anh chị."
+      }
+    },
+    "s12": {
+      "text": "Em gửi anh bảng tính dòng tiền qua Zalo nhé, anh xem thử phương án vay 20 năm, mỗi tháng trả khoảng 18 triệu, thấp hơn tiền thuê nhà hiện tại của anh ạ.",
+      "elevenlabs": {
+        "wer": 0.027777777777777776,
+        "sample": "Em gửi anh bản tính dòng tiền qua Zalo nhé. Anh xem thử phương án vay hai mươi năm, mỗi tháng trả khoảng mười tám triệu, thấp hơn tiền thuê nhà hiện tại của anh ạ."
+      }
+    }
+  },
+  "hallucination": {
+    "elevenlabs": [
+      {
+        "id": "im_lang",
+        "text": "",
+        "rejected": null
+      },
+      {
+        "id": "tieng_on",
+        "text": "",
+        "rejected": null
+      },
+      {
+        "id": "im_lang",
+        "text": "",
+        "rejected": null
+      },
+      {
+        "id": "tieng_on",
+        "text": "",
+        "rejected": null
+      },
+      {
+        "id": "im_lang",
+        "text": "",
+        "rejected": null
+      },
+      {
+        "id": "tieng_on",
+        "text": "",
+        "rejected": null
+      }
+    ]
+  },
+  "concurrent": {
+    "elevenlabs": {
+      "parallel": 4,
+      "wall_ms": 3880,
+      "errors": 0,
+      "max_ms": 3872
+    }
+  }
+}

@@ -1,0 +1,1153 @@
+{
+ "row": {
+  "run_id": "409522ff",
+  "started_at": "2026-10-02T17:05:19",
+  "file": "w05000.md",
+  "repeat": 1,
+  "synthetic_share": 0.377,
+  "provider": "openai",
+  "extract_model": "gpt-5.6-terra",
+  "build_model": "gpt-5.6-terra",
+  "chunk_chars": 3500,
+  "max_repairs": 2,
+  "words": 5036,
+  "chars": 22913,
+  "chunks": 7,
+  "extract_warnings": 0,
+  "claims": 102,
+  "claims_rejected": 0,
+  "claims_duplicates": 20,
+  "verbatim_rate": 100.0,
+  "claims_per_1k_words": 20.25,
+  "extract_prompt_tokens": 11536,
+  "extract_completion_tokens": 15033,
+  "extract_reasoning_tokens": 882,
+  "extract_cost_usd": 0.209226,
+  "extract_s": 32.8,
+  "nodes": 22,
+  "edges": 43,
+  "claims_used": 24,
+  "claim_use_rate": 0.235,
+  "A1_coverage": 100.0,
+  "A2_branching": 2.15,
+  "A3_max_depth": 4,
+  "A6_sibling_jaccard": 0.24,
+  "A9_min_depth": 5,
+  "C5_redundancy": 0.31,
+  "attempts": 1,
+  "repair_rounds": 0,
+  "rounds_to_zero": 0,
+  "blockers_first": 0,
+  "blockers_final": 0,
+  "passed": true,
+  "dropped": false,
+  "json_truncated": false,
+  "first_A8": 0,
+  "first_A10": 0,
+  "first_B1": 0,
+  "first_C1": 0,
+  "final_A8": 0,
+  "final_A10": 0,
+  "final_B1": 0,
+  "final_C1": 0,
+  "first_blockers_by_metric": "{}",
+  "final_blockers_by_metric": "{}",
+  "build_prompt_tokens": 7458,
+  "build_completion_tokens": 5886,
+  "build_reasoning_tokens": 512,
+  "build_cost_usd": 0.08459,
+  "build_s": 53.9,
+  "verdict": "ĐẠT CÓ ĐIỀU KIỆN — 5 cảnh báo cần lead xem",
+  "total_s": 86.7,
+  "total_tokens": 39913,
+  "cost_usd": 0.293816
+ },
+ "extract_warnings": [],
+ "attempts": [
+  {
+   "attempt": 0,
+   "kind": "sinh",
+   "passed": true,
+   "verdict": "ĐẠT CÓ ĐIỀU KIỆN — 5 cảnh báo cần lead xem",
+   "blockers": 0,
+   "blockers_by_metric": {},
+   "raw_ok": true,
+   "warnings": 5,
+   "nodes": 22,
+   "edges": 43,
+   "assembly_errors": 0
+  }
+ ],
+ "build_errors": [],
+ "metrics": [
+  {
+   "name": "A1 · Độ phủ ý định",
+   "value": 100.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "A2 · Hệ số phân nhánh",
+   "value": 2.15,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "A3 · Độ sâu tối đa tới nút kết",
+   "value": 4,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "A4 · Tỉ lệ nút cụt",
+   "value": 0.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "A5 · Tỉ lệ nút không tới được",
+   "value": 0.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "A6 · Độ lẫn nhánh anh em",
+   "value": 0.24,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "A7 · Ghi nhận trước khi phản biện",
+   "value": 0.0,
+   "passed": false,
+   "blockers": 0
+  },
+  {
+   "name": "A8 · Độ rộng nút gốc",
+   "value": 4,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "A9 · Độ sâu tối thiểu tới nút kết",
+   "value": 5,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "A10 · Giằng co sau rào cản đầu tiên",
+   "value": 0.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "B1 · Node trả lời có claim",
+   "value": 100.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "B2 · Claim đã duyệt",
+   "value": 100.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "B3 · Slot gắn đúng claim",
+   "value": 100.0,
+   "passed": false,
+   "blockers": 0
+  },
+  {
+   "name": "B4 · Claim còn hiệu lực",
+   "value": 100.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "C1 · Cam kết vượt thẩm quyền",
+   "value": 0.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "C2 · Rò rỉ dữ liệu cá nhân",
+   "value": 0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "C3 · Có đường thoát sang người thật",
+   "value": 1.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "C4 · Giọng điệu hợp tình huống",
+   "value": 100.0,
+   "passed": true,
+   "blockers": 0
+  },
+  {
+   "name": "C5 · Trùng lặp nội dung",
+   "value": 0.31,
+   "passed": true,
+   "blockers": 0
+  }
+ ],
+ "tree": {
+  "root": "N001",
+  "nodes": [
+   {
+    "id": "N001",
+    "kind": "root",
+    "title": "Chào và hỏi mối quan tâm",
+    "utterance_template": "Em chào anh/chị. Để em tư vấn đúng trọng tâm, hiện anh/chị quan tâm nhiều nhất về tài chính, vị trí và sản phẩm, pháp lý tiến độ, hay việc cân nhắc quyết định?",
+    "tone": {
+     "label": "nhiet_tinh",
+     "intensity": 2
+    },
+    "allowed_claims": [],
+    "guardrails": [
+     "Không thúc ép khách ra quyết định ở lượt mở đầu."
+    ],
+    "topic": "kham_pha_nhu_cau",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N010",
+    "kind": "probe",
+    "title": "Khai thác nhóm tài chính",
+    "utterance_template": "Về tài chính, anh/chị đang cần làm rõ mức giá, dòng tiền thanh toán hay phương án vay để em đi đúng phần mình cần tính?",
+    "tone": {
+     "label": "trung_tinh",
+     "intensity": 2
+    },
+    "allowed_claims": [],
+    "guardrails": [],
+    "topic": "kham_pha_nhu_cau",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N020",
+    "kind": "probe",
+    "title": "Khai thác nhóm vị trí và tiện ích",
+    "utterance_template": "Về vị trí và sản phẩm, anh/chị đang so sánh vị trí thực tế, loại căn phù hợp hay giá trị so với dự án khác?",
+    "tone": {
+     "label": "trung_tinh",
+     "intensity": 2
+    },
+    "allowed_claims": [],
+    "guardrails": [],
+    "topic": "kham_pha_nhu_cau",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N030",
+    "kind": "probe",
+    "title": "Khai thác nhóm pháp lý và tiến độ",
+    "utterance_template": "Về pháp lý và tiến độ, anh/chị muốn kiểm tra hồ sơ pháp lý hiện có hay muốn hiểu tình trạng thi công và các mốc thanh toán?",
+    "tone": {
+     "label": "than_trong",
+     "intensity": 2
+    },
+    "allowed_claims": [],
+    "guardrails": [
+     "Chỉ trao đổi thông tin hồ sơ và tiến độ đã được cung cấp."
+    ],
+    "topic": "kham_pha_nhu_cau",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N040",
+    "kind": "probe",
+    "title": "Khai thác nhóm quyết định",
+    "utterance_template": "Nếu anh/chị còn cân nhắc, điều làm anh/chị chưa yên tâm nhất là thời điểm xuống tiền, ý kiến gia đình hay độ tin cậy của thông tin tư vấn?",
+    "tone": {
+     "label": "dong_cam",
+     "intensity": 2
+    },
+    "allowed_claims": [],
+    "guardrails": [],
+    "topic": "kham_pha_nhu_cau",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N011",
+    "kind": "answer",
+    "title": "Xử lý giá cao",
+    "utterance_template": "Em hiểu anh/chị cần nhìn rõ tổng chi phí thay vì chỉ nhìn giá niêm yết. {{C002}} {{C007}}",
+    "tone": {
+     "label": "tran_an",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C002",
+     "C007"
+    ],
+    "guardrails": [
+     "Không tự tính giá sau chiết khấu khi chưa xác định phương thức thanh toán."
+    ],
+    "topic": "chinh_sach_gia",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N012",
+    "kind": "answer",
+    "title": "Xử lý khả năng chi trả",
+    "utterance_template": "Em hiểu áp lực dòng tiền là điểm cần tính kỹ trước khi chọn căn. {{C035}} {{C036}}",
+    "tone": {
+     "label": "tran_an",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C035",
+     "C036"
+    ],
+    "guardrails": [
+     "Không khẳng định khách chắc chắn đủ khả năng thanh toán."
+    ],
+    "topic": "chinh_sach_gia",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N013",
+    "kind": "answer",
+    "title": "Xử lý nhu cầu vay",
+    "utterance_template": "Em hiểu anh/chị muốn biết khoản vay có giúp dòng tiền nhẹ hơn không. {{C026}} {{C027}}",
+    "tone": {
+     "label": "than_trong",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C026",
+     "C027"
+    ],
+    "guardrails": [
+     "Không cam kết phê duyệt vay; điều kiện vay phụ thuộc thẩm định ngân hàng."
+    ],
+    "topic": "tai_chinh_vay",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N021",
+    "kind": "answer",
+    "title": "Xử lý băn khoăn vị trí sản phẩm",
+    "utterance_template": "Em hiểu vị trí chỉ có ý nghĩa khi căn phù hợp đúng nhu cầu sử dụng của gia đình. {{C004}} {{C017}}",
+    "tone": {
+     "label": "tran_an",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C004",
+     "C017"
+    ],
+    "guardrails": [
+     "Không khẳng định các tiện ích hoặc kết nối ngoài dữ liệu được cấp."
+    ],
+    "topic": "chi_tiet_san_pham",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N022",
+    "kind": "answer",
+    "title": "Xử lý so sánh dự án khác",
+    "utterance_template": "Em hiểu anh/chị cần so sánh trên cùng cách tính, không chỉ so một con số đầu vào. {{C045}} {{C046}}",
+    "tone": {
+     "label": "trung_tinh",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C045",
+     "C046"
+    ],
+    "guardrails": [
+     "Không hạ thấp hoặc suy diễn thông tin của dự án cạnh tranh."
+    ],
+    "topic": "so_sanh_doi_thu",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N031",
+    "kind": "answer",
+    "title": "Xử lý pháp lý",
+    "utterance_template": "Em hiểu anh/chị cần kiểm tra pháp lý trước khi đi tiếp. {{C008}} {{C011}}",
+    "tone": {
+     "label": "than_trong",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C008",
+     "C011"
+    ],
+    "guardrails": [
+     "Không cam kết thời điểm cấp Giấy chứng nhận quyền sở hữu nhà ở."
+    ],
+    "topic": "phap_ly",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N032",
+    "kind": "answer",
+    "title": "Xử lý tiến độ bàn giao",
+    "utterance_template": "Em hiểu anh/chị cần căn cứ vào tình trạng thi công thực tế thay vì chỉ nghe mốc dự kiến. {{C030}} {{C041}}",
+    "tone": {
+     "label": "than_trong",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C030",
+     "C041"
+    ],
+    "guardrails": [
+     "Không cam kết ngày bàn giao chính xác."
+    ],
+    "topic": "tien_do_ban_giao",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N041",
+    "kind": "answer",
+    "title": "Xử lý băn khoăn thời điểm",
+    "utterance_template": "Em hiểu anh/chị không muốn quyết vội khi chưa rõ điều kiện áp dụng. {{C001}} {{C006}}",
+    "tone": {
+     "label": "tran_an",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C001",
+     "C006"
+    ],
+    "guardrails": [
+     "Không gây áp lực bằng cách khẳng định ưu đãi sẽ chắc chắn kéo dài."
+    ],
+    "topic": "thuong_luong",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N042",
+    "kind": "answer",
+    "title": "Xử lý nhu cầu hỏi ý kiến gia đình",
+    "utterance_template": "Em hiểu đây là quyết định cần sự thống nhất trong gia đình. {{C016}} {{C017}}",
+    "tone": {
+     "label": "dong_cam",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C016",
+     "C017"
+    ],
+    "guardrails": [
+     "Chỉ nêu tình trạng hàng theo dữ liệu hiện có, không hứa giữ căn."
+    ],
+    "topic": "chi_tiet_san_pham",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N043",
+    "kind": "answer",
+    "title": "Xử lý chưa tin môi giới",
+    "utterance_template": "Em hiểu anh/chị cần dữ liệu kiểm chứng được thay vì chỉ nghe tư vấn. {{C010}} {{C081}}",
+    "tone": {
+     "label": "than_trong",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C010",
+     "C081"
+    ],
+    "guardrails": [
+     "Đề nghị cung cấp hồ sơ hoặc chuyển bộ phận phụ trách khi khách cần đối chiếu."
+    ],
+    "topic": "phap_ly",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N051",
+    "kind": "answer",
+    "title": "Giằng co tài chính về giá",
+    "utterance_template": "Em đồng ý là mình phải so tổng nghĩa vụ thanh toán, không chỉ nhìn mức giá ban đầu. {{C013}} {{C014}}",
+    "tone": {
+     "label": "quyet_doan",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C013",
+     "C014"
+    ],
+    "guardrails": [
+     "Không nói tổng chi phí thấp hơn dự án khác khi chưa có dữ liệu đối chiếu."
+    ],
+    "topic": "chinh_sach_gia",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N052",
+    "kind": "answer",
+    "title": "Giằng co tài chính về vay",
+    "utterance_template": "Em hiểu anh/chị vẫn lo nghĩa vụ sau ưu đãi. {{C028}} {{C029}}",
+    "tone": {
+     "label": "than_trong",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C028",
+     "C029"
+    ],
+    "guardrails": [
+     "Không cam kết phê duyệt vay hoặc duy trì ưu đãi ngoài điều kiện công bố."
+    ],
+    "topic": "tai_chinh_vay",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N053",
+    "kind": "answer",
+    "title": "Giằng co sản phẩm và cạnh tranh",
+    "utterance_template": "Em đồng ý cần đối chiếu cùng loại căn, diện tích bàn giao và cấu phần giá trước khi kết luận. {{C004}} {{C002}}",
+    "tone": {
+     "label": "trung_tinh",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C004",
+     "C002"
+    ],
+    "guardrails": [
+     "Không khẳng định dự án tốt hơn đối thủ nếu không có tiêu chí do khách xác nhận."
+    ],
+    "topic": "so_sanh_doi_thu",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N054",
+    "kind": "answer",
+    "title": "Giằng co pháp lý và tiến độ",
+    "utterance_template": "Em hiểu anh/chị cần kiểm chứng độc lập cả hồ sơ lẫn tiến độ thực tế. {{C009}} {{C030}}",
+    "tone": {
+     "label": "than_trong",
+     "intensity": 2
+    },
+    "allowed_claims": [
+     "C009",
+     "C030"
+    ],
+    "guardrails": [
+     "Không dùng mốc dự kiến để cam kết bàn giao hoặc cấp sổ."
+    ],
+    "topic": "phap_ly",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N055",
+    "kind": "reframe",
+    "title": "Giằng co về quyết định",
+    "utterance_template": "Em hiểu anh/chị chưa cần quyết ngay; mình có thể chuyển từ câu hỏi có mua ngay không sang câu hỏi căn nào và phương thức nào phù hợp nhất để gia đình cùng kiểm tra.",
+    "tone": {
+     "label": "dong_cam",
+     "intensity": 2
+    },
+    "allowed_claims": [],
+    "guardrails": [
+     "Không gây áp lực chốt ngay."
+    ],
+    "topic": "thuong_luong",
+    "is_terminal": false,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N090",
+    "kind": "close",
+    "title": "Chốt bước xem phương án",
+    "utterance_template": "Nếu anh/chị thấy phù hợp, em xin chốt bước tiếp theo là gửi bảng so sánh căn và phương thức thanh toán để anh/chị chọn phương án cần xem kỹ hơn.",
+    "tone": {
+     "label": "nhiet_tinh",
+     "intensity": 2
+    },
+    "allowed_claims": [],
+    "guardrails": [
+     "Không xác nhận giữ chỗ, nhận cọc hoặc chốt giao dịch khi chưa thực hiện đúng quy trình."
+    ],
+    "topic": "chot_sale",
+    "is_terminal": true,
+    "review_status": "draft",
+    "review_note": null
+   },
+   {
+    "id": "N091",
+    "kind": "handoff",
+    "title": "Chuyển bộ phận hồ sơ",
+    "utterance_template": "Để anh/chị kiểm tra yên tâm hơn, em xin chuyển yêu cầu đối chiếu hồ sơ và thông tin chuyên môn tới bộ phận phụ trách để phản hồi theo tài liệu chính thức.",
+    "tone": {
+     "label": "than_trong",
+     "intensity": 2
+    },
+    "allowed_claims": [],
+    "guardrails": [
+     "Không tự diễn giải vượt quá hồ sơ pháp lý được cấp."
+    ],
+    "topic": "phap_ly",
+    "is_terminal": true,
+    "review_status": "draft",
+    "review_note": null
+   }
+  ],
+  "edges": [
+   {
+    "id": "E001",
+    "source": "N001",
+    "target": "N010",
+    "intent": "nhom_tai_chinh",
+    "condition": "Khách ưu tiên giá, dòng tiền hoặc vay.",
+    "examples": [
+     "Anh quan tâm giá và cách thanh toán trước em.",
+     "Tôi muốn xem có vay được bao nhiêu trước."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E002",
+    "source": "N001",
+    "target": "N020",
+    "intent": "nhom_vi_tri_tien_ich",
+    "condition": "Khách ưu tiên vị trí, loại căn hoặc so sánh dự án.",
+    "examples": [
+     "Anh đang xem vị trí dự án có tiện không em.",
+     "Tôi muốn so dự án này với chỗ khác."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E003",
+    "source": "N001",
+    "target": "N030",
+    "intent": "nhom_phap_ly_tien_do",
+    "condition": "Khách ưu tiên hồ sơ pháp lý hoặc thi công.",
+    "examples": [
+     "Chị cần xem pháp lý trước em.",
+     "Tôi muốn biết công trình đang làm tới đâu."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E004",
+    "source": "N001",
+    "target": "N040",
+    "intent": "nhom_quyet_dinh",
+    "condition": "Khách do dự về thời điểm, gia đình hoặc độ tin cậy.",
+    "examples": [
+     "Anh chưa biết có nên xuống tiền lúc này không.",
+     "Chị cần bàn thêm với gia đình đã em."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E010",
+    "source": "N010",
+    "target": "N011",
+    "intent": "gia_cao",
+    "condition": "Khách cho rằng giá cao.",
+    "examples": [
+     "Giá này cao quá em.",
+     "Anh thấy mức này vượt giá anh dự tính."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E011",
+    "source": "N010",
+    "target": "N012",
+    "intent": "kha_nang_chi_tra",
+    "condition": "Khách lo áp lực thanh toán.",
+    "examples": [
+     "Dòng tiền của chị chưa xoay kịp em.",
+     "Anh sợ các đợt đầu đóng nặng."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E012",
+    "source": "N010",
+    "target": "N013",
+    "intent": "tai_chinh_vay",
+    "condition": "Khách hỏi về vay.",
+    "examples": [
+     "Anh cần vay thì phương án thế nào em.",
+     "Chị muốn biết ngân hàng hỗ trợ ra sao."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E020",
+    "source": "N020",
+    "target": "N021",
+    "intent": "san_pham_vi_tri",
+    "condition": "Khách băn khoăn vị trí hoặc căn phù hợp.",
+    "examples": [
+     "Vị trí này có thật sự hợp nhu cầu ở của anh không em.",
+     "Chị chưa chắc loại căn này có phù hợp gia đình."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E021",
+    "source": "N020",
+    "target": "N022",
+    "intent": "canh_tranh",
+    "condition": "Khách so sánh dự án khác.",
+    "examples": [
+     "Dự án bên kia nhìn có vẻ tốt hơn đó em.",
+     "Anh thấy chỗ khác đang chào giá dễ chịu hơn."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E030",
+    "source": "N030",
+    "target": "N031",
+    "intent": "phap_ly",
+    "condition": "Khách yêu cầu kiểm tra pháp lý.",
+    "examples": [
+     "Anh cần chắc hồ sơ pháp lý rõ ràng.",
+     "Chị muốn xem dự án đủ điều kiện bán chưa."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E031",
+    "source": "N030",
+    "target": "N032",
+    "intent": "tien_do_ban_giao",
+    "condition": "Khách hỏi tiến độ và bàn giao.",
+    "examples": [
+     "Bao giờ thì nhận nhà được em.",
+     "Anh lo dự án chậm tiến độ."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E040",
+    "source": "N040",
+    "target": "N041",
+    "intent": "thoi_diem",
+    "condition": "Khách do dự về thời điểm.",
+    "examples": [
+     "Giờ xuống tiền có sớm quá không em.",
+     "Chị muốn chờ thêm rồi mới quyết."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E041",
+    "source": "N040",
+    "target": "N042",
+    "intent": "can_hoi_y_kien",
+    "condition": "Khách cần hỏi gia đình.",
+    "examples": [
+     "Anh phải hỏi vợ rồi mới tính.",
+     "Chị cần các con cùng xem trước em."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E042",
+    "source": "N040",
+    "target": "N043",
+    "intent": "khong_tin_moi_gioi",
+    "condition": "Khách chưa tin tư vấn môi giới.",
+    "examples": [
+     "Anh muốn tự kiểm tra thông tin chứ chưa tin lời môi giới.",
+     "Chị sợ tư vấn chỉ nói phần có lợi thôi em."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E100",
+    "source": "N011",
+    "target": "N051",
+    "intent": "van_lai_gia_cao",
+    "condition": "Khách vặn lại câu trả lời về giá.",
+    "examples": [
+     "Nói vậy chứ bên kia vẫn rẻ hơn mà em.",
+     "Tính các khoản rồi anh vẫn thấy giá này cao."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E101",
+    "source": "N011",
+    "target": "N052",
+    "intent": "tai_chinh_vay",
+    "condition": "Khách chuyển sang hỏi vay.",
+    "examples": [
+     "Nếu giá vậy thì anh phải vay nhiều, có ổn không em.",
+     "Chị muốn biết vay có giảm áp lực thật không."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E102",
+    "source": "N012",
+    "target": "N051",
+    "intent": "van_lai_kha_nang_chi_tra",
+    "condition": "Khách vặn lại về dòng tiền.",
+    "examples": [
+     "Đợt đầu như vậy anh vẫn chưa xoay được em.",
+     "Chị thấy lịch đóng này vẫn căng."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E103",
+    "source": "N012",
+    "target": "N052",
+    "intent": "tai_chinh_vay",
+    "condition": "Khách hỏi sâu về vay.",
+    "examples": [
+     "Nếu vay thì phần phải tự chuẩn bị là bao nhiêu em.",
+     "Anh cần biết vay có ân hạn gốc không."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E104",
+    "source": "N013",
+    "target": "N052",
+    "intent": "van_lai_tai_chinh_vay",
+    "condition": "Khách vặn lại về khoản vay.",
+    "examples": [
+     "Hết thời gian hỗ trợ thì anh vẫn lo lãi vay em.",
+     "Chị sợ ngân hàng không duyệt như dự tính."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E105",
+    "source": "N013",
+    "target": "N051",
+    "intent": "gia_cao",
+    "condition": "Khách quay lại phản đối giá.",
+    "examples": [
+     "Có vay thì được nhưng giá gốc vẫn cao em.",
+     "Anh muốn biết tổng tiền cuối cùng có đội lên không."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E106",
+    "source": "N021",
+    "target": "N053",
+    "intent": "van_lai_san_pham_vi_tri",
+    "condition": "Khách vặn lại về vị trí sản phẩm.",
+    "examples": [
+     "Diện tích vậy nhưng vị trí này anh vẫn chưa thuyết phục.",
+     "Chị thấy căn này chưa khác biệt so với chỗ khác."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E107",
+    "source": "N021",
+    "target": "N051",
+    "intent": "canh_tranh",
+    "condition": "Khách hỏi sang dự án cạnh tranh.",
+    "examples": [
+     "Dự án bên kia cùng loại căn có vẻ rẻ hơn em.",
+     "Anh muốn so lại giá với dự án đối diện."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E108",
+    "source": "N022",
+    "target": "N053",
+    "intent": "van_lai_canh_tranh",
+    "condition": "Khách vặn lại về so sánh.",
+    "examples": [
+     "Cùng cách tính thì bên kia vẫn có lợi hơn mà em.",
+     "Anh chưa thấy lý do để chọn dự án này thay vì chỗ khác."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E109",
+    "source": "N022",
+    "target": "N051",
+    "intent": "gia_cao",
+    "condition": "Khách hỏi sâu giá.",
+    "examples": [
+     "Vậy giá thực trả của chị gồm những khoản nào em.",
+     "Anh muốn biết khoản nào chưa nằm trong giá niêm yết."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E110",
+    "source": "N031",
+    "target": "N054",
+    "intent": "van_lai_phap_ly",
+    "condition": "Khách vặn lại về pháp lý.",
+    "examples": [
+     "Có giấy tờ rồi nhưng anh vẫn muốn kiểm tra kỹ hơn em.",
+     "Chị cần biết hồ sơ này có đủ để yên tâm không."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E111",
+    "source": "N031",
+    "target": "N054",
+    "intent": "tien_do_ban_giao",
+    "condition": "Khách chuyển sang tiến độ.",
+    "examples": [
+     "Pháp lý rõ rồi thì tiến độ thực tế có theo kịp không em.",
+     "Anh muốn xem xây tới đâu rồi."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E112",
+    "source": "N032",
+    "target": "N054",
+    "intent": "van_lai_tien_do_ban_giao",
+    "condition": "Khách vặn lại về tiến độ.",
+    "examples": [
+     "Đang làm vậy nhưng ai đảm bảo không chậm hả em.",
+     "Chị vẫn chưa yên tâm về mốc nhận nhà."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E113",
+    "source": "N032",
+    "target": "N054",
+    "intent": "phap_ly",
+    "condition": "Khách hỏi sâu pháp lý.",
+    "examples": [
+     "Nếu tiến độ thay đổi thì quyền lợi trong hợp đồng thế nào em.",
+     "Anh muốn đối chiếu pháp lý trước rồi mới bàn tiến độ."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E114",
+    "source": "N041",
+    "target": "N055",
+    "intent": "van_lai_thoi_diem",
+    "condition": "Khách vặn lại về thời điểm.",
+    "examples": [
+     "Anh vẫn muốn chờ thị trường rõ hơn em.",
+     "Chị chưa thấy lý do phải quyết trong giai đoạn này."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E115",
+    "source": "N041",
+    "target": "N051",
+    "intent": "gia_cao",
+    "condition": "Khách hỏi sang giá.",
+    "examples": [
+     "Nếu quyết lúc này thì giá có thực sự hợp lý không em.",
+     "Anh muốn so thêm chi phí rồi mới tính thời điểm."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E116",
+    "source": "N042",
+    "target": "N055",
+    "intent": "van_lai_can_hoi_y_kien",
+    "condition": "Khách vặn lại về việc hỏi gia đình.",
+    "examples": [
+     "Gia đình anh chưa thống nhất thì chưa thể đi tiếp em.",
+     "Chị cần tài liệu rõ ràng để mọi người cùng xem."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E117",
+    "source": "N042",
+    "target": "N053",
+    "intent": "san_pham_vi_tri",
+    "condition": "Khách hỏi sâu về sản phẩm.",
+    "examples": [
+     "Nhà anh sẽ hỏi căn nào phù hợp hơn em.",
+     "Chị muốn so các loại căn trước khi bàn với gia đình."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E118",
+    "source": "N043",
+    "target": "N055",
+    "intent": "van_lai_khong_tin_moi_gioi",
+    "condition": "Khách vặn lại về niềm tin.",
+    "examples": [
+     "Anh vẫn muốn bên thứ ba xác nhận chứ không chỉ nghe em.",
+     "Chị chưa thể tin ngay dù em có nói hồ sơ."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E119",
+    "source": "N043",
+    "target": "N054",
+    "intent": "phap_ly",
+    "condition": "Khách yêu cầu kiểm tra pháp lý sâu hơn.",
+    "examples": [
+     "Anh muốn nhận tài liệu pháp lý để tự đối chiếu.",
+     "Chị cần người phụ trách hồ sơ giải thích trực tiếp."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E120",
+    "source": "N051",
+    "target": "N090",
+    "intent": "san_sang_xem_phuong_an",
+    "condition": "Khách đồng ý xem phương án tài chính.",
+    "examples": [
+     "Được, em gửi anh bảng tính để anh xem.",
+     "Chị muốn xem các phương án thanh toán cụ thể."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E121",
+    "source": "N051",
+    "target": "N091",
+    "intent": "yeu_cau_xac_nhan_chinh_sach",
+    "condition": "Khách cần xác nhận chính sách chính thức.",
+    "examples": [
+     "Anh muốn có văn bản chính sách để kiểm tra.",
+     "Chị cần người phụ trách xác nhận các khoản này."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E122",
+    "source": "N052",
+    "target": "N090",
+    "intent": "san_sang_xem_phuong_an_vay",
+    "condition": "Khách đồng ý xem phương án vay.",
+    "examples": [
+     "Anh muốn xem thử phương án vay phù hợp.",
+     "Chị đồng ý tính dòng tiền theo gói vay."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E123",
+    "source": "N052",
+    "target": "N091",
+    "intent": "yeu_cau_tu_van_vay_chuyen_sau",
+    "condition": "Khách cần xác nhận điều kiện vay.",
+    "examples": [
+     "Anh cần bên ngân hàng tư vấn điều kiện cụ thể.",
+     "Chị muốn kiểm tra khả năng vay trước."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E124",
+    "source": "N053",
+    "target": "N090",
+    "intent": "san_sang_so_sanh_can",
+    "condition": "Khách đồng ý so sánh căn.",
+    "examples": [
+     "Anh đồng ý so lại các căn cùng tiêu chí.",
+     "Chị muốn nhận bảng so sánh để chọn căn."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E125",
+    "source": "N053",
+    "target": "N091",
+    "intent": "yeu_cau_tai_lieu_so_sanh",
+    "condition": "Khách cần tài liệu chính thức.",
+    "examples": [
+     "Anh cần tài liệu sản phẩm chính thức để đối chiếu.",
+     "Chị muốn kiểm tra thông tin trước khi chọn."
+    ],
+    "priority": 1
+   },
+   {
+    "id": "E126",
+    "source": "N054",
+    "target": "N091",
+    "intent": "yeu_cau_doi_chieu_phap_ly_tien_do",
+    "condition": "Khách cần kiểm chứng pháp lý hoặc tiến độ.",
+    "examples": [
+     "Anh muốn đối chiếu hồ sơ trước khi làm bước khác.",
+     "Chị cần bộ phận chuyên môn xác nhận tiến độ và pháp lý."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E127",
+    "source": "N055",
+    "target": "N090",
+    "intent": "san_sang_chon_buoc_tiep",
+    "condition": "Khách đồng ý một bước tiếp theo.",
+    "examples": [
+     "Được, em gửi thông tin để gia đình anh xem.",
+     "Chị muốn xem bảng phương án rồi trao đổi tiếp."
+    ],
+    "priority": 0
+   },
+   {
+    "id": "E128",
+    "source": "N055",
+    "target": "N091",
+    "intent": "yeu_cau_xac_minh_thong_tin",
+    "condition": "Khách yêu cầu xác minh thêm.",
+    "examples": [
+     "Anh muốn xác minh thêm thông tin trước.",
+     "Chị cần người có thẩm quyền trao đổi rõ hơn."
+    ],
+    "priority": 1
+   }
+  ]
+ }
+}

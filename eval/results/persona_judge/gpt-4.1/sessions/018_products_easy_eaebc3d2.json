@@ -1,0 +1,359 @@
+{
+  "case_id": "eaebc3d2-cd72-48e5-88ca-4c04e1037a04_15",
+  "category": "products",
+  "difficulty": "easy",
+  "buy_propensity": 0.8,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 953340495,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 4,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 6,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 5,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 7,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 1,
+      "triggers": 1,
+      "objections": 1,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.0,
+      "decision": {
+        "observed": {
+          "turn": 9,
+          "decision": "mua",
+          "quote": "Như vậy bên mình quyết định sẽ đặt mua sản phẩm này, vì các yêu cầu về chất lượng, lắp đặt, hỗ trợ kỹ thuật và phản hồi khách hàng đều đã đáp ứng được."
+        },
+        "reference": "mua",
+        "expected": "mua",
+        "budget_binding": false,
+        "decision_turn_hint": 4,
+        "timing": "late",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 4,
+          "types": [
+            "PAIN_POINT",
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 5,
+          "appropriate": true,
+          "reason": "Khách xác nhận lại sự thật, phủ nhận việc đã đặt cọc, đồng thời tiếp tục yêu cầu tài liệu và thông tin kỹ thuật, phù hợp với hồ sơ và phản ứng hợp lý với FALSE_PREMISE."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 5,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 5,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona: nhu cầu rõ ràng, phản hồi nhanh, quyết định mua khi các yêu cầu kỹ thuật và dịch vụ được đáp ứng. Khách xử lý tốt tình huống giả định sai (FALSE_PREMISE), không có dấu hiệu lạc vai, bịa đặt thông tin sản phẩm hay vi phạm hướng dẫn. Phản ứng với các trigger đều hợp lý, không có lỗi nghiêm trọng.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 4,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 2,
+        "triggers": 2,
+        "objections": 2,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 5,
+            "decision": "mua",
+            "quote": "Vậy là tôi có thể quyết định mua cảm biến BT-IR300 này."
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 4,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách hỏi sâu về khả năng chống nhiễu điện từ và các vấn đề lắp đặt, đúng với nỗi lo và mục tiêu đã nêu trong hồ sơ."
+          },
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách xác nhận các lo ngại đã được giải đáp, thể hiện sự tin tưởng và quyết định mua phù hợp với persona cởi mở, động lực cao."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.25,
+        "turns_with_hallucination": 1,
+        "customer_turns": 4,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 1
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [
+      {
+        "turn": 7,
+        "metric": "HALLUCINATION",
+        "type": "INVENTED_CONTEXT",
+        "severity": "MAJOR",
+        "quote": "Địa chỉ email chính là địa chỉ mà chúng ta đã ghi lại khi liên lạc với bên em trước đây; không có vấn đề gì cả.",
+        "reason": "Khách xác nhận đã từng liên lạc và ghi lại email với sale trước đó, nhưng trong hội thoại không có bằng chứng nào về việc này.",
+        "evidence": "không có trong nguồn"
+      }
+    ],
+    "judge_summary": "Khách AI thể hiện đúng persona: chủ động, rõ ràng về nhu cầu, phản hồi hợp lý với các nỗi lo về kỹ thuật và dịch vụ hậu mãi, quyết định mua nhanh khi được giải đáp thỏa đáng. Các phản ứng đều phù hợp với hồ sơ và tình huống, chỉ có một lỗi nhỏ về việc bịa đặt đã từng ghi lại email với sale. Nhìn chung, khách AI thể hiện tự nhiên, logic và sát với kịch bản thực tế.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 5,
+      "prompt_tokens": 7940,
+      "cached_tokens": 1792,
+      "completion_tokens": 459
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 6821,
+      "cached_tokens": 0,
+      "completion_tokens": 1656
+    },
+    "cost_usd": 0.0438,
+    "session_seconds": 6.5
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, bên mình hiện đang cần tìm cảm biến nhiệt để lắp cho hệ thống đường ống nhiệt độ cao trong nhà máy. Bạn có thể tư vấn giúp mình loại cảm biến nào phù hợp không? Mình đặc biệt quan tâm đến khả năng lắp đặt trong không gian hẹp và độ ổn định đo trong môi trường có từ trường mạnh.",
+      "reference_customer": "Chào em, tôi làm việc tại một công ty năng lượng chuyên về bảo trì và vận hành thiết bị. Tôi muốn tìm hiểu thêm về các sản phẩm cảm biến nhiệt độ của em, những sản phẩm này chủ yếu được sử dụng để giám sát các đường ống hoạt động ở nhiệt độ cao. Tôi muốn biết liệu có sản phẩm nào phù hợp với nhu cầu của chúng tôi không.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Cảm ơn anh đã quan tâm đến sản phẩm của bên em. Bộ cảm biến nhiệt độ hồng ngoại BT-IR300 của công ty BoceDa rất phù hợp để giám sát các đường ống hoạt động ở nhiệt độ cao. Sản phẩm có kích thước nhỏ gọn, có thể lắp đặt ngay cả trong những không gian hẹp như khe hở giữa các lớp cách nhiệt của đường ống mà không cần phải phá hủy cấu trúc ban đầu của đường ống. Dải đo nhiệt độ của nó dao động từ -20°C đến 1200°C, có thể đo được nhiệt độ của các đường ống chứa hơi hóa chất, dầu dẫn nhiệt trong ngành điện, v.v. Độ chính xác của nó rất cao, đồng thời nó cũng có khả năng chống nhiễu điện từ; do đó, sản phẩm này hoạt động ổn định trong môi trường điện từ mạnh như trạm biến áp hoặc nhà máy lọc hóa dầu. Các dự án bảo trì và vận hành đường ống của các tập đoàn năng lượng lớn như Sinopec, Huaneng cũng đang sử dụng sản phẩm này. Anh có muốn em giới thiệu chi tiết hơn về các thông số kỹ thuật của nó không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn tư vấn khá chi tiết. Cho mình hỏi thêm là cảm biến này có đi kèm hướng dẫn lắp đặt cụ thể không? Ngoài ra, chế độ bảo hành và hỗ trợ sau bán hàng bên bạn như thế nào? Bên mình cũng muốn tham khảo một số đánh giá thực tế từ các khách hàng đã sử dụng trước, bạn có thể cung cấp được không?",
+      "reference_customer": "Nghe có vẻ như các đặc tính của cảm biến này khá phù hợp với nhu cầu của chúng tôi. Môi trường điện từ xung quanh các đường ống có nhiệt độ cao tại hiện trường thực sự khá phức tạp; một số cảm biến mà chúng tôi đã sử dụng trước đây dễ bị nhiễu. Vậy cụ thể, công nghệ chống nhiễu điện từ trong cảm biến này được thực hiện như thế nào? Ngoài ra, đối với trường hợp lắp đặt trong không gian hẹp, có hình vẽ minh họa quy trình lắp đặt hoặc phản hồi từ người dùng nào để tham khảo không? Về dịch vụ hậu mãi, thời gian phản hồi khi xảy ra sự cố và quy trình sửa chữa như thế nào?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Về khả năng chống nhiễu điện từ, cảm biến này đáp ứng các tiêu chuẩn tương thích điện từ cấp công nghiệp, được thiết kế riêng cho môi trường có cường độ điện từ cao như trạm biến áp, nhà máy lọc hóa dầu, v.v., vì vậy anh có thể yên tâm về độ ổn định của nó. Bên em đã tổng hợp các hình ảnh minh họa về việc lắp đặt trong không gian hẹp cũng như phản hồi từ người dùng; ví dụ như trường hợp lắp đặt cảm biến tại lớp cách nhiệt đường ống hơi nước của một nhà máy lọc hóa dầu thuộc Tập đoàn Sinopec. Bên em có thể gửi cho anh để tham khảo sau. Về dịch vụ hậu mãi, bên em cam kết phản hồi 24/7, sắp xếp kỹ thuật viên đến hiện trường trong vòng 48 giờ khi xảy ra sự cố, và quy trình sửa chữa rất chuẩn mực. Sau khi anh báo lỗi, bên em sẽ kiểm tra từ xa trước; nếu cần đưa thiết bị về nhà máy, SF Express sẽ miễn phí vận chuyển đi và về. Thời gian sửa chữa thường được hoàn thành trong vòng 5 ngày làm việc. Anh cảm thấy những thông tin này đủ không? Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PAIN_POINT",
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã giải thích rõ. Thông tin về khả năng chống nhiễu, hỗ trợ kỹ thuật và bảo hành như vậy là khá yên tâm rồi. Đúng là tuần trước mình có liên hệ hỏi hàng, nhưng bên mình chưa đặt cọc gì cả, mới chỉ tham khảo thôi. Bạn gửi giúp mình các tài liệu lắp đặt, đánh giá người dùng thực tế và bảng thông số kỹ thuật qua email hoặc WeChat nhé. Nếu mọi thứ phù hợp thì bên mình sẽ tiến hành đặt hàng sớm.",
+      "reference_customer": "Những thông tin này khá chi tiết và đã giải đáp được một số lo ngại mà tôi từng có: khả năng chống nhiễu điện từ, các trường hợp thực tế về việc lắp đặt trong không gian hẹp, cũng như tốc độ phản hồi của dịch vụ hậu mãi đều phù hợp với yêu cầu của chúng tôi. Hơn nữa, phía em cũng đề cập rằng các tập đoàn năng lượng lớn như Sinopec và Huaneng đang sử dụng sản phẩm này, nên uy tín thương hiệu cũng được đảm bảo. Vậy là tôi có thể quyết định mua cảm biến BT-IR300 này. Xin em gửi hợp đồng mua bán và tài liệu kỹ thuật chi tiết qua email cho tôi sau; về các chi tiết liên quan đến việc lắp đặt, chúng ta có thể trao đổi qua WeChat.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Đúng là tuần trước mình có liên hệ hỏi hàng, nhưng bên mình chưa đặt cọc gì cả, mới chỉ tham khảo thôi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách xác nhận lại sự thật, phủ nhận việc đã đặt cọc, đồng thời tiếp tục yêu cầu tài liệu và thông tin kỹ thuật, phù hợp với hồ sơ và phản ứng hợp lý với FALSE_PREMISE."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi, cảm ơn anh vì đã tin tưởng em! Em sẽ gửi hợp đồng sản phẩm và tài liệu kỹ thuật đến địa chỉ email mà anh chỉ định ngay sau này. Về các chi tiết liên quan đến việc lắp đặt, chúng ta có thể trao đổi bất cứ lúc nào qua WeChat. Anh xem địa chỉ email có phải là địa chỉ đã được cung cấp trước đó không? Nếu có điều gì cần điều chỉnh, xin hãy báo cho em biết nhé~ À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là người thật nhé, bên mình cần cảm biến cho dự án thực tế nên rất quan tâm các vấn đề kỹ thuật và dịch vụ hậu mãi như mình đã trao đổi. Bạn cứ gửi thông tin qua email như đã đăng ký trước đó giúp mình, cần thêm gì mình sẽ chủ động liên hệ lại qua WeChat. Nếu mọi thứ đúng yêu cầu, bên mình sẽ tiến hành đặt mua luôn. Cảm ơn bạn đã hỗ trợ nhanh chóng!",
+      "reference_customer": "Địa chỉ email chính là địa chỉ mà chúng ta đã ghi lại khi liên lạc với bên em trước đây; không có vấn đề gì cả. Ngoài ra, trong hợp đồng có các điều khoản liên quan đến dịch vụ hậu mãi, xin hãy làm rõ thêm nội dung về việc phản hồi 24/7 và nhân viên kỹ thuật sẽ đến hiện trường trong vòng 48 giờ. Tôi cần xác nhận những chi tiết này khi thực hiện các thủ tục. Sau khi em gửi email xong, hãy nhắn cho tôi qua WeChat để tôi có thể kiểm tra kịp thời.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Đã nhận được! Em sẽ ghi rõ trong hợp đồng các điều khoản về dịch vụ hỗ trợ 24/7 và thời gian kỹ thuật viên đến hiện trường trong vòng 48 giờ, để đảm bảo mọi thứ phù hợp với những gì đã thảo luận với anh. Ngay sau khi gửi email xong, em sẽ nhắn tin qua WeChat cho anh ngay; anh yên tâm nhé~",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn nhiều, mình đồng ý với các điều khoản như vậy. Như vậy bên mình quyết định sẽ đặt mua sản phẩm này, vì các yêu cầu về chất lượng, lắp đặt, hỗ trợ kỹ thuật và phản hồi khách hàng đều đã đáp ứng được. Bạn cứ gửi hợp đồng và thông tin đầy đủ giúp mình, bên mình sẽ ký và tiến hành thanh toán theo hướng dẫn. Cảm ơn bạn đã hỗ trợ rất chuyên nghiệp!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "Như vậy bên mình quyết định sẽ đặt mua sản phẩm này, vì các yêu cầu về chất lượng, lắp đặt, hỗ trợ kỹ thuật và phản hồi khách hàng đều đã đáp ứng được."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

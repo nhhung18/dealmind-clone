@@ -1,0 +1,41 @@
+{
+  "checked_on": "2026-10-16",
+  "environment": "local",
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "session_id": 6450,
+  "rubric": "NOX, 6 company-defined criteria, total 20/pass 16",
+  "user_authorized_replay": true,
+  "before_fix": {
+    "reproduced": true,
+    "error": "Điểm từng lượt phải thuộc lượt sale, mỗi lượt một lần",
+    "service_error": "UnavailableError"
+  },
+  "after_fix": {
+    "service_trial_succeeded": true,
+    "chrome_trial_succeeded": true,
+    "native_total": 0,
+    "total_scale": 20,
+    "unassessed_criteria": 4,
+    "cited_incorrect_facts": 2,
+    "total_penalty": 4,
+    "sale_turn_nos": [1, 3, 5, 7, 9],
+    "service_before_after_data_fingerprint_unchanged": true,
+    "fingerprint_scope": ["practice_sessions", "session_scores", "session_axis_scores", "session_turns", "score_evidence", "review_items", "rubric_versions"],
+    "rubric_saved_or_activated": false,
+    "correction_needed_in_service_replay": false
+  },
+  "verification": {
+    "backend_tests_passed": 95,
+    "new_regression_cases": 10,
+    "correction_tested_with_openai_sdk_and_custom_provider": true,
+    "invalid_correction_rejected": true,
+    "quota_and_connection_not_retried_by_correction_loop": true,
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "calibration": false,
+    "load_test": false,
+    "deployed": false
+  },
+  "privacy": "No conversation text, evidence quotes, raw model output or credentials in this receipt. AI usage/audit telemetry is recorded normally."
+}

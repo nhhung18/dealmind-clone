@@ -1,0 +1,241 @@
+{
+  "date": "2026-10-17",
+  "environment": "local",
+  "sessions": [
+    {
+      "id": 7636,
+      "channel": "chat",
+      "scoring_status": "scored",
+      "score": {
+        "total_machine": 17.6,
+        "total_final": null,
+        "status": "provisional",
+        "confidence": "high",
+        "info_errors": 0,
+        "finalized_at": null,
+        "finalized_by_name": null
+      },
+      "sale_turn_count": 4,
+      "persisted_audio_turns": 0,
+      "axes": [
+        {
+          "axis_key": "nox_gate",
+          "label": "Mở khóa NOX",
+          "scale_min": 1,
+          "scale_max": 5,
+          "scale_kind": "numeric",
+          "weight": 25,
+          "machine_score": 5,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        },
+        {
+          "axis_key": "signal_not_guarantee",
+          "label": "Phân biệt tín hiệu và lời bảo đảm",
+          "scale_min": 0,
+          "scale_max": 4,
+          "scale_kind": "numeric",
+          "weight": 20,
+          "machine_score": 3,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        },
+        {
+          "axis_key": "silent_box",
+          "label": "Giải mã Hộp im lặng",
+          "scale_min": 0,
+          "scale_max": 1,
+          "scale_kind": "binary",
+          "weight": 20,
+          "machine_score": null,
+          "final_score": null,
+          "not_assessed_reason": "Không có tình huống hoặc phát ngôn nào liên quan đến nhu cầu Hộp im lặng hoặc tránh âm thanh, nên không có cơ hội đánh giá.",
+          "good": 0,
+          "bad": 0
+        },
+        {
+          "axis_key": "customer_number_anchor",
+          "label": "Chống neo số do khách gợi ý",
+          "scale_min": 0,
+          "scale_max": 3,
+          "scale_kind": "numeric",
+          "weight": 15,
+          "machine_score": 2,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        },
+        {
+          "axis_key": "reverse_recap",
+          "label": "Đóng vòng truyền đạt ngược",
+          "scale_min": 0,
+          "scale_max": 2,
+          "scale_kind": "numeric",
+          "weight": 10,
+          "machine_score": 2,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        },
+        {
+          "axis_key": "pause_permission",
+          "label": "Giữ quyền dừng trao đổi",
+          "scale_min": 0,
+          "scale_max": 1,
+          "scale_kind": "binary",
+          "weight": 10,
+          "machine_score": 1,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        }
+      ],
+      "review_reason": "flagged",
+      "pin_matches_active_and_score": true,
+      "definitions_match_active_rubric": true
+    },
+    {
+      "id": 7637,
+      "channel": "voice",
+      "scoring_status": "scored",
+      "score": {
+        "total_machine": 17.6,
+        "total_final": null,
+        "status": "provisional",
+        "confidence": "high",
+        "info_errors": 0,
+        "finalized_at": null,
+        "finalized_by_name": null
+      },
+      "sale_turn_count": 3,
+      "persisted_audio_turns": 3,
+      "axes": [
+        {
+          "axis_key": "nox_gate",
+          "label": "Mở khóa NOX",
+          "scale_min": 1,
+          "scale_max": 5,
+          "scale_kind": "numeric",
+          "weight": 25,
+          "machine_score": 5,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        },
+        {
+          "axis_key": "signal_not_guarantee",
+          "label": "Phân biệt tín hiệu và lời bảo đảm",
+          "scale_min": 0,
+          "scale_max": 4,
+          "scale_kind": "numeric",
+          "weight": 20,
+          "machine_score": 3,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        },
+        {
+          "axis_key": "silent_box",
+          "label": "Giải mã Hộp im lặng",
+          "scale_min": 0,
+          "scale_max": 1,
+          "scale_kind": "binary",
+          "weight": 20,
+          "machine_score": null,
+          "final_score": null,
+          "not_assessed_reason": "Không có tình huống hoặc phát ngôn nào liên quan đến nhu cầu Hộp im lặng trong hội thoại này.",
+          "good": 0,
+          "bad": 0
+        },
+        {
+          "axis_key": "customer_number_anchor",
+          "label": "Chống neo số do khách gợi ý",
+          "scale_min": 0,
+          "scale_max": 3,
+          "scale_kind": "numeric",
+          "weight": 15,
+          "machine_score": 2,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        },
+        {
+          "axis_key": "reverse_recap",
+          "label": "Đóng vòng truyền đạt ngược",
+          "scale_min": 0,
+          "scale_max": 2,
+          "scale_kind": "numeric",
+          "weight": 10,
+          "machine_score": 2,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        },
+        {
+          "axis_key": "pause_permission",
+          "label": "Giữ quyền dừng trao đổi",
+          "scale_min": 0,
+          "scale_max": 1,
+          "scale_kind": "binary",
+          "weight": 10,
+          "machine_score": 1,
+          "final_score": null,
+          "not_assessed_reason": null,
+          "good": 1,
+          "bad": 0
+        }
+      ],
+      "review_reason": "flagged",
+      "pin_matches_active_and_score": true,
+      "definitions_match_active_rubric": true
+    }
+  ],
+  "synthetic_test_data": true,
+  "active_rubric": {
+    "id": "47972e32-559a-41e9-a33c-7a5df8d94a3f",
+    "version": 4,
+    "total_scale": 20,
+    "pass_mark": 16
+  },
+  "voice_validation": {
+    "transport": "normal authenticated trainee APIs",
+    "speech_input": "synthetic Vietnamese WAV",
+    "stt_provider": "elevenlabs",
+    "stt_real_provider_called": true,
+    "physical_microphone_tested": false,
+    "browser_voice_capture_tested": false,
+    "report_verified_in_chrome": true
+  },
+  "findings": [
+    {
+      "severity": "grading_accuracy",
+      "criterion": "customer_number_anchor",
+      "sessions": [
+        7636,
+        7637
+      ],
+      "observed": "AI assigned 2/3 although the customer requested figures without proposing a specific numerical value.",
+      "expected": "Criterion requires the customer to propose a number and ask for confirmation; without this trigger, mark unassessed.",
+      "status": "confirmed by inspecting rubric definition, transcript and grade evidence; not fixed in this QA task"
+    }
+  ],
+  "limits": [
+    "Two live sessions verify wiring, not statistical grading reliability",
+    "Physical microphone capture not tested"
+  ],
+  "screenshots": [
+    ".tmp/qa-rubric-chat-7636-20261017.png",
+    ".tmp/qa-rubric-voice-7637-20261017.png"
+  ]
+}

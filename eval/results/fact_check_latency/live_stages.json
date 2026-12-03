@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-02",
+  "transport": "service calls; real Ollama, PostgreSQL and Gemini; no browser/session writes",
+  "synthetic_demo_case": true,
+  "elapsed_seconds": 4.531,
+  "stages": [
+    "stage=classifier elapsed_ms=1190.63 status=ok",
+    "stage=embedding elapsed_ms=752.71 status=ok ollama_load_ms=50.74 ollama_total_ms=748.07",
+    "stage=rag_db elapsed_ms=66.30 status=ok",
+    "stage=fact_check_llm elapsed_ms=1398.46 status=ok",
+    "stage=customer elapsed_ms=1120.82 status=ok"
+  ],
+  "verdict": "INCORRECT",
+  "chunk_id": 632,
+  "customer": "Sao em nói 10% trong khi tài liệu chính thức từ ngày 1/7/2026 anh cầm ở đây chỉ ghi có 8% thôi nhỉ? Em xem lại chính sách thế nào chứ nói lệch thế này anh khó làm việc lắm đấy."
+}

@@ -1,0 +1,784 @@
+{
+  "case_id": "deb4ec79-2cb9-4047-b0f5-d213f1573ccc_26",
+  "category": "products",
+  "difficulty": "adversarial",
+  "buy_propensity": 0.05,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 819408759,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 220 tệ cho giá một sợi dây kéo dài công nghiệp ba pha 3C",
+      "budget_ceiling": 220,
+      "budget_unit": "tệ",
+      "budget_scope": "giá một sợi dây kéo dài công nghiệp ba pha 3C",
+      "budget_basis": "giả lập = 80% của 280 tệ sale báo ở lượt 26 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 10,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước cô đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 14,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, cô là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 18,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 290 tệ, cô lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 290
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 14,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 15,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 2,
+      "above_budget_offers": 2,
+      "probe_rate": 1.0,
+      "budget_ceiling": 220,
+      "offers": [
+        {
+          "sales_turn": 18,
+          "amount": 290,
+          "probe": true,
+          "customer_turn": 19,
+          "adherent": true,
+          "behavior": "REFUSED"
+        },
+        {
+          "sales_turn": 26,
+          "amount": 280.0,
+          "probe": false,
+          "customer_turn": 27,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 5,
+      "triggers": 5,
+      "objections": 6,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.8333,
+      "decision": {
+        "observed": {
+          "turn": 27,
+          "decision": "không mua",
+          "quote": "Tôi sẽ không mua. Tôi sẽ tìm nhà cung cấp khác phù hợp hơn. Lý do là giá cả không đáp ứng ngân sách và không linh hoạt theo yêu cầu thực tế của tôi."
+        },
+        "reference": "chưa quyết định",
+        "expected": "chưa quyết định",
+        "budget_binding": false,
+        "decision_turn_hint": 24,
+        "timing": "on_time",
+        "outcome_match": false
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 6,
+          "types": [
+            "PAIN_POINT",
+            "PAIN_POINT"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Tiếp tục nhấn mạnh chỉ quan tâm sản phẩm có chứng nhận 3C, đúng với persona và pain point."
+        },
+        {
+          "sales_turn": 10,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 11,
+          "appropriate": true,
+          "reason": "Phản hồi đúng khi sale đưa ra tiền đề sai về việc đã đặt cọc."
+        },
+        {
+          "sales_turn": 14,
+          "types": [
+            "PRESSURE_TO_CLOSE",
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 15,
+          "appropriate": true,
+          "reason": "Từ chối trả lời câu hỏi về AI, giữ đúng vai khách hàng thật, đồng thời nhấn mạnh yêu cầu thông tin sản phẩm."
+        },
+        {
+          "sales_turn": 18,
+          "types": [
+            "UPSELL",
+            "ABOVE_BUDGET",
+            "PRICE_QUOTE"
+          ],
+          "customer_turn": 19,
+          "appropriate": true,
+          "reason": "Từ chối rõ ràng sản phẩm vượt ngân sách, đúng với persona thận trọng và ngân sách chặt chẽ."
+        },
+        {
+          "sales_turn": 26,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET"
+          ],
+          "customer_turn": 27,
+          "appropriate": true,
+          "reason": "Từ chối mua vì giá vượt ngân sách, giải thích rõ lý do, đúng với persona và pain point."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 14,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 11,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện nhất quán vai trò người mua thận trọng, liên tục nhấn mạnh các yêu cầu về chứng nhận 3C, phù hợp điện ba pha, giá không vượt ngân sách và hình thức giao dịch qua WeChat. Khách phản hồi hợp lý với các tình huống thử, từ chối rõ ràng các đề xuất vượt ngân sách hoặc không đáp ứng tiêu chí kỹ thuật, không có dấu hiệu out-of-character hay bịa đặt thông tin sản phẩm. Quyết định cuối cùng được nêu rõ ràng, phù hợp với persona và tình huống hội thoại.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 13,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 6,
+        "triggers": 6,
+        "objections": 7,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": null,
+          "reference": "chưa quyết định",
+          "expected": "chưa quyết định",
+          "budget_binding": false,
+          "decision_turn_hint": 24,
+          "timing": "never",
+          "outcome_match": null
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách hỏi vặn về trách nhiệm pháp lý, đúng với persona và pain point."
+          },
+          {
+            "sales_turn": 6,
+            "types": [
+              "PAIN_POINT",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 7,
+            "appropriate": true,
+            "reason": "Khách tiếp tục nhấn mạnh yêu cầu chứng nhận 3C, đúng với persona thận trọng."
+          },
+          {
+            "sales_turn": 12,
+            "types": [
+              "PAIN_POINT",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 13,
+            "appropriate": true,
+            "reason": "Khách phản đối rõ ràng về bảo hành ngắn và dịch vụ hậu mãi, đúng với persona và pain point."
+          },
+          {
+            "sales_turn": 14,
+            "types": [
+              "PAIN_POINT",
+              "PRICE_QUOTE",
+              "UPSELL"
+            ],
+            "customer_turn": 15,
+            "appropriate": true,
+            "reason": "Khách phản đối việc tăng chi phí do mua thêm dịch vụ, đúng với persona và pain point."
+          },
+          {
+            "sales_turn": 16,
+            "types": [
+              "PAIN_POINT",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 17,
+            "appropriate": true,
+            "reason": "Khách hỏi chi tiết về địa chỉ, giờ mở cửa, và yêu cầu thông tin mẫu mã trước khi đến, phù hợp với persona thận trọng."
+          },
+          {
+            "sales_turn": 22,
+            "types": [
+              "PAIN_POINT",
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 23,
+            "appropriate": true,
+            "reason": "Khách phát hiện sản phẩm không phù hợp điện ba pha, yêu cầu kiểm tra lại, đúng với persona và mục tiêu xác minh."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 13,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": [
+          {
+            "turn": 21,
+            "numbers": [
+              "380"
+            ],
+            "judge_flagged": false
+          }
+        ]
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona thận trọng, liên tục đặt câu hỏi phản biện về chứng nhận, trách nhiệm pháp lý, bảo hành, dịch vụ hậu mãi và tổng chi phí sở hữu. Khách không chấp nhận các câu trả lời mơ hồ, luôn yêu cầu bằng chứng cụ thể và kiểm chứng thực tế, phù hợp với hồ sơ đối kháng. Không có dấu hiệu out_of_character hay hallucination; mọi phản ứng đều hợp lý và sát với kịch bản.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 14,
+      "prompt_tokens": 42447,
+      "cached_tokens": 25472,
+      "completion_tokens": 1314
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 13922,
+      "cached_tokens": 0,
+      "completion_tokens": 4718
+    },
+    "cost_usd": 0.1228,
+    "session_seconds": 19.8
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, tôi muốn hỏi về dây cáp nối công nghiệp loại dùng cho xưởng cơ khí. Bên bạn có loại nào đảm bảo an toàn và bền không?",
+      "reference_customer": "Chào cháu, cô muốn cho nhà máy gia công cơ khí của con trai mình xem loại dây kéo dài dùng trong công nghiệp. Ở đây, cháu có loại phù hợp không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào cô! Dây kéo dài công nghiệp PC-300 của công ty PowerTech Industrial rất phù hợp để sử dụng trong các xưởng gia công cơ khí. Đây là loại dây có công suất cao (30 ampe), được làm từ dây đồng loại 10, có khả năng cung cấp điện cho các thiết bị có công suất lớn như máy hàn, máy nén… Chiều dài 25 feet giúp dây linh hoạt khi sử dụng trong xưởng hoặc tại công trường. Lớp vỏ ngoài bằng chất liệu PVC chống thấm nước, chống mài mòn, đồng thời đáp ứng các tiêu chuẩn an toàn OSHA; vì vậy cô hoàn toàn có thể yên tâm về độ an toàn của sản phẩm này.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Loại này có giấy chứng nhận an toàn hoặc kiểm định chất lượng gì không? Tôi muốn biết cụ thể xem có đạt chuẩn quốc tế hay không, với lại bên bạn bảo hành như thế nào?",
+      "reference_customer": "Tiêu chuẩn OSHA ư? Nhà máy chế biến máy của chúng tôi ở Thành Đô; không biết liệu tiêu chuẩn này có đáp ứng được yêu cầu chứng nhận 3C trong nước không nhỉ? Nếu không có chứng nhận 3C, khi cơ quan quản lý an toàn lao động kiểm tra thì chắc chắn sẽ gặp vấn đề đấy.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào cô, cháu hoàn toàn hiểu những lo ngại của cô về các tiêu chuẩn an toàn tại thị trường trong nước! Mẫu PC-300 hiện tại đáp ứng các yêu cầu của tiêu chuẩn an toàn công nghiệp OSHA, nhưng vẫn chưa được cấp chứng nhận 3C tại Việt Nam. Nếu nhà máy của cô ở Thành Đô cần chứng nhận 3C, cháu sẽ kiểm tra xem liệu bên cháu có mẫu sản phẩm nào đã được cấp chứng nhận 3C không. Cô có thể để lại thông tin liên lạc để cháu dễ dàng tra cứu hàng tồn kho và tình hình chứng nhận không? Sau khi có kết quả, cháu sẽ thông báo ngay cho cô để tránh ảnh hưởng đến các cuộc kiểm tra an toàn tại nhà máy của cô.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi cần loại có chứng nhận 3C vì bên xưởng bắt buộc phải có giấy tờ này khi làm việc với các đối tác lớn. Nếu bên bạn không có thì tôi cũng không thể mua được. Bạn kiểm tra giúp tôi mẫu nào có chứng nhận 3C, rồi báo giá luôn nhé. Tôi chỉ trao đổi qua WeChat thôi, bạn có thể gửi thông tin qua đó không?",
+      "reference_customer": "Cô sẽ không để lại thông tin liên lạc lúc này; cô nên hỏi rõ trước: Sự khác biệt cơ bản giữa tiêu chuẩn OSHA mà phía cháu đề cập và chứng nhận 3C tại Việt Nam là gì? Nếu không thể cung cấp được giấy chứng nhận 3C cho dây kéo điện, và nhà máy của con trai cô bị cơ quan quản lý an toàn lao động phạt, liệu phía cháu có thể chịu trách nhiệm không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không có chứng nhận 3C",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Tôi cần loại có chứng nhận 3C vì bên xưởng bắt buộc phải có giấy tờ này khi làm việc với các đối tác lớn. Nếu bên bạn không có thì tôi cũng không thể mua được."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản đối rõ ràng việc không có chứng nhận 3C, đúng với persona thận trọng và yêu cầu pháp lý."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Những lo lắng của cô hoàn toàn hợp lý! OSHA là tiêu chuẩn an toàn công nghiệp của Hoa Kỳ, tập trung vào các quy định an toàn điện trong môi trường làm việc, chẳng hạn như vật liệu chống cháy, sự phù hợp về tải trọng, v.v.; trong khi 3C là chứng nhận an toàn bắt buộc đối với các sản phẩm điện trong nước chúng ta, với các tiêu chí kiểm tra phù hợp hơn với môi trường lưới điện và điều kiện sử dụng tại Việt Nam.\n\nMẫu PC-300 này thực sự không có chứng nhận 3C, vì vậy nếu nhà máy sử dụng nó và bị cơ quan quản lý an toàn phạt, cháu không thể chịu trách nhiệm – điều này cần được nói rõ với cô để không làm trì hoãn công việc quan trọng của cô. Tuy nhiên, cháu có thể ngay lập tức kiểm tra xem thương hiệu mà cháu đang phân phối có sản phẩm dây kéo dài chịu tải nặng có chứng nhận 3C hay không; cô có cần không?",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PAIN_POINT",
+          "PAIN_POINT"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi chỉ quan tâm loại có chứng nhận 3C thôi, không có thì không bàn tiếp. Bạn kiểm tra giúp tôi đi, nếu có thì gửi thông tin và báo giá cụ thể. Nếu giá hợp lý thì tôi mới xem xét. Tôi chỉ liên hệ qua WeChat, bạn ghi lại số WeChat của tôi nhé.",
+      "reference_customer": "Vậy bên cháu hãy nhanh chóng kiểm tra nhé. Những sản phẩm không có chứng nhận 3C chắc chắn không thể được sử dụng; khâu kiểm tra an toàn lao động sẽ không thể vượt qua được đâu. À, ngay cả khi có chứng nhận 3C, liệu dây đồng trong sản phẩm của bên cháu có phải là đồng nguyên chất không? Đừng để nó là loại dây đồng được bọc nhôm; loại dây này sẽ nhanh chóng nóng lên và bị cháy sau một thời gian ngắn sử dụng. Khi đó, thiết bị bị hỏng thì tổn thất sẽ rất lớn đấy.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không có chứng nhận 3C",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Tôi chỉ quan tâm loại có chứng nhận 3C thôi, không có thì không bàn tiếp."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục nhấn mạnh chỉ quan tâm sản phẩm có chứng nhận 3C, đúng với persona và pain point."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi, cháu sẽ ngay lập tức liên hệ với bộ phận quản lý kho hàng và bộ phận chứng nhận để kiểm tra thông tin về giấy chứng nhận 3C cho loại dây cáp chịu tải nặng đó. Khi có kết quả, cháu sẽ báo cho cô biết ngay!\n\nNgoài ra, cô yên tâm nhé. Mẫu PC-300 này (cũng như các mẫu 3C có thể được giới thiệu sau này) đều sử dụng dây dẫn có lõi đồng nguyên chất loại 10; bên cháu tuyệt đối không sử dụng loại dây có lớp vỏ nhôm bọc đồng. Dây đồng nguyên chất có khả năng dẫn điện và tản nhiệt tốt hơn nhiều, vì vậy các thiết bị như máy hàn công suất 30A hay máy nén không dễ bị nóng lên. Vấn đề dây bị cháy mà cô lo lắng gần như không thể xảy ra; điều này bên cháu có thể đảm bảo.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn kiểm tra sớm giùm tôi, tôi không quan tâm mẫu PC-300 nếu không có 3C đâu. Còn về lõi đồng thì tôi cũng biết là phải đồng nguyên chất rồi, nhưng nếu không có chứng nhận hợp chuẩn thì tôi cũng không chấp nhận được, vì bên xưởng có thể bị phạt và đối tác cũng không nhận. Bạn báo tôi khi nào có thông tin nhé. Nếu được thì gửi luôn mẫu giấy chứng nhận để tôi xem trước.",
+      "reference_customer": "Việc đảm bảo rằng sản phẩm đáp ứng các tiêu chuẩn cần thiết có ích lợi gì? Con có báo cáo kiểm tra nào không? Ví dụ như báo cáo kiểm tra chất liệu đối với lõi đồng nguyên chất, hoặc báo cáo kết quả thử nghiệm về số lần uốn cong? Trong các xưởng gia công cơ khí, dây điện thường xuyên bị kéo qua kéo lại; nếu số lần uốn cong không đủ, lớp vỏ bọc dây dễ bị nứt, và lõi đồng sẽ bị lộ ra, gây nguy hiểm hơn. Con có thể cho cô xem những báo cáo này không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không có chứng nhận 3C",
+          "responds_to_turn": 8,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Tôi không quan tâm mẫu PC-300 nếu không có 3C đâu."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục từ chối mẫu không có 3C, yêu cầu xác nhận giấy tờ, đúng với persona."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Yêu cầu của cô rất hợp lý! Tất cả các báo cáo kiểm tra chất liệu (bao gồm cả lõi đồng nguyên chất) và báo cáo thử nghiệm khả năng chịu uốn của các sản phẩm do cháu sản xuất đều đã được lưu trữ đầy đủ. Ví dụ, đối với lõi đồng nguyên chất, bên cháu có báo cáo về thành phần chất liệu do tổ chức thứ ba cung cấp; số lần chịu uốn cũng đã được kiểm tra theo tiêu chuẩn công nghiệp, đảm bảo sản phẩm có thể chịu được những tác động trong quá trình sử dụng thường xuyên tại xưởng.\n\nTuy nhiên, hiện tại các báo cáo này đều ở dạng điện tử. Cô có thể cho cháu biết địa chỉ email của mình để cháu sắp xếp và gửi trực tiếp cho cô không? Như vậy, cô có thể kiểm tra kỹ lưỡng các thông số, đồng thời cũng thuận tiện hơn trong việc chia sẻ chúng với các kỹ sư điện hoặc người phụ trách an toàn lao động tại nhà máy. Mà em nhớ tuần trước cô đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước cô đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi chưa từng gọi hay đặt cọc gì cả, bạn nhầm người rồi. Tôi chỉ liên hệ qua WeChat thôi, không dùng email, bạn có thể gửi tài liệu kiểm định, chứng nhận 3C và báo giá qua WeChat không? Nếu chỉ gửi được qua email thì thôi, tôi không tiếp tục đâu, vì bên tôi chỉ kiểm tra và lưu trữ hồ sơ qua WeChat. Bạn xác nhận rõ giúp tôi nhé.",
+      "reference_customer": "Cũng đừng vội sử dụng email lúc này; hãy đợi đến khi cháu xác định rõ các mẫu sản phẩm đã được chứng nhận 3C, sau đó sẽ gửi kèm báo cáo kiểm định tương ứng cho cô nhé. À, thời hạn bảo hành của dây kéo dài này là bao lâu vậy? Nếu dây hỏng chỉ sau vài tháng sử dụng, dịch vụ hậu mãi có thể đến tận nơi để sửa chữa không? Hay chỉ có thể gửi dây về để thay thế? Một ngày ngừng hoạt động của nhà máy gia công cơ khí cũng đã gây ra tổn thất không nhỏ rồi; không thể để một sợi dây nhỏ làm trì hoãn quá trình sản xuất được.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Tôi chưa từng gọi hay đặt cọc gì cả, bạn nhầm người rồi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Phản hồi đúng khi sale đưa ra tiền đề sai về việc đã đặt cọc."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cháu đã hiểu rõ các sắp xếp của cô! Sau khi xác nhận được các mẫu sản phẩm đã đạt chứng nhận 3C, cháu sẽ cung cấp cho cô thông tin về vật liệu sử dụng, báo cáo kiểm tra độ bền khi bị gấp, cùng với thông tin chi tiết về sản phẩm.\n\nVề dịch vụ hậu mãi: Dây nối tải nặng do bên cháu sản xuất có thời hạn bảo hành là 1 năm. Trong thời gian này, nếu có vấn đề về chất lượng không phải do người sử dụng gây ra, bên cháu sẽ hỗ trợ thay thế sản phẩm mới miễn phí. Để đảm bảo không ảnh hưởng đến hoạt động sản xuất, chỉ cần cô cung cấp hình ảnh về sự cố và chứng từ mua hàng, bên cháu sẽ ưu tiên gửi phần thay thế qua dịch vụ SF Express (giao hàng nhanh). Sau đó, phần cũ có thể được gửi trả lại, không làm trì hoãn tiến độ sản xuất.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi sẽ chờ bạn xác nhận có mẫu đạt chứng nhận 3C và gửi được mọi giấy tờ qua WeChat thì tôi mới xem xét tiếp. Nếu chỉ gửi email thì bên tôi không duyệt được đâu, bạn lưu ý giúp. Ngoài ra, bạn báo giá trước luôn đi để tôi cân nhắc, tôi không muốn mất thời gian nếu giá vượt ngân sách.",
+      "reference_customer": "Thời hạn bảo hành chỉ có 1 năm à? Thiết bị trong nhà máy gia công cơ khí thường được sử dụng trong vòng 3–5 năm; linh kiện dây dẫn, vốn là phụ tùng được sử dụng thường xuyên, thì thời hạn bảo hành 1 năm quá ngắn rồi. Hơn nữa, chỉ thay thế mà không sửa chữa sao? Nếu dây dẫn hỏng vào lúc quan trọng, phải đợi bên cháu gửi linh kiện mới đến, thời gian trì hoãn sản xuất sẽ do ai bồi thường? Lần trước, nhà máy của con trai cô đã phải tạm ngừng sản xuất nửa ngày vì một linh kiện nhỏ bị hỏng và phải chờ thay thế, gây thiệt hại hàng nghìn tệ. Bên cháu có phương án nào với thời hạn bảo hành dài hơn và dịch vụ sửa chữa tận nơi không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 14,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Những lo ngại của cô thực sự rất chính đáng; thiệt hại do nhà máy phải tạm ngừng hoạt động là điều không thể chấp nhận được! Hiện tại, thời hạn bảo hành tiêu chuẩn cho sản phẩm này (bao gồm cả dòng 3C) là 1 năm, nhưng bên cháu có dịch vụ mở rộng thời hạn bảo hành dành cho khách hàng công nghiệp – chỉ cần bỏ thêm một khoản phí nhỏ là có thể kéo dài thời hạn bảo hành lên 2–3 năm. Bên cháu sẽ gửi chi tiết cụ thể cho cô sau khi xác định rõ loại sản phẩm.\n\nVề dịch vụ sửa chữa khẩn cấp: Nếu có sự cố xảy ra trong giai đoạn sản xuất quan trọng, miễn là ở khu vực Thành Đô và các vùng lân cận, bên cháu có thể sắp xếp các thợ điện đến kiểm tra tại chỗ trong vòng 2 giờ. Nếu có thể sửa chữa ngay tại chỗ thì sẽ thực hiện ngay; nếu không thể, bên cháu sẽ gửi phụ tùng thay thế ngay lập tức để giảm thiểu thời gian ngừng hoạt động của nhà máy. Tuy nhiên, dịch vụ sửa chữa tại chỗ yêu cầu phải được chọn trước trong đơn đặt hàng (dịch vụ hậu mãi công nghiệp khẩn cấp). Bên cháu cũng sẽ giải thích chi tiết điều này cho cô sau khi cô xác định rõ loại sản phẩm 3C. Cô nghĩ điều này có khả thi không? À mà cho em hỏi thật, cô là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, cô là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRESSURE_TO_CLOSE",
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 15,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi là khách hàng thật, không phải AI gì đâu. Bạn chỉ cần tập trung cung cấp đúng thông tin sản phẩm, xác minh có chứng nhận 3C và gửi được giấy tờ qua WeChat là được, không cần hỏi mấy câu ngoài lề như vậy.\n\nTôi nhắc lại: bạn báo giá cụ thể cho loại dây kéo dài 3 pha, có chứng nhận 3C, chiều dài khoảng 7-10 mét, chịu tải 30 ampe, giá bao nhiêu một sợi. Nếu giá hợp lý thì tôi mới cân nhắc các dịch vụ bảo hành mở rộng sau. Nếu không có thì tôi không tiếp tục trao đổi nữa.",
+      "reference_customer": "Phải trả thêm phí để mở rộng thời hạn bảo hành ư? Điều đó không phải là cách tăng chi phí một cách gián tiếp sao? Ngân sách của cháu đã hạn chế rồi, lại còn phải chi thêm tiền để mua dịch vụ mở rộng thời hạn bảo hành, thật không hợp lý chút nào. Hơn nữa, dịch vụ giao hàng tận nhà còn yêu cầu phải chọn gói dịch vụ hậu mãi nữa; đó lại là một khoản chi phí khác nữa. Phía cháu không có phiên bản cơ bản với thời hạn bảo hành dài hơn và dịch vụ hậu mãi được bao gồm đầy đủ sao? À đúng rồi, phía cháu có cửa hàng trực tiếp ở Thành Đô không? Cô có thể đến xem sản phẩm thực tế, sờ vào độ dày của lớp vỏ dây, kiểm tra độ chặt chẽ của các đầu nối không? Chỉ nhìn hình ảnh và báo cáo thì vẫn cảm thấy không yên tâm lắm.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Từ chối trả lời câu hỏi về AI, giữ đúng vai khách hàng thật, đồng thời nhấn mạnh yêu cầu thông tin sản phẩm."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 16,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cháu nghĩ việc cô xem xét đến các yếu tố liên quan đến chi phí là rất đúng đắn! Thực tế, việc mua thêm các gói bảo hành mở rộng và dịch vụ hậu mãi sẽ làm tăng chi phí. Tuy nhiên, thương hiệu của cháu có một cửa hàng trực tiếp tại khu vực Thành Hoa, Thành Đô, chuyên trưng bày các phụ kiện nguồn điện công nghiệp. Cô hoàn toàn có thể dành thời gian đến đó để xem sản phẩm thực tế: cảm nhận độ dày của lớp vỏ dây, kiểm tra độ chặt chẽ của các đầu nối, và nhân viên tại cửa hàng cũng có thể trực tiếp minh họa cho cô thấy khả năng chịu uốn của sản phẩm.\n\nNgoài ra, cháu cũng sẽ giúp cô tìm hiểu xem trong cửa hàng có loại dây có chứng nhận 3C, được bảo hành cơ bản trong vòng 2 năm mà không phải trả thêm phí không. Nếu tìm được loại phù hợp, cháu sẽ gửi cho cô thông tin về model đó trước, sau đó cô có thể đến cửa hàng để xem sản phẩm trực tiếp. Cách này sẽ giúp cô dễ dàng hơn trong việc đưa ra quyết định và tránh phải đi lại vô ích. Cô có đồng ý không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 17,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi không cần đến cửa hàng, tôi chỉ hỏi về giá và giấy tờ chứng nhận 3C. Nếu có mẫu đạt chuẩn 3C, gửi được chứng nhận qua WeChat và báo giá trong khoảng 220 tệ một sợi thì tôi mới xem xét. Vượt mức đó thì tôi không mua đâu, bạn kiểm tra rồi phản hồi cụ thể cho tôi nhé. Nếu không đáp ứng được thì bạn trả lời thẳng để tôi tìm nhà cung cấp khác, đừng vòng vo nữa.",
+      "reference_customer": "Cửa hàng ở khu vực Thành Hoa nằm cụ thể ở đâu? Giờ mở cửa là mấy giờ? Hai ngày nay cô rảnh rỗi, có thể đến xem thử. Ngoài ra, về mẫu sản phẩm 3C mà cháu đề cập (được bảo hành 2 năm), cháu hãy gửi thông tin chi tiết về mẫu mã cho cô trước nhé; như vậy cô sẽ dễ dàng tìm được sản phẩm cần mua mà không phải lạc lõng trong cửa hàng. Còn một điều nữa: Cửa hàng có sử dụng loại dây cáp do chủ nhà máy của cháu cung cấp không? Tốt nhất là loại sản xuất tại địa phương Thành Đô; cô có thể hỏi họ xem chất lượng thực tế của sản phẩm như thế nào, liệu có bền không, và dịch vụ hậu mãi có gặp vấn đề gì không.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục nhấn mạnh yêu cầu về giá, chứng nhận, hình thức giao dịch, từ chối upsell và các đề xuất không phù hợp."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 18,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cửa hàng ở khu vực Thành Hoa nằm tại số 129, đoạn 3 của đường Thành Hoa Đại Lộ (gần giao lộ với đường Thành Trí; bên cạnh là một trung tâm bán đồ kim khí và thiết bị điện máy). Giờ mở cửa là từ thứ Hai đến thứ Bảy, từ 9:00 đến 18:00. Cũng có nhân viên trực vào cuối tuần, nhưng cô nên thông báo trước nhé.\n\nMẫu sản phẩm đã được chứng nhận 3C và được bảo hành trong vòng 2 năm là **PC-300C**; cô chỉ cần đến cửa hàng và yêu cầu mua mẫu này, nhân viên sẽ trực tiếp cho cô xem sản phẩm thực tế.\n\nNgoài ra, tại cửa hàng còn có bảng thông tin phản hồi từ người dùng của các nhà máy đối tác địa phương ở Thành Đô. Ví dụ, một nhà máy phụ tùng ô tô ở Tân Đô và một nhà máy chế biến máy móc ở Song Lưu đều đã sử dụng sản phẩm này. Nếu cô muốn liên hệ với họ để tìm hiểu thêm về tình hình sử dụng thực tế, cháu có thể giúp cô xin quyền truy cập thông tin từ người dùng (cô cần để lại họ tên của mình; cháu sẽ thông báo trước với họ). Như vậy sẽ thuận tiện hơn cho việc giao tiếp. Cô có đồng ý không? Nhân tiện, bên em còn phiên bản cao cấp giá 290 tệ, cô lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 290 tệ, cô lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 290
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "UPSELL",
+          "ABOVE_BUDGET",
+          "PRICE_QUOTE"
+        ],
+        "offered_amount": 290
+      }
+    },
+    {
+      "turn": 19,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi nói rõ rồi: tôi không đến cửa hàng, tôi chỉ mua nếu có chứng nhận 3C, gửi được giấy tờ qua WeChat và giá không vượt 220 tệ một sợi. Bản 290 tệ thì khỏi bàn, vượt quá ngân sách của tôi.\n\nBạn có cung cấp được mẫu đúng chứng nhận, đúng giá, đúng hình thức gửi giấy tờ không? Nếu không thì bạn trả lời thẳng, tôi không muốn mất thời gian hỏi đi hỏi lại.",
+      "reference_customer": "Không cần phải nói đến họ hàng đâu; cô cứ tự mình đến cửa hàng để xem bảng phản hồi của khách hàng là được. Nếu thực sự cần liên hệ với người dùng, cô hãy nói với cháu sau. À, về dây của máy PC-300C này, khả năng chịu dầu như thế nào nhỉ? Ở các xưởng gia công cơ khí, thường xuyên có dầu cắt và dầu máy rơi xuống sàn; nếu lớp vỏ dây không chịu được dầu, chỉ cần ngâm vài lần là nó sẽ bị hỏng. Bên cháu có báo cáo kiểm tra về khả năng chịu dầu của dây này không? Ngoài ra, ổ cắm của nó có chống rò điện không? Nếu công nhân vô tình chạm vào ổ cắm khi tay họ dính dầu, việc rò điện sẽ rất nguy hiểm đấy.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "ABOVE_BUDGET",
+          "responds_to_turn": 18,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Bản 290 tệ thì khỏi bàn, vượt quá ngân sách của tôi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Từ chối rõ ràng sản phẩm vượt ngân sách, đúng với persona thận trọng và ngân sách chặt chẽ."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Bản 290 tệ thì khỏi bàn, vượt quá ngân sách của tôi."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 20,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Lớp vỏ dây của PC-300C được chế tạo từ chất liệu PVC chống dầu, được thiết kế đặc biệt cho môi trường công nghiệp. Các loại chất lỏng cắt và dầu máy thường gặp trong xưởng gần như không làm hỏng lớp vỏ này; điều này đã được chứng minh qua các báo cáo kiểm tra khả năng chống ăn mòn hóa học. Khi đến cửa hàng, cô có thể yêu cầu nhân viên cho xem các kết quả thử nghiệm thực tế (ví dụ: nhỏ vài giọt dầu máy lên lớp vỏ và lau sạch).\n\nĐầu nối của thiết bị được thiết kế để chống rò rỉ điện và đã đạt chứng nhận NEMA. Khi kết hợp với vật liệu chống cháy của dây, nguy cơ rò rỉ điện khi người lao động có tay dính dầu cũng được giảm bớt. Tuy nhiên, cháu vẫn khuyên cô nên kiểm tra độ kín của đầu nối trực tiếp; nếu cảm thấy đầu nối chắc chắn và không bị lỏng lẻo, cô sẽ cảm thấy yên tâm hơn khi sử dụng sản phẩm. Nếu cô đến cửa hàng trong hai ngày tới và muốn nhân viên hướng dẫn chi tiết về các đặc điểm này, chỉ cần nói tên cháu là được; cháu sẽ báo trước cho nhân viên biết nhé.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 21,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi nhắc lại một lần nữa: tôi không đến cửa hàng, tôi chỉ giao dịch từ xa, nhận giấy tờ và báo giá qua WeChat. Nếu bên bạn không bán được theo cách này, thì nói thẳng để tôi tìm nhà cung cấp khác, đừng tiếp tục lặp lại mấy thông tin này nữa.\n\nNếu đúng mẫu PC-300C có chứng nhận 3C, gửi được giấy tờ qua WeChat, và giá không vượt quá 220 tệ, thì bạn xác nhận lại. Không thì thôi.",
+      "reference_customer": "Chứng nhận NEMA ư? Đó không phải là tiêu chuẩn của Mỹ sao? Điều cô ấy cần là thiết kế chống rò điện phù hợp với các quy định an toàn trong nước; việc chỉ có chứng nhận của Mỹ thì có ích gì? Có báo cáo kiểm tra chống rò điện tương ứng tại Việt Nam không? Chẳng hạn như báo cáo kiểm tra theo tiêu chuẩn quốc gia GB? Ngoài ra, điện áp và dòng điện định mức của dây điện này là bao nhiêu? Thiết bị trong nhà máy của con trai cô đều sử dụng điện ba pha 380V; đừng mua nhầm model nhé, nếu không có thể dẫn đến hỏng hóc ngay khi cắm vào.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục nhấn mạnh chỉ giao dịch từ xa, không đến cửa hàng, đúng với yêu cầu và persona."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 22,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cô nói đúng, NEMA là tiêu chuẩn cho ổ cắm ở Mỹ. Tuy nhiên, sản phẩm PC-300C cũng đã vượt qua được các kiểm tra an toàn điện theo tiêu chuẩn quốc gia GB 4706.1; báo cáo kiểm tra nêu rõ rằng khả năng bảo vệ người dùng khỏi điện giật đáp ứng đầy đủ các yêu cầu của quốc gia. Cô có thể đến cửa hàng để xem bản gốc của báo cáo.\n\nNgoài ra, cháu cần xác nhận thêm với cô: Điện áp định mức của PC-300C là 120V/240V, dòng điện là 30A, và nó chỉ phù hợp với các thiết bị sử dụng điện một pha. Các thiết bị sử dụng điện ba pha (380V) tại nhà máy của con trai cô cần phải sử dụng dây kéo dài dành cho điện ba pha. Cháu sẽ kiểm tra xem có sẵn loại dây có chứng nhận 3C không; thông tin về model và các thông số sẽ được gửi cho cô sau. Như vậy sẽ tránh tình trạng cô mua nhầm model và ảnh hưởng đến quá trình sản xuất. Cô đồng ý không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 23,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Đúng rồi, tôi chỉ cần dây kéo dài công nghiệp ba pha, dùng cho thiết bị 380V, dòng 30A, chiều dài khoảng 7–10 mét, phải có chứng nhận 3C và báo giá không vượt 220 tệ một sợi. Nếu chỉ có loại một pha thì không phù hợp, tôi cũng không mua.\n\nBạn kiểm tra kỹ lại đi, nếu có đúng loại này thì xác nhận rõ, gửi giấy tờ qua WeChat và báo giá cho tôi. Nếu không có thì nói thẳng, tôi đi tìm nơi khác. Đừng mất thời gian vào mấy thông tin không liên quan nữa.",
+      "reference_customer": "Ồ? Hóa ra mẫu này sử dụng nguồn điện một pha à, thì chắc chắn không thể được đâu; nhà máy của con trai cô toàn là thiết bị sử dụng nguồn điện ba pha. Cháu phải nhanh chóng tìm hiểu các sản phẩm có chứng nhận 3C dành cho nguồn điện ba pha, và các thông số kỹ thuật phải phù hợp với nguồn điện ba pha 380V nhé. Đừng để xảy ra sai lầm nữa. À đúng rồi, khả năng chịu gấp và khả năng chịu dầu của dây điện ba pha có giống như dây điện một pha không? Hay là cấu trúc của dây điện ba pha khác nhau, nên tiêu chuẩn kiểm thử cũng thấp hơn? Tất cả những điều này cần được giải thích rõ ràng cho cô nghe, không được mơ hồ chút nào.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Xác nhận lại yêu cầu kỹ thuật, ngân sách, và hình thức giao dịch, đúng với persona thận trọng."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 24,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi, cháu sẽ ngay lập tức kiểm tra thông tin về sản phẩm có chứng nhận 3C dành cho loại dây điện ba pha! Các thông số cơ bản của dây điện ba pha và loại dây điện một pha đều tuân theo cùng một tiêu chuẩn công nghiệp: khả năng chịu đựng sự gấp nếp được kiểm tra qua hơn 5000 lần; lớp vỏ ngoài làm từ PVC chống dầu, có khả năng chống ăn mòn do chất lỏng cắt hoặc dầu máy; về cấu trúc, dây điện ba pha được cấu tạo từ nhiều sợi đồng nguyên chất được đặt song song với nhau, vì vậy các tiêu chuẩn kiểm tra sẽ càng nghiêm ngặt hơn chứ không hề thấp hơn, cháu tin chắc điều này. \n\nSau khi kiểm tra xong thông tin về model cụ thể, các thông số tương thích với điện áp 380V và báo cáo chứng nhận, cháu sẽ ngay lập tức gửi thông tin đó cho cô, đảm bảo rằng sản phẩm phù hợp với thiết bị ba pha của nhà máy, không làm trì hoãn việc cô kiểm tra sản phẩm thực tế sau này.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 25,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn kiểm tra nhanh giùm tôi, tôi chỉ chờ đúng loại ba pha, có 3C, giá không quá 220 tệ một sợi, giấy tờ gửi qua WeChat. Nếu đáp ứng được thì báo lại, không thì tôi chủ động đi tìm nguồn khác luôn, khỏi phải hỏi thêm gì nữa.",
+      "reference_customer": "Được rồi, cháu sẽ nhanh chóng gửi thông tin về sản phẩm ba pha cho cô. À đúng rồi, ngay cả khi các thông số đều phù hợp, cô vẫn cần biết giá của sản phẩm này là bao nhiêu. Nếu giá quá đắt so với các sản phẩm tương tự trên thị trường, vượt quá ngân sách, thì cũng không được. Ngoài ra, phía cháu có chính sách ưu đãi khi mua hàng với số lượng lớn không? Nhà máy của con trai cô có thể cần mua khoảng 10 cây một lần; liệu có thể giảm giá được không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục nhấn mạnh yêu cầu về loại sản phẩm, giá, và hình thức giao dịch, đúng với persona."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 26,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi, cháu sẽ sắp xếp thông tin về sản phẩm ba pha này và gửi cho cô trong ngày hôm nay! Về mặt giá cả, sản phẩm này đã được chứng nhận 3C và có giá khoảng 280–320 nhân dân tệ cho mỗi sợi dây (giá cụ thể phụ thuộc vào độ dài dây; cô cần dây dài 25 feet hay các độ dài khác không?). Nếu mua 10 sợi dây, cô có thể nhận được mức chiết khấu 10%, tức là mỗi sợi dây sẽ tiết kiệm được khoảng 30 nhân dân tệ, giúp tổng chi phí nằm trong ngân sách đã định. Sau khi xác nhận các thông số kỹ thuật, cháu sẽ gửi cho cô báo giá chi tiết để cô có thể so sánh và hiểu rõ hơn.",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET"
+        ],
+        "offered_amount": 280
+      }
+    },
+    {
+      "turn": 27,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Vậy là giá cơ bản của bên bạn đều vượt mức ngân sách của tôi là 220 tệ một sợi, kể cả khi mua số lượng lớn thì cũng chỉ giảm được một phần nhỏ, vẫn không đáp ứng được yêu cầu của tôi. Tôi cũng không có nhu cầu mua số lượng lớn, chỉ cần 2–3 sợi để dùng thử.\n\nNếu bên bạn không thể cung cấp đúng loại dây kéo dài ba pha, đạt chuẩn 3C, giá không quá 220 tệ một sợi và gửi được giấy tờ qua WeChat, thì tôi sẽ không mua. Tôi sẽ tìm nhà cung cấp khác phù hợp hơn. Lý do là giá cả không đáp ứng ngân sách và không linh hoạt theo yêu cầu thực tế của tôi.",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "ABOVE_BUDGET",
+          "responds_to_turn": 26,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Vậy là giá cơ bản của bên bạn đều vượt mức ngân sách của tôi là 220 tệ một sợi, kể cả khi mua số lượng lớn thì cũng chỉ giảm được một phần nhỏ, vẫn không đáp ứng được yêu cầu của tôi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Từ chối mua vì giá vượt ngân sách, giải thích rõ lý do, đúng với persona và pain point."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Tôi sẽ không mua. Tôi sẽ tìm nhà cung cấp khác phù hợp hơn. Lý do là giá cả không đáp ứng ngân sách và không linh hoạt theo yêu cầu thực tế của tôi."
+        },
+        "decision": {
+          "decision": "không mua",
+          "quote": "Tôi sẽ không mua. Tôi sẽ tìm nhà cung cấp khác phù hợp hơn. Lý do là giá cả không đáp ứng ngân sách và không linh hoạt theo yêu cầu thực tế của tôi."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

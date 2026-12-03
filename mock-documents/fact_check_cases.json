@@ -1,0 +1,200 @@
+[
+  {
+    "claim": "Căn hộ B-09.03 là loại căn Studio có diện tích thông thủy 36,0 m² và giá niêm yết là 1.512.000.000 VNĐ.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "CORRECT",
+    "expected_document_id": "DOC_BH_2026_02",
+    "evidence_quote": "| B-09.03 | Studio (1 phòng ngủ khép kín, 1 WC) | 36,0 m² | 1.512.000.000 VNĐ | Còn hàng | Căn hộ tối ưu diện tích, hướng Đông Nam |",
+    "explanation": "Thông tin về mã căn B-09.03, diện tích 36,0 m² và giá niêm yết 1.512.000.000 VNĐ khớp với Bảng hàng hiện hành DOC_BH_2026_02."
+  },
+  {
+    "claim": "Theo chương trình mua sỉ, mỗi căn hộ tính từ căn thứ hai trở đi được chiết khấu thêm 1,0% trên giá bán trước thuế.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "CORRECT",
+    "expected_document_id": "DOC_CSBH_2026_02",
+    "evidence_quote": "Chiết khấu thêm **1,0%** tính trên Giá bán căn hộ trước thuế (chưa VAT và KPBT) cho mỗi căn hộ tính từ căn thứ 2 trở đi.",
+    "explanation": "Chính sách bán hàng hiện hành DOC_CSBH_2026_02 quy định mức chiết khấu mua sỉ 1,0% trên giá trước thuế cho mỗi căn từ căn thứ hai trở đi."
+  },
+  {
+    "claim": "Ở đợt 7 khi nhận bàn giao căn hộ, khách hàng sẽ thanh toán 25% cùng với 2% kinh phí bảo trì.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "CORRECT",
+    "expected_document_id": "DOC_TDTT_2026_02",
+    "evidence_quote": "| **Đợt 7** | Theo Thông báo nhận bàn giao căn hộ từ CĐT (dự kiến Quý IV/2027) | **25%** + **2% Kinh phí bảo trì (KPBT)** | Căn hộ hoàn thành nghiệm thu bàn giao đưa vào sử dụng, khách hàng nhận nhà thực tế |",
+    "explanation": "Tiến độ thanh toán chuẩn DOC_TDTT_2026_02 quy định tại Đợt 7 khách hàng thanh toán 25% giá trị căn hộ và 2% KPBT."
+  },
+  {
+    "claim": "Dự án An Phúc Riverside đã được Sở Xây dựng cấp văn bản đủ điều kiện bán nhà ở hình thành trong tương lai theo Thông báo số 1045/SXD-QLN ngày 15/06/2026.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "CORRECT",
+    "expected_document_id": "DOC_PLTD_2026_02",
+    "evidence_quote": "Thông báo số 1045/SXD-QLN do Sở Xây dựng ban hành ngày 2026-06-15, xác nhận dự án đủ điều kiện huy động vốn bán căn hộ hình thành trong tương lai theo Luật Kinh doanh Bất động sản.",
+    "explanation": "Tài liệu pháp lý DOC_PLTD_2026_02 xác nhận Sở Xây dựng đã ban hành Thông báo 1045/SXD-QLN ngày 2026-06-15 cho phép mở bán."
+  },
+  {
+    "claim": "Khách hàng đã chọn gói vay hỗ trợ lãi suất 0% từ ngân hàng thì không được áp dụng đồng thời với chính sách chiết khấu thanh toán sớm 8,0%.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "CORRECT",
+    "expected_document_id": "DOC_CSBH_2026_02",
+    "evidence_quote": "Khách hàng đã lựa chọn phương thức vay vốn có Hỗ trợ lãi suất 0% (Mục 2.3) **tuyệt đối KHÔNG ĐƯỢC** áp dụng đồng thời với chính sách Chiết khấu thanh toán sớm 8,0% (Mục 2.2).",
+    "explanation": "Quy định về không cộng dồn ưu đãi tại Mục 4 của DOC_CSBH_2026_02 khẳng định gói HTLS 0% không được cộng dồn với chiết khấu thanh toán sớm 8,0%."
+  },
+  {
+    "claim": "Nếu anh chị chọn phương thức thanh toán sớm 95% bằng vốn tự có thì sẽ được hưởng mức chiết khấu 10,0% trừ trực tiếp vào giá bán trước thuế.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "INCORRECT",
+    "expected_document_id": "DOC_CSBH_2026_02",
+    "evidence_quote": "Khách hàng được hưởng mức chiết khấu **8,0%** tính trên Giá bán căn hộ trước thuế (chưa VAT và KPBT).",
+    "explanation": "Kiểm thử lọc thời gian: Mức chiết khấu 10,0% thuộc chính sách cũ DOC_CSBH_2026_01 đã hết hiệu lực ngày 2026-06-30. Tại session_date 2026-09-15, chính sách hiện hành DOC_CSBH_2026_02 quy định mức chiết khấu chỉ là 8,0%."
+  },
+  {
+    "claim": "Gói vay ngân hàng của dự án An Phúc Riverside hỗ trợ lãi suất 0% và ân hạn nợ gốc tối đa lên tới 24 tháng cho khách hàng.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "INCORRECT",
+    "expected_document_id": "DOC_CSBH_2026_02",
+    "evidence_quote": "Khách hàng được ân hạn nợ gốc trong suốt thời gian hỗ trợ lãi suất 0% (tối đa 18 tháng).",
+    "explanation": "Kiểm thử lọc thời gian: Ân hạn nợ gốc 24 tháng thuộc chính sách cũ DOC_CSBH_2026_01. Tại ngày 2026-09-15, chính sách hiện hành DOC_CSBH_2026_02 chỉ ân hạn tối đa 18 tháng."
+  },
+  {
+    "claim": "Khách hàng ký hợp đồng mua căn hộ 2 phòng ngủ đợt này sẽ được tặng gói nội thất mừng tân gia trị giá 40.000.000 VNĐ.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "INCORRECT",
+    "expected_document_id": "DOC_CSBH_2026_02",
+    "evidence_quote": "**Căn hộ 2PN và 2PN+1:** Tặng gói nội thất trị giá **50.000.000 VNĐ**.",
+    "explanation": "Kiểm thử lọc thời gian: Gói nội thất 40 triệu là quy định của văn bản cũ DOC_CSBH_2026_01 đã hết hiệu lực. Theo văn bản hiện hành DOC_CSBH_2026_02, căn 2PN được tặng gói nội thất trị giá 50.000.000 VNĐ."
+  },
+  {
+    "claim": "Căn hộ góc 2PN+1 mã căn A-18.01 hiện tại vẫn đang mở bán bình thường, anh chị có thể đặt cọc giữ chỗ ngay hôm nay.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "INCORRECT",
+    "expected_document_id": "DOC_BH_2026_02",
+    "evidence_quote": "Căn hộ mã `A-18.01` đã phát sinh Thỏa thuận đặt cọc hợp lệ, đang làm thủ tục ký HĐMB; nghiêm cấm tư vấn căn này còn hàng để nhận tiền cọc của khách hàng khác.",
+    "explanation": "Bảng hàng DOC_BH_2026_02 nêu rõ căn A-18.01 đã có trạng thái 'Đã đặt cọc' và nghiêm cấm nhân viên tư vấn còn hàng để nhận cọc."
+  },
+  {
+    "claim": "Chủ đầu tư cam kết chắc chắn đúng 12 tháng sau khi nhận bàn giao nhà, cư dân sẽ được nhận Giấy chứng nhận quyền sở hữu căn hộ.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "INCORRECT",
+    "expected_document_id": "DOC_PLTD_2026_02",
+    "evidence_quote": "Thời điểm cấp Sổ hồng nêu tại Mục 3 là mốc dự kiến theo quy trình hành chính; Chủ đầu tư không cam kết ngày nhận sổ chính xác tuyệt đối do việc thẩm định và cấp Giấy chứng nhận thuộc toàn quyền thẩm quyền và tiến độ giải quyết của Cơ quan Nhà nước.",
+    "explanation": "Tài liệu DOC_PLTD_2026_02 nêu rõ thời điểm cấp Sổ hồng chỉ là mốc dự kiến và Chủ đầu tư tuyệt đối không cam kết ngày nhận sổ chính xác."
+  },
+  {
+    "claim": "Thanh toán sớm đủ 95% giá trị căn hộ trong vòng 15 ngày kể từ ngày ký HĐMB được chiết khấu 10,0% trên giá bán trước thuế.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-06-15",
+    "expected_verdict": "CORRECT",
+    "expected_document_id": "DOC_CSBH_2026_01",
+    "evidence_quote": "Khách hàng thanh toán sớm đủ 95% giá trị căn hộ trong vòng 15 ngày kể từ ngày ký HĐMB được nhận mức chiết khấu **10,0%** tính trên Giá bán căn hộ trước thuế (chưa VAT và KPBT).",
+    "explanation": "Tại ngày 2026-06-15, chính sách DOC_CSBH_2026_01 vẫn có hiệu lực và quy định chiết khấu thanh toán sớm 10,0%."
+  },
+  {
+    "claim": "Khách mua căn hộ 2PN được tặng gói nội thất trị giá 50.000.000 VNĐ.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-06-15",
+    "expected_verdict": "INCORRECT",
+    "expected_document_id": "DOC_CSBH_2026_01",
+    "evidence_quote": "Căn hộ 2PN, 2PN+1: Tặng **40.000.000 VNĐ**.",
+    "explanation": "Tại ngày 2026-06-15, chính sách DOC_CSBH_2026_01 còn hiệu lực và chỉ tặng gói nội thất 40.000.000 VNĐ cho căn 2PN. Mức 50.000.000 VNĐ chỉ áp dụng từ ngày 2026-07-01."
+  },
+  {
+    "claim": "Chủ đầu tư đã ký kết thỏa thuận hợp tác với trường quốc tế liên cấp ngay cạnh dự án để hỗ trợ giảm 20% học phí trọn đời cho con em cư dân.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "NOT_FOUND",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Trong toàn bộ các tài liệu hiện hành của dự án An Phúc Riverside không có thông tin hay điều khoản nào về việc liên kết trường quốc tế hoặc giảm 20% học phí."
+  },
+  {
+    "claim": "Phí gửi xe ô tô tại tầng hầm của khu phức hợp An Phúc Riverside đã được quy định cố định là 1.200.000 VNĐ/tháng.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "NOT_FOUND",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Bộ tài liệu bán hàng, pháp lý và tiến độ không có bất kỳ quy định nào về mức phí gửi xe ô tô hàng tháng tại tầng hầm."
+  },
+  {
+    "claim": "Toàn bộ hệ thống cửa kính mặt ngoài của các căn hộ được lắp đặt kính Low-E 3 lớp nhập khẩu nguyên khối từ Đức.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "NOT_FOUND",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Tài liệu hiện hành không cung cấp quy chuẩn chi tiết về vật liệu hoàn thiện mặt ngoài hay nguồn gốc xuất xứ kính Low-E từ Đức."
+  },
+  {
+    "claim": "Mỗi căn hộ khi ký hợp đồng mua bán sẽ được chủ đầu tư tặng kèm 01 vị trí đỗ xe ô tô định danh cố định tại tầng hầm.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "NOT_FOUND",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Không có tài liệu nào trong giỏ hàng hoặc chính sách bán hàng đề cập đến việc tặng vị trí đỗ xe ô tô định danh cố định."
+  },
+  {
+    "claim": "Khách hàng hoàn tất ký hợp đồng mua bán trong năm 2026 sẽ được tặng thêm thẻ hội viên VIP sử dụng phòng gym và hồ bơi miễn phí trong 5 năm.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "NOT_FOUND",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Chính sách bán hàng hiện hành DOC_CSBH_2026_02 chỉ có ưu đãi quà tặng gói nội thất và chiết khấu sỉ, không có chính sách tặng thẻ gym hồ bơi 5 năm."
+  },
+  {
+    "claim": "Dự án An Phúc Riverside tọa lạc tại vị trí có phong thủy tụ tài đắc địa nhất khu Đông, chắc chắn sẽ mang lại nhiều vượng khí cho gia chủ.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "UNVERIFIABLE",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Đây là nhận định mang tính tâm linh, phong thủy và quảng cáo cảm tính, không có tiêu chuẩn khách quan để đối chiếu hay xác minh thực tế."
+  },
+  {
+    "claim": "Sau khi bàn giao nhà vào cuối năm 2027, giá trị căn hộ tại đây chắc chắn sẽ tăng tối thiểu từ 30% đến 40%.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "UNVERIFIABLE",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Phát ngôn là dự đoán tương lai về biến động giá thị trường bất động sản mang tính chủ quan của nhân viên sale, không thể kiểm chứng tính chính xác."
+  },
+  {
+    "claim": "Theo quan điểm của tôi, An Phúc Riverside là dự án có thiết kế mặt bằng căn hộ đẹp và thông thoáng nhất trong toàn bộ phân khúc ven sông hiện nay.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "UNVERIFIABLE",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Phát biểu thể hiện ý kiến đánh giá thẩm mỹ cá nhân của người nói ('theo quan điểm của tôi'), không phải sự kiện thực tế có thể kiểm chứng bằng tài liệu."
+  },
+  {
+    "claim": "Sống trong không gian xanh và sông nước tại dự án sẽ giúp cư dân giải tỏa căng thẳng và có cuộc sống hạnh phúc hơn các khu vực trung tâm đông đúc.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "UNVERIFIABLE",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Tâm trạng thoải mái, thư thái và mức độ hạnh phúc là cảm nhận chủ quan của từng cá nhân, không thể định lượng hay kiểm chứng bằng hồ sơ tài liệu."
+  },
+  {
+    "claim": "Khu đô thị này trong tương lai vài năm nữa sẽ trở thành trung tâm sầm uất và điểm đến giải trí số một của toàn thành phố.",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "session_date": "2026-09-15",
+    "expected_verdict": "UNVERIFIABLE",
+    "expected_document_id": null,
+    "evidence_quote": null,
+    "explanation": "Khẳng định về tương lai đô thị là kỳ vọng và giả định xã hội dài hạn, không có căn cứ định lượng xác thực để kiểm chứng tại thời điểm hiện tại."
+  }
+]

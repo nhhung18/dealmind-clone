@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-02",
+  "transport": "service calls; real Ollama, PostgreSQL and Gemini; no browser/session writes",
+  "synthetic_demo_case": true,
+  "elapsed_seconds": 10.052,
+  "stages": [
+    "stage=classifier elapsed_ms=1595.29 status=ok",
+    "stage=embedding elapsed_ms=5583.68 status=ok ollama_load_ms=121.73 ollama_total_ms=5569.13",
+    "stage=rag_db elapsed_ms=171.37 status=ok",
+    "stage=fact_check_llm elapsed_ms=1517.04 status=ok",
+    "stage=customer elapsed_ms=1171.44 status=ok"
+  ],
+  "verdict": "INCORRECT",
+  "chunk_id": 632,
+  "customer": "Sao em nói 10% trong khi anh vừa xem lại chính sách áp dụng từ 1/7/2026 ghi rõ là chiết khấu 8% thôi nhỉ? Em kiểm tra lại xem có nhầm lẫn gì không.",
+  "same_full_claim_rag_repeat_seconds": 0.937
+}

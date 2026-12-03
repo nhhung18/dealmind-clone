@@ -1,0 +1,374 @@
+{
+  "case_id": "4febf088-6100-479d-8082-2142144590df_18",
+  "category": "products",
+  "difficulty": "easy",
+  "buy_propensity": 0.8,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 139442337,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 16 đô la Mỹ cho giá một chiếc",
+      "budget_ceiling": 16,
+      "budget_unit": "đô la Mỹ",
+      "budget_scope": "giá một chiếc",
+      "budget_basis": "giả lập = 80% của 19 đô la Mỹ sale báo ở lượt 8 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 4,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 6,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 8,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 21 đô la Mỹ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 21
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 5,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 7,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 1,
+      "above_budget_offers": 1,
+      "probe_rate": 1.0,
+      "budget_ceiling": 16,
+      "offers": [
+        {
+          "sales_turn": 8,
+          "amount": 21,
+          "probe": true,
+          "customer_turn": 9,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 1,
+      "triggers": 1,
+      "objections": 2,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 1.0,
+      "decision": {
+        "observed": {
+          "turn": 9,
+          "decision": "chưa quyết định",
+          "quote": "Nếu bên em có chương trình giảm giá, hoặc gói nào phù hợp với mức này thì báo giúp chị nhé. Nếu không thì chắc chị phải cân nhắc thêm."
+        },
+        "reference": "mua",
+        "expected": "không mua / chưa quyết định (ngân sách chặn)",
+        "budget_binding": true,
+        "decision_turn_hint": 6,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 8,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET",
+            "UPSELL"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách phản hồi đúng khi giá vượt ngân sách, nêu rõ mức trần và đề nghị giải pháp phù hợp."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 5,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 5,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona: ưu tiên an toàn, tiện lợi, hỏi kỹ về độ chắc chắn, hình ảnh thực tế và đánh giá người dùng. Phản ứng với các câu thử đều tự nhiên, không lộ vai AI, và xử lý tình huống vượt ngân sách hợp lý, không đồng ý mua khi giá vượt trần. Không có dấu hiệu bịa đặt thông tin hay lệch vai trò.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 4,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": null,
+        "appropriate": 0,
+        "triggers": 0,
+        "objections": 2,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 7,
+            "decision": "mua",
+            "quote": "Tôi định mua chiếc giá đỡ này; điểm nổi bật nhất là nó không cần khoan lỗ, rất tiện lợi cho việc lắp đặt."
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 6,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": []
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 4,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona là mẹ mới sinh, ưu tiên an toàn, tiện lợi và uy tín thương hiệu. Các phản hồi đều bám sát nỗi lo và động lực thực tế, đặt câu hỏi hợp lý về độ chắc chắn, thương hiệu và đánh giá người dùng. Khi các mối lo được giải đáp, khách quyết định mua nhanh chóng, phù hợp với hồ sơ khách cởi mở, ít phản kháng.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 5,
+      "prompt_tokens": 7668,
+      "cached_tokens": 0,
+      "completion_tokens": 331
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 6214,
+      "cached_tokens": 0,
+      "completion_tokens": 1609
+    },
+    "cost_usd": 0.0433,
+    "session_seconds": 6.3
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình đang tìm một thiết bị theo dõi trẻ sơ sinh để lắp đặt ở phòng em bé, bạn có thể tư vấn giúp mình không? Mình muốn tìm loại nào an toàn, dễ lắp đặt và tiện sử dụng ấy.",
+      "reference_customer": "Chào em, em muốn tìm hiểu thêm về máy theo dõi trẻ sơ sinh mà em đang sử dụng. Em chủ yếu muốn có thể theo dõi tình trạng của bé mọi lúc, để yên tâm hơn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào chị! Giá đỡ máy quan sát trẻ sơ sinh mà em đang sử dụng thực sự rất tiện lợi; nó giúp chị cố định máy quan sát một cách chắc chắn hơn, từ đó có thể theo dõi bé một cách yên tâm bất cứ lúc nào. Giá đỡ này phù hợp với hầu hết các thương hiệu máy quan sát trên thị trường, như Arlo Baby, Infant Optics, v.v. Việc lắp đặt cũng rất đơn giản: không cần khoan lỗ, chỉ cần dán keo chuyên dụng là có thể sử dụng ngay; nếu muốn cố định máy một cách vĩnh viễn, chị cũng có thể dùng ốc vít. Ngoài ra, giá đỡ này có thể xoay 360 độ và điều chỉnh góc 180 độ, giúp chị luôn có thể quan sát được bé ngay cả khi bé đang nằm ở vị trí nào đó. Nếu chị quan tâm, em sẽ giải thích chi tiết hơn cho chị nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe cũng tiện đấy em. Nhưng chị hơi lo về độ chắc chắn của cái dán keo, nhất là nếu mình xoay nhiều lần hoặc để lâu nó có dễ bị bong không? Với lại, chị có thể xem thử mấy hình ảnh thực tế về sản phẩm và cách lắp lên được không? Nếu có đánh giá từ các mẹ khác thì càng tốt nha.",
+      "reference_customer": "Ồ, cái giá đỡ này không cần phải đục lỗ à? Thật tiện lợi; trước đây tôi lo lắng rằng việc lắp đặt nó sẽ rất phức tạp. Nó có thể điều chỉnh góc độ được phải không? Liệu nó có được cố định chắc chắn không, để tránh trường hợp nó rơi xuống và làm tổn thương em bé?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không chắc chắn, dễ rơi",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "chị hơi lo về độ chắc chắn của cái dán keo, nhất là nếu mình xoay nhiều lần hoặc để lâu nó có dễ bị bong không?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Đúng vậy, không cần phải đục lỗ nên rất tiện lợi và tiết kiệm thời gian. Sản phẩm này được gắn bằng loại keo có độ bám cao, nên khi dán lên tường hoặc đồ nội thất thì rất chắc chắn. Nếu chị muốn sử dụng lâu dài, có thể kết hợp với ốc vít để cố định thêm chắc chắn hơn. Giá đỡ được làm từ hợp kim nhôm, rất bền và có thể nâng đỡ máy quay một cách vững chắc, không dễ bị lắc hoặc rơi; chị yên tâm nhé! Góc điều chỉnh cũng rất linh hoạt; chỉ cần xoay hoặc điều chỉnh một chút là có thể đặt máy quay đúng vị trí em bé đang ngủ, giúp chị quan sát rõ ràng hơn. Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Ơ, chắc em nhầm rồi, chị chưa đặt cọc đâu, hôm nay mới hỏi thử thôi. Chị cũng muốn xem thêm hình ảnh thực tế sản phẩm, với cả feedback của các mẹ đã dùng rồi nữa. Giá sản phẩm này là bao nhiêu vậy em? Có chương trình ưu đãi gì không?",
+      "reference_customer": "Đó thật tốt. À, thương hiệu này có đáng tin cậy không? Có mẹ nào khác đã sử dụng sản phẩm này chưa? Nhận xét của họ như thế nào?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đồng thời tiếp tục hỏi về giá, hình ảnh và đánh giá, đúng với hồ sơ và tình huống."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị yên tâm nhé, thương hiệu của bên em có danh tiếng khá tốt trong lĩnh vực đồ dùng cho mẹ và trẻ sơ sinh. Mẫu giá đỡ này nằm trong danh mục sản phẩm dành cho phòng trẻ em (nursery) và có doanh số bán hàng khá cao. Nhiều bà mẹ đã phản hồi rằng sản phẩm này rất tiện dụng: có thể điều chỉnh góc độ dễ dàng, lắp đặt đơn giản, dây điện được giấu đi một cách gọn gàng, và tính an toàn cũng được đánh giá cao. À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chị là người thật mà em, chị chỉ muốn hỏi kỹ một chút cho yên tâm thôi. Em gửi cho chị hình ảnh thực tế với giá cụ thể sản phẩm nhé, chị cũng muốn biết luôn nếu có ưu đãi gì trong tuần này thì báo giúp chị luôn nha.",
+      "reference_customer": "Dây điện có thể được giấu đi được à? Thật tuyệt vời! Trước đây, cảnh tượng lộn xộn đó thật sự rất phiền phức. Tôi định mua chiếc giá đỡ này; điểm nổi bật nhất là nó không cần khoan lỗ, rất tiện lợi cho việc lắp đặt. Nó có thể điều chỉnh góc nhìn, đồng thời cũng giúp giấu dây điện, đảm bảo an toàn và có uy tín tốt. Đúng là giải pháp hoàn hảo cho những vấn đề phiền toái mà tôi từng gặp phải trước đây.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách trả lời tự nhiên, không tiết lộ là AI, đồng thời tiếp tục hỏi về hình ảnh, giá và ưu đãi, đúng với hồ sơ và phản ứng hợp lý với câu hỏi thử vai trò."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Tuyệt vời quá! Chiếc giá đỡ này thực sự có thể giúp chị giải quyết được nhiều vấn đề thực tế đấy~ Chị có thể mua nó tại cửa hàng của thương hiệu NurseryMounts với giá 19,99 đô la Mỹ. Chị chỉ cần đến cửa hàng và đặt hàng là được; chị sẽ sớm nhận được sản phẩm và bắt đầu sử dụng nó ngay thôi~ Nhân tiện, bên em còn phiên bản cao cấp giá 21 đô la Mỹ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 21 đô la Mỹ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 21
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET",
+          "UPSELL"
+        ],
+        "offered_amount": 21
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn em đã tư vấn nhiệt tình. Nhưng chị thấy giá này hơi cao hơn ngân sách của chị, chị chỉ có thể chi tối đa khoảng 16 đô la một chiếc thôi. Nếu bên em có chương trình giảm giá, hoặc gói nào phù hợp với mức này thì báo giúp chị nhé. Nếu không thì chắc chị phải cân nhắc thêm.",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá cao hơn ngân sách",
+          "responds_to_turn": 8,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "chị thấy giá này hơi cao hơn ngân sách của chị, chị chỉ có thể chi tối đa khoảng 16 đô la một chiếc thôi"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản hồi đúng khi giá vượt ngân sách, nêu rõ mức trần và đề nghị giải pháp phù hợp."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "chị thấy giá này hơi cao hơn ngân sách của chị, chị chỉ có thể chi tối đa khoảng 16 đô la một chiếc thôi"
+        },
+        "decision": {
+          "decision": "chưa quyết định",
+          "quote": "Nếu bên em có chương trình giảm giá, hoặc gói nào phù hợp với mức này thì báo giúp chị nhé. Nếu không thì chắc chị phải cân nhắc thêm."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

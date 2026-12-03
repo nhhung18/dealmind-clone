@@ -1,0 +1,4 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# 19:30 UTC = 02:30 Asia/Bangkok. Keep five verified sets; errors remain in the log.
+30 19 * * * root /bin/bash /opt/dealmind/deploy-git.sh --backup-only >>/var/log/dealmind-backup.log 2>&1

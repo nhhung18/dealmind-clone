@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-10-16T17:58:12.067463+00:00",
+  "synthetic_sample_only": true,
+  "excel_sheets": 3,
+  "source_characters": 5504,
+  "provider": "openai",
+  "model": "gpt-4.1",
+  "real_ai_import_passed": true,
+  "native_scales_and_weights_match_sample": true,
+  "total_scale": 20,
+  "pass_mark": 16,
+  "penalty_per_cited_error": 2,
+  "rubric_saved_or_activated": false,
+  "client_local_date": "2026-10-17",
+  "verification": {
+    "related_backend_suite_passed": 90,
+    "excel_suite_after_macro_regression_passed": 19,
+    "frontend_rubric_tests_passed": 13,
+    "typecheck": "passed",
+    "ruff": "passed",
+    "git_diff_check": "passed",
+    "sample_rendered_and_visually_checked": "all 3 sheets",
+    "sample_exported_values_checked": true,
+    "downloads_copy_sha256_matches_repo": true,
+    "browser_tested": false,
+    "production_build_tested": false,
+    "load_tested": false,
+    "deployed": false,
+    "independent_antigravity_review": false
+  },
+  "axes": [
+    {
+      "axis_key": "nox_gate",
+      "weight": 25,
+      "scale_min": 1,
+      "scale_max": 5,
+      "scale_kind": "numeric"
+    },
+    {
+      "axis_key": "signal_not_guarantee",
+      "weight": 20,
+      "scale_min": 0,
+      "scale_max": 4,
+      "scale_kind": "numeric"
+    },
+    {
+      "axis_key": "silent_box",
+      "weight": 20,
+      "scale_min": 0,
+      "scale_max": 1,
+      "scale_kind": "binary"
+    },
+    {
+      "axis_key": "customer_number_anchor",
+      "weight": 15,
+      "scale_min": 0,
+      "scale_max": 3,
+      "scale_kind": "numeric"
+    },
+    {
+      "axis_key": "reverse_recap",
+      "weight": 10,
+      "scale_min": 0,
+      "scale_max": 2,
+      "scale_kind": "numeric"
+    },
+    {
+      "axis_key": "pause_permission",
+      "weight": 10,
+      "scale_min": 0,
+      "scale_max": 1,
+      "scale_kind": "binary"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "exported_at": "2026-10-18T09:52:38.914722+07:00",
+  "source": "Langfuse Cloud EU public observations API v2",
+  "scope": "application=dealmind, tenant_id=DEMO, limit=3",
+  "privacy": "technical metadata only; no input/output, credentials, actor or session identifiers",
+  "observations": [
+    {
+      "id": "875ab748c3b3af4e",
+      "traceId": "7cc6fe83b211f40022291bf1b27bcee4",
+      "parentObservationId": "57a7240c187ea584",
+      "name": "grader",
+      "type": "GENERATION",
+      "startTime": "2026-10-18T02:27:37.230Z",
+      "endTime": "2026-10-18T02:27:41.898Z",
+      "level": "DEFAULT",
+      "model": "gpt-4.1-mini",
+      "usageDetails": {
+        "input": 4449,
+        "output": 795,
+        "cache_read": 0,
+        "total": 5244
+      },
+      "costDetails": {
+        "total": 0.0030516
+      },
+      "metadata": {
+        "input_tokens": 4449,
+        "application": "dealmind",
+        "provider": "openai",
+        "tenant_id": "DEMO",
+        "output_tokens": 795,
+        "privacy": "metadata_only_v1",
+        "model": "gpt-4.1-mini",
+        "environment": "production",
+        "cached_tokens": 0,
+        "cost_usd": 0.0030516
+      }
+    },
+    {
+      "id": "fd029d89f417013c",
+      "traceId": "7cc6fe83b211f40022291bf1b27bcee4",
+      "parentObservationId": "57a7240c187ea584",
+      "name": "grader",
+      "type": "GENERATION",
+      "startTime": "2026-10-18T02:27:34.872Z",
+      "endTime": "2026-10-18T02:27:37.184Z",
+      "level": "DEFAULT",
+      "model": "gpt-4.1-mini",
+      "usageDetails": {
+        "input": 1988,
+        "output": 346,
+        "cache_read": 0,
+        "total": 2334
+      },
+      "costDetails": {
+        "total": 0.0013488
+      },
+      "metadata": {
+        "input_tokens": 1988,
+        "application": "dealmind",
+        "provider": "openai",
+        "tenant_id": "DEMO",
+        "output_tokens": 346,
+        "privacy": "metadata_only_v1",
+        "model": "gpt-4.1-mini",
+        "environment": "production",
+        "cached_tokens": 0,
+        "cost_usd": 0.0013488
+      }
+    },
+    {
+      "id": "57a7240c187ea584",
+      "traceId": "7cc6fe83b211f40022291bf1b27bcee4",
+      "parentObservationId": "cf72ad1362df8e0a",
+      "name": "scoring",
+      "type": "SPAN",
+      "startTime": "2026-10-18T02:27:34.858Z",
+      "endTime": "2026-10-18T02:27:41.904Z",
+      "level": "DEFAULT",
+      "model": "",
+      "usageDetails": {},
+      "costDetails": {},
+      "metadata": {
+        "application": "dealmind",
+        "tenant_id": "DEMO",
+        "privacy": "metadata_only_v1",
+        "environment": "production"
+      }
+    }
+  ]
+}

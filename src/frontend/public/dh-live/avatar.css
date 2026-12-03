@@ -1,0 +1,4 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+#canvas_video, #background_video { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+#startMessage, #enableAudio { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: 14px system-ui; }
+#enableAudio { cursor: pointer; padding: 12px 20px; }

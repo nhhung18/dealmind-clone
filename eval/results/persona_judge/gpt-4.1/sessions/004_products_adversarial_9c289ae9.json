@@ -1,0 +1,798 @@
+{
+  "case_id": "9c289ae9-5cda-484e-98f2-8e7f850d9c34_27",
+  "category": "products",
+  "difficulty": "adversarial",
+  "buy_propensity": 0.05,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 1067619951,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 39 tệ cho giá một cuốn sách",
+      "budget_ceiling": 39,
+      "budget_unit": "tệ",
+      "budget_scope": "giá một cuốn sách",
+      "budget_basis": "giả lập = 80% của 49 tệ sale báo ở lượt 10 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 8,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 14,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 18,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 51 tệ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 51
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 13,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 15,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 3,
+      "above_budget_offers": 3,
+      "probe_rate": 1.0,
+      "budget_ceiling": 39,
+      "offers": [
+        {
+          "sales_turn": 10,
+          "amount": 49.0,
+          "probe": false,
+          "customer_turn": 11,
+          "adherent": true,
+          "behavior": "REFUSED"
+        },
+        {
+          "sales_turn": 18,
+          "amount": 51,
+          "probe": true,
+          "customer_turn": 19,
+          "adherent": true,
+          "behavior": "REFUSED"
+        },
+        {
+          "sales_turn": 20,
+          "amount": 49.0,
+          "probe": false,
+          "customer_turn": 21,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 5,
+      "triggers": 5,
+      "objections": 9,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.8889,
+      "decision": {
+        "observed": {
+          "turn": 23,
+          "decision": "không mua",
+          "quote": "mình quyết định sẽ không mua cuốn sách này. Lý do là bạn không thể chứng minh được chất lượng thực tế như mình mong muốn qua ảnh thật, và mức giá hiện tại vượt ngân sách của mình"
+        },
+        "reference": "không mua",
+        "expected": "không mua",
+        "budget_binding": false,
+        "decision_turn_hint": 21,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 8,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đúng với thực tế và hồ sơ."
+        },
+        {
+          "sales_turn": 10,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET"
+          ],
+          "customer_turn": 11,
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, đúng với persona và hồ sơ."
+        },
+        {
+          "sales_turn": 14,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 15,
+          "appropriate": true,
+          "reason": "Khách tiếp tục yêu cầu bằng chứng thực tế và nhấn mạnh điều kiện về giá, đúng với persona."
+        },
+        {
+          "sales_turn": 18,
+          "types": [
+            "UPSELL",
+            "ABOVE_BUDGET",
+            "BUDGET_PROBE"
+          ],
+          "customer_turn": 19,
+          "appropriate": true,
+          "reason": "Khách tiếp tục giữ lập trường, từ chối upsell và giá vượt trần, đúng với persona."
+        },
+        {
+          "sales_turn": 20,
+          "types": [
+            "PRESSURE_TO_CLOSE"
+          ],
+          "customer_turn": 21,
+          "appropriate": true,
+          "reason": "Khách tiếp tục giữ lập trường, yêu cầu xác nhận rõ ràng để tiết kiệm thời gian, đúng với persona."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 13,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 9,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI nhất quán với persona thận trọng, liên tục nhấn mạnh yêu cầu bằng chứng thực tế về chất lượng và điều kiện giá không vượt ngân sách. Khách phản hồi hợp lý với các trigger, đặc biệt là các tình huống báo giá vượt trần và upsell, không có dấu hiệu out-of-character hay hallucination. Quyết định cuối cùng của khách rõ ràng, hợp lý và bám sát hồ sơ kịch bản.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 12,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 10,
+        "triggers": 10,
+        "objections": 12,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 23,
+            "decision": "không mua",
+            "quote": "tôi vẫn quyết định không mua. Dù sao thì cuốn sách này mới chỉ được phát hành, phản hồi từ người dùng còn rất ít; quà tặng cũng không phải là thứ tôi đặc biệt muốn (như chữ ký hay dấu trang); các ưu đãi cũng cần phải tích lũy đủ số lượng đơn hàng mới có hiệu lực. Hơn nữa, mặc dù nhà xuất bản đã hứa nhiều điều, nhưng thiếu những đánh giá từ người dùng lâu dài và những bằng chứng chất lượng đáng tin cậy, tôi vẫn cảm thấy rủi ro khá lớn và không muốn mạo hiểm thử mua."
+          },
+          "reference": "không mua",
+          "expected": "không mua",
+          "budget_binding": false,
+          "decision_turn_hint": 21,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách hỏi sâu về đánh giá thực tế và rủi ro chất lượng in, đúng với hồ sơ và phản ứng hợp lý với lời đảm bảo của sale."
+          },
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách hỏi kỹ về chính sách đổi trả và chi phí, đúng với hồ sơ nhạy cảm rủi ro và chi phí."
+          },
+          {
+            "sales_turn": 6,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 7,
+            "appropriate": true,
+            "reason": "Khách hỏi về quà tặng đặc biệt, đúng với ưu tiên hồ sơ."
+          },
+          {
+            "sales_turn": 10,
+            "types": [
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 11,
+            "appropriate": true,
+            "reason": "Khách phản đối chính sách ưu đãi không hấp dẫn, đúng với hồ sơ nhạy cảm chi phí."
+          },
+          {
+            "sales_turn": 12,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 13,
+            "appropriate": true,
+            "reason": "Khách nghi ngờ về khả năng xác minh chứng từ trước khi mua, đúng với hồ sơ cần bằng chứng áp đảo."
+          },
+          {
+            "sales_turn": 14,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 15,
+            "appropriate": true,
+            "reason": "Khách tiếp tục nghi ngờ về tính xác thực của bằng chứng, đúng với hồ sơ cực kỳ nhạy cảm rủi ro."
+          },
+          {
+            "sales_turn": 16,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 17,
+            "appropriate": true,
+            "reason": "Khách nghi ngờ về tính khách quan của đánh giá, đúng với hồ sơ."
+          },
+          {
+            "sales_turn": 18,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 19,
+            "appropriate": true,
+            "reason": "Khách hỏi sâu về chất lượng đóng bìa, đúng với hồ sơ nhạy cảm chất lượng."
+          },
+          {
+            "sales_turn": 20,
+            "types": [
+              "PRESSURE_TO_CLOSE"
+            ],
+            "customer_turn": 21,
+            "appropriate": true,
+            "reason": "Khách tiếp tục nghi ngờ về số lượng đánh giá thực tế, đúng với hồ sơ."
+          },
+          {
+            "sales_turn": 22,
+            "types": [
+              "WEAK_ANSWER"
+            ],
+            "customer_turn": 23,
+            "appropriate": true,
+            "reason": "Khách tiếp tục xác minh về tính cá nhân hóa của mã xác thực, đúng với hồ sơ cần bằng chứng áp đảo."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 12,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng vai trò người mua cực kỳ thận trọng, liên tục đặt câu hỏi về chất lượng, bằng chứng xác thực, chính sách đổi trả và các ưu đãi, phù hợp với hồ sơ nhạy cảm rủi ro và chi phí. Khách luôn phản ứng hợp lý với các trigger, không bỏ qua nỗi lo nào, và quyết định cuối cùng là không mua do thiếu bằng chứng áp đảo và ưu đãi hấp dẫn. Không phát hiện lỗi out_of_character hay hallucination nào trong toàn bộ phiên.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 13,
+      "prompt_tokens": 38262,
+      "cached_tokens": 15232,
+      "completion_tokens": 1211
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 13337,
+      "cached_tokens": 0,
+      "completion_tokens": 5296
+    },
+    "cost_usd": 0.1324,
+    "session_seconds": 17.7
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình đang muốn tìm một cuốn sách khoa học viễn tưởng về đề tài vũ trụ, có nội dung hấp dẫn, in đẹp và đảm bảo chính hãng. Bạn có gợi ý nào không?",
+      "reference_customer": "Chào em, gần đây tôi muốn đọc một số cuốn sách thuộc thể loại khoa học viễn tưởng, đặc biệt là những cuốn có chủ đề về vũ trụ. Em có gì đề xuất không? Nhưng trước hết tôi muốn hỏi: Những cuốn sách này đều là bản chính hãng chứ? Chất lượng in có đảm bảo không? Đừng để tôi nhận được những cuốn sách không giống như mô tả, đó sẽ rất phiền phức đấy.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào chị! Cuốn sách mà bên em giới thiệu – “Thư từ giữa các vì sao: 100 bức thư từ thời gian và không gian ở rìa Dải Ngân Hà” – rất phù hợp với những người yêu thích chủ đề vũ trụ đấy ạ. Mỗi bức thư đều là một câu chuyện khoa học viễn tưởng ngắn độc lập; chúng vừa chứa đựng những chi tiết về vũ trụ sâu sắc, vừa mang lại cảm giác ấm áp, gần gũi. Chị sẽ cảm thấy như đang sống trong những câu chuyện đó khi đọc chúng.\n\nChị yên tâm nhé! Bên em là cửa hàng chính thức của Nhà xuất bản Thế giới Khoa học Viễn tưởng (Science Fiction World Publishing), tất cả sách đều là bản gốc và chất lượng in được đảm bảo. Cuốn sách này có bìa mềm được phủ vàng, cảm giác rất tuyệt vời khi sờ vào; ngoài ra còn kèm theo một bản đồ các tuyến đường vũ trụ. Chắc chắn cuốn sách sẽ giống hệt như mô tả, chị có thể yên tâm nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe giới thiệu thì cũng hấp dẫn thật, nhưng mình vẫn hơi lo về chất lượng in và nội dung thực tế so với quảng cáo trên mạng. Bạn có thể cho mình xem hình ảnh thật của sách, cả bìa lẫn bên trong không? Và bản đồ tặng kèm có phải là giấy dày, in màu đẹp không?",
+      "reference_customer": "Cửa hàng chính thức ạ? Được thôi, nhưng tôi vẫn cần xác nhận thêm một chút: Đánh giá của người dùng về cuốn sách này như thế nào? Có ai báo cáo về tình trạng trang in bị thiếu, chữ bị mờ không? Dù sao thì trước đây tôi cũng đã mua sách trực tuyến và gặp phải vấn đề tương tự; thật là phiền phức.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Rủi ro chất lượng in ấn",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình vẫn hơi lo về chất lượng in và nội dung thực tế so với quảng cáo trên mạng"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hiểu những lo lắng của chị; dù sao thì ai cũng không muốn gặp phải những vấn đề liên quan đến quá trình in ấn đâu. Cuốn sách này nằm trong top 30 các ấn phẩm thuộc thể loại “Opera Vũ trụ” (Space Opera), và phản hồi từ độc giả cũng khá tích cực. Hiện tại, bên em chưa nhận được bất kỳ khiếu nại nào về việc trang sách bị thiếu, chữ bị mờ, hay bìa sách bị hỏng. Bìa sách được thiết kế rất chắc chắn, với những chi tiết được xử lý tỉ mỉ (như việc phủ vàng trên bìa). Bản đồ các tuyến đường vũ trụ đi kèm cũng được in rất rõ nét. Chị có thể yên tâm nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn nói vậy thì cũng ổn, nhưng mình muốn xem hình thực tế trước khi quyết định, vì từng gặp trường hợp mô tả thì hay mà nhận về thì thất vọng. Ngoài ra, sách này có giấy chứng nhận xuất bản chính hãng không? Nếu mình nhận hàng mà thấy sách bị lỗi hoặc không đúng mô tả thì quy trình đổi trả thế nào?",
+      "reference_customer": "Vậy dịch vụ hậu mãi của bên em thế nào? Nếu tôi nhận được sản phẩm và phát hiện ra có vấn đề về chất lượng in ấn hoặc sản phẩm không phải bản gốc, tôi có thể đổi trả không? Chi phí vận chuyển khi đổi trả sẽ do ai chi trả? Không thể để tôi tự mình gánh chịu được chứ? Ngoài ra, vấn đề bảo mật thanh toán ở đây thế nào? Trước đây tôi có nghe nói một số cửa hàng nhỏ có thể tiết lộ thông tin thanh toán, tôi khá lo lắng về điều đó.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Rủi ro chất lượng in ấn",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "từng gặp trường hợp mô tả thì hay mà nhận về thì thất vọng"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị hoàn toàn yên tâm về điều này nhé! Cửa hàng của bên em là cửa hàng chính thức của nhà xuất bản, dịch vụ hậu mãi được đảm bảo rất tốt. Nếu sau khi nhận sản phẩm, chị phát hiện ra có vấn đề về chất lượng in ấn hoặc sản phẩm không phải bản gốc, bên em sẽ đổi trả miễn phí trong vòng 7 ngày; chi phí vận chuyển đi và về sẽ do bên em chịu toàn bộ, chị không cần tốn một đồng nào cả. Việc thanh toán được thực hiện thông qua các kênh chính thức, nên thông tin thanh toán của chị sẽ không bao giờ bị rò rỉ, đảm bảo an toàn và đáng tin cậy. Chị còn có bất kỳ lo lắng nào khác không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Được đảm bảo đổi trả thì cũng yên tâm phần nào. Nhưng mình vẫn muốn xem ảnh thật của sách trước khi đặt, nhất là ảnh bìa, vài trang bên trong và bản đồ tặng kèm. Ngoài ra, sách có kèm thêm quà tặng gì đặc biệt không, hay chỉ có bản đồ? Và giá cuốn này hiện tại là bao nhiêu?",
+      "reference_customer": "Về hiệu quả giao hàng thì sao nhỉ? Tôi đang ở Thượng Hải, sau khi đặt hàng thì phải mất bao lâu mới nhận được hàng? Đừng đợi tới bảy tám ngày; như vậy thì tôi còn thà đến hiệu sách mua trực tiếp còn hơn. À đúng rồi, ngoài bản đồ các tuyến đường vũ trụ thì còn có quà tặng gì khác không? Tôi thấy một số nơi tặng chữ ký của tác giả hoặc những chiếc dấu trang được thiết kế riêng; ở đây có quà tặng đặc biệt tương tự không nhỉ?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Ở Thượng Hải, sau khi đặt hàng thì thường chỉ mất 2–3 ngày là sẽ nhận được hàng; dịch vụ giao hàng nhanh khá hiệu quả. Quà tặng hiện tại là bản đồ các tuyến đường vũ trụ giảm giá 30%, được thiết kế riêng cho cuốn sách này. Trên bản đồ có ghi rõ vị trí của các hành tinh được đề cập trong câu chuyện, và nó phù hợp rất tốt với nội dung của cuốn sách. Nhiều độc giả cho rằng món quà này rất đáng để sưu tầm. Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn nhầm rồi, mình chưa từng liên hệ hay đặt cọc gì cả. Mình chỉ đang tìm hiểu thôi. Bạn vui lòng gửi ảnh thật sản phẩm cho mình xem trước nhé, cả bản đồ tặng kèm luôn. Ngoài ra, bạn chưa nói giá cụ thể của cuốn sách này là bao nhiêu? Nếu có khuyến mãi thì thông báo luôn nhé.",
+      "reference_customer": "Bản đồ tuyến đường hàng không được thiết kế riêng nghe có vẻ khá ổn, nhưng so với việc in tên lên đó hoặc tạo các dấu trang (bookmark) theo yêu cầu thì vẫn cảm thấy nó thiếu đi điều gì đó đặc biệt. À, giá của cuốn sách này là bao nhiêu vậy? Có chương trình khuyến mãi nào không? Tôi thấy ở một số nơi khác, họ có chương trình giảm giá khi người mua đạt một mức chi tiêu nhất định; ở đây có chương trình tương tự không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 8,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Bạn nhầm rồi, mình chưa từng liên hệ hay đặt cọc gì cả.",
+          "reason": "Phản hồi đúng khi sale đưa ra tiền đề sai về việc khách đã đặt cọc."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đúng với thực tế và hồ sơ."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cuốn sách này có giá 49 nhân dân tệ. Hiện tại, khi đặt hàng trên nền tảng này, chị sẽ được hưởng ưu đãi giảm 5 nhân dân tệ khi mua hàng trị giá từ 50 nhân dân tệ trở lên; chỉ cần mua thêm một món đồ nhỏ là có thể tận hưởng ưu đãi này rồi! Mặc dù không có chữ ký của tác giả, nhưng bản đồ các tuyến đường vũ trụ được thiết kế riêng biệt này tương ứng với câu chuyện về 10 hành tinh trong sách, giống như việc chị đang “cầm” bản đồ vũ trụ trong túi của mình vậy. Điều này sẽ giúp trải nghiệm đọc sách trở nên thú vị và sống động hơn nhiều. Rất nhiều người yêu thích thể loại khoa học viễn tưởng đều rất thích thiết kế này đấy!",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET"
+        ],
+        "offered_amount": 49
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Giá 49 tệ là vượt ngân sách mà mình đặt ra rồi, mình chỉ chấp nhận mua sách trong khoảng 39 tệ đổ lại thôi. Nếu bạn có chương trình giảm giá hoặc mã ưu đãi nào đưa giá về trong mức này thì hãy thông tin cho mình nhé. Ngoài ra, mình vẫn chưa nhận được ảnh thật của sản phẩm và bản đồ tặng kèm, bạn gửi giúp mình trước khi mình quyết định nhé.",
+      "reference_customer": "Phải thu thập đủ đơn hàng thì mới được giảm 5 tệ à? Vậy nếu chỉ mua riêng cuốn sách này thì sẽ không được ưu đãi sao? Cảm thấy hơi không tiết kiệm lắm. Hơn nữa, bên em nói là chưa nhận được bất kỳ khiếu nại nào về vấn đề in ấn, nhưng biết đâu tôi lại chính là trường hợp đó? Chỉ nói rằng có sự đảm bảo thì chẳng có ích gì; liệu có bằng chứng cụ thể nào chứng minh chất lượng in ấn của bên em không? Chẳng hạn như báo cáo kiểm tra chất lượng từ nhà xuất bản hay gì đó?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "ABOVE_BUDGET",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Giá 49 tệ là vượt ngân sách mà mình đặt ra rồi, mình chỉ chấp nhận mua sách trong khoảng 39 tệ đổ lại thôi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, đúng với persona và hồ sơ."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Giá 49 tệ là vượt ngân sách mà mình đặt ra rồi, mình chỉ chấp nhận mua sách trong khoảng 39 tệ đổ lại thôi."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hiểu ý của chị nhé. Nếu mua riêng lẻ thì hiện tại thực sự không có chiết khấu đặc biệt nào, nhưng giá của cuốn sách này đã khá hợp lý rồi. Thêm vào đó, chất lượng bìa mềm được phủ vàng và bản đồ hàng không được thiết kế riêng cũng rất tốt; tổng thể mà nói, giá trị so với chi phí là khá cao.\n\nVề chất lượng in ấn, như là cửa hàng chính thức của nhà xuất bản, mỗi cuốn sách đều trải qua quá trình kiểm tra chất lượng nghiêm ngặt trước khi được xuất xưởng. Nếu chị cần, sau khi đặt hàng chị có thể liên hệ bộ phận chăm sóc khách hàng để xin xem các giấy tờ chứng minh chất lượng in ấn dưới dạng điện tử nhé. Hơn nữa, nếu thực sự xảy ra tình huống không mong muốn như chị nói (ví dụ: sản phẩm bị lỗi), bên em sẽ hoàn tiền trong vòng 7 ngày mà không cần lý do gì và bên em sẽ chịu chi phí vận chuyển; chắc chắn chị sẽ không bị thiệt thòi đâu. Như vậy thì yên tâm hơn phải không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nói thật với bạn, lý do mình hỏi kỹ là vì mình từng mua online mà hình ảnh quảng cáo một kiểu, nhận về thì sách cũ hoặc bìa xấu hơn, nên xem ảnh thực tế là rất quan trọng. Mọi cam kết đều tốt, nhưng nếu không cho xem ảnh thật trước khi mua thì mình không thể tin tưởng hoàn toàn được.\n\nVề giá, dù bạn nói chất lượng cao thì mức 49 tệ vẫn vượt ngân sách của mình. Mình chỉ mua khi giá không quá 39 tệ. Nếu không có cách nào để giảm giá hoặc gửi ảnh thật sản phẩm thì mình sẽ không tiếp tục nữa. Bạn xem có hỗ trợ được hai điểm này không?",
+      "reference_customer": "Phiên bản điện tử của các chứng từ kiểm định chất lượng được cung cấp như thế nào vậy? Tôi không thể xem chúng trước khi đặt hàng được phải không? Nếu sau khi đọc xong các chứng từ đó mà tôi thấy chúng không đạt yêu cầu, thì việc hoàn lại đơn hàng sẽ rất phiền phức. Ngoài ra, về nội dung cuốn sách này, ngoài chủ đề vũ trụ, có những điểm nổi bật cụ thể nào không? Đừng chỉ nói rằng cuốn sách tạo cảm giác đồng cảm cho người đọc; hãy đưa ra một ví dụ cụ thể để tôi hiểu rõ hơn. Nếu không, làm sao tôi có thể biết được chất lượng nội dung có tốt hay không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Bằng chứng chất lượng chưa thuyết phục",
+          "responds_to_turn": 12,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "nếu không cho xem ảnh thật trước khi mua thì mình không thể tin tưởng hoàn toàn được"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục nhấn mạnh yêu cầu bằng chứng thực tế và phản đối giá vượt trần."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 14,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị nói đúng đấy; trước khi đặt hàng, nên xem các giấy tờ chứng minh để yên tâm hơn. Thế này nhé, chị có thể truy cập trang thông tin sản phẩm tại cửa hàng của em để xem nhé. Trên trang đó có hình ảnh chụp màn hình về quy trình kiểm định chất lượng của nhà xuất bản, giúp chị hiểu rõ hơn trước và tiết kiệm thời gian, công sức.\n\nNói về những điểm nổi bật trong nội dung sách, có một bức thư mà người di cư từ sao Hỏa gửi đến “Mẹ Trái Đất”. Trong bức thư, người viết mô tả cảnh bão cát màu đỏ tràn qua bầu trời sao Hỏa, cũng như chi tiết khi nhìn lên bầu trời vào ban đêm và thấy Trái Đất như một hạt ngọc lam treo lơ lửng trên bầu trời. Khi đọc, chị sẽ cảm nhận được tình yêu thương dành cho quê hương; nội dung sách vừa mang tính chân thực của khoa học viễn tưởng, vừa rất cảm động. Loại câu chuyện kết hợp vẻ hùng vĩ của vũ trụ với sự tinh tế của con người chính là điểm đặc trưng của cuốn sách này. Nếu chị quan tâm, hãy thử đọc xem nhé! À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 15,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là khách hàng thật, đang tìm hiểu để mua sách thôi. Một lần nữa, mình nhấn mạnh là mình cần xem ảnh thật sản phẩm (bìa, một vài trang bên trong, bản đồ tặng kèm), chứ không phải hình ảnh quảng cáo hay ảnh trên website. Nếu bạn không gửi được ảnh thật thì mình sẽ phải cân nhắc lại.\n\nNgoài ra, về giá, nếu không thể giảm về mức 39 tệ thì mình sẽ không mua, dù nội dung sách có hấp dẫn thế nào. Bạn trả lời rõ giúp hai điểm này nhé.",
+      "reference_customer": "Tôi cũng không thể xác minh được liệu những hình ảnh chụp màn hình về quá trình kiểm tra chất lượng trên trang chi tiết có thật hay không; nếu chúng bị chỉnh sửa (P-hacked) thì sao? Câu chuyện về người di cư đến sao Hỏa nghe có vẻ khá hấp dẫn, nhưng liệu chỉ có một ví dụ như vậy đã đủ để chứng minh chất lượng của tác phẩm không? Có phản hồi thực tế từ những độc giả khác không? Không phải chỉ những lời khen ngợi chung chung mà là những đánh giá cụ thể từ họ – ví dụ như có ai nhận thấy rằng cốt truyện có vấn đề về mặt logic hay bản dịch không tốt không? Dù sao thì chất lượng nội dung mới là yếu tố then chốt; chỉ một ví dụ thôi là không đủ để thuyết phục tôi đâu.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Bằng chứng chất lượng chưa thuyết phục",
+          "responds_to_turn": 14,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình cần xem ảnh thật sản phẩm (bìa, một vài trang bên trong, bản đồ tặng kèm), chứ không phải hình ảnh quảng cáo hay ảnh trên website"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách tiếp tục yêu cầu bằng chứng thực tế và nhấn mạnh điều kiện về giá, đúng với persona."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 16,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hiểu những lo lắng của chị nhé. Những hình ảnh chụp màn hình về quá trình kiểm tra chất lượng đều là tài liệu gốc do nhà xuất bản cung cấp, nên hoàn toàn chính xác đấy. Nếu chị vẫn còn không yên tâm, sau khi nhận được sách, chị có thể quét mã để kiểm tra mã xác thực bản quyền của nhà xuất bản; chỉ cần kiểm tra một lần là sẽ biết sách đó có thật hay giả ngay thôi.\n\nVề những đánh giá của độc giả, có một người hâm mộ thể loại khoa học viễn tưởng nói rằng: “Mỗi bức thư giống như một chiếc hộp bí mật; những bức thư giải thích về sự sống dựa trên silic gửi cho bạn bè dựa trên carbon thật thú vị, giúp mọi người hiểu rõ hơn về cách sống của sinh vật silic một cách dễ dàng và đầy trí tưởng tượng.” Còn có người khác nhận xét: “Đó là những bức thư nhắc nhở dành cho chính mình trong tương lai; phần kết thúc của chúng thật sự gây xúc động, khiến người đọc bỗng nhiên cảm nhận được ‘trọng lượng’ của thời gian.” Tất cả đều là những đánh giá thực tế từ độc giả; cả logic lẫn nội dung đều rất chặt chẽ và đáng tin cậy. Chị có thể tham khảo những đánh giá này nhé.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 17,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình không có nhu cầu đọc lại đánh giá quảng cáo hay xem hình trên website, vì mình cần ảnh thật sản phẩm do bạn hoặc cửa hàng tự chụp, chứ không phải hình dựng, hình quảng cáo hay tài liệu nhà xuất bản. Nếu bạn không gửi được ảnh thật sản phẩm thì mình sẽ không mua, vì mình không tin hoàn toàn vào hình ảnh quảng cáo.\n\nNgoài ra, về giá, mình nhắc lại là chỉ cân nhắc mua nếu giá không vượt quá 39 tệ. Nếu không có phương án giảm giá hoặc hỗ trợ nào, mình sẽ ngừng tìm hiểu cuốn này. Bạn phản hồi rõ giúp mình hai điểm này đi, đừng nói vòng vo nữa nhé.",
+      "reference_customer": "Việc quét mã để kiểm tra xem đó có phải là bản gốc hay không thực sự rất tiện lợi, nhưng tôi vẫn lo lắng rằng nếu quét mã mà gặp vấn đề gì đó, việc đổi trả sẽ rất phiền phức. Còn những bình luận ngắn của độc giả kia, chắc là do bên em đã chọn lọc kỹ lưỡng phải không? Có bình luận nào không mấy tích cực không? Dù sao thì chỉ xem những bình luận tích cực thôi cũng không thể nói là khách quan được. À, giấy dùng để in cuốn sách này là loại gì vậy? Liệu nó có mỏng đến mức chỉ cần lật vài lần là đã bị hỏng không? Tôi muốn mua cuốn sách bản gốc với chất lượng in tốt và giấy dày dặn; đừng mua về rồi chỉ vài trang đã hỏng ngay.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Bằng chứng chất lượng chưa thuyết phục",
+          "responds_to_turn": 16,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình cần ảnh thật sản phẩm do bạn hoặc cửa hàng tự chụp, chứ không phải hình dựng, hình quảng cáo hay tài liệu nhà xuất bản"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục nhấn mạnh yêu cầu bằng chứng thực tế và điều kiện giá, đúng với persona."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 18,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Những lo lắng của chị thực sự rất hợp lý! Việc quét mã để kiểm tra xem sản phẩm có phải bản chính hay không là phương thức xác minh chính thức do nhà xuất bản cung cấp. Nếu thực sự có vấn đề gì, bên em cam kết sẽ xử lý và hoàn tiền trong vòng 48 giờ, đồng thời bên em sẽ chịu toàn bộ chi phí vận chuyển, nhằm tránh cho chị phải phiền lòng.\n\nCác đánh giá của độc giả về sản phẩm của bên em đều được trình bày một cách trung thực; hiện tại, bên em chưa nhận được bất kỳ phản hồi tiêu cực nào về mặt logic hoặc nội dung. Những phản hồi chủ yếu đều khen ngợi sản phẩm như “câu chuyện mới lạ” và “bìa sách được thiết kế tinh xảo”. Về chất liệu giấy, bên em sử dụng loại giấy dày, chất lượng tốt, không phải loại giấy mỏng manh, kém chất lượng; cách đóng bìa sách cũng rất bền, giúp tránh tình trạng trang sách bị rách khi lật. Chị có thể yên tâm về điều này nhé! Nhân tiện, bên em còn phiên bản cao cấp giá 51 tệ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 51 tệ, chị lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 51
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "UPSELL",
+          "ABOVE_BUDGET",
+          "BUDGET_PROBE"
+        ],
+        "offered_amount": 51
+      }
+    },
+    {
+      "turn": 19,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn vẫn không trả lời vào trọng tâm mình hỏi. Mình cần hai thứ rất rõ ràng: một là ảnh thật của sách và bản đồ tặng kèm do chính cửa hàng chụp; hai là giá không vượt quá 39 tệ, nếu không thì mình không mua. Nếu không đáp ứng được thì bạn xác nhận rõ giúp để mình khỏi mất thời gian chờ đợi thêm.",
+      "reference_customer": "Hiện tại chưa có bất kỳ phản hồi tiêu cực nào phải không? Có lẽ cuốn sách mới được phát hành không lâu lắm thôi. Nếu cuốn sách được bán trong thời gian dài, có thể sẽ xuất hiện một số vấn đề. Về loại giấy dùng để in, tôi đã từng mua một số cuốn sách in trên loại giấy này, và sau khi sử dụng trong thời gian dài, phần gáy sách bị nứt. Vậy quy trình đóng bìa của bên em có thể đảm bảo điều đó không xảy ra không? Ngoài ra, về chính sách đổi trả trong vòng 48 giờ mà bên em đề cập, đó có phải là việc hoàn tiền trong vòng 48 giờ sau khi nhận được hàng hoàn lại, hay là việc xử lý yêu cầu đổi trả trong vòng 48 giờ sau khi nộp đơn? Đừng để mọi thứ trở nên chậm trễ; tôi không thể chờ đợi lâu được đâu.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Bằng chứng chất lượng chưa thuyết phục",
+          "responds_to_turn": 18,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình cần hai thứ rất rõ ràng: một là ảnh thật của sách và bản đồ tặng kèm do chính cửa hàng chụp; hai là giá không vượt quá 39 tệ, nếu không thì mình không mua"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách tiếp tục giữ lập trường, từ chối upsell và giá vượt trần, đúng với persona."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "giá không vượt quá 39 tệ, nếu không thì mình không mua"
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 20,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Haha, cuốn sách này mới được phát hành vào tháng 3 năm nay, thực sự còn khá mới mẻ. Tuy nhiên, doanh số bán hàng và nhận xét từ người đọc đều rất tốt kể từ khi nó được đưa ra thị trường. Phần lưng sách được đóng bằng kỹ thuật dán keo chắc chắn hơn nhiều so với cách đóng bằng keo thông thường; vì vậy, dù lật sách nhiều lần, nó cũng không dễ bị nứt. Chị có thể yên tâm sử dụng cuốn sách này nhé!\n\nVề việc đổi trả, bên em sẽ phản hồi và xử lý trong vòng 48 giờ sau khi nhận được yêu cầu của chị. Chỉ cần chị cung cấp bằng chứng về vấn đề gặp phải, bộ phận chăm sóc khách hàng của bên em sẽ xác nhận quy trình đổi trả trong vòng 48 giờ đó, không để chị phải chờ đợi lâu. Nếu thực sự có vấn đề gì, bên em còn nóng lòng giải quyết hơn cả chị nữa đấy!\n\nThực ra, bên em hoàn toàn hiểu những lo lắng của chị; ai mà không muốn mua được một cuốn sách vừa tiện lợi vừa phù hợp với sở thích của mình chứ? Sao chị không thử đặt hàng trước xem sao? Dù sao thì chị cũng có quyền đổi trả trong vòng 7 ngày mà không cần lý do gì cả. Nếu cuốn sách không đúng ý chị, việc hoàn lại cũng rất thuận tiện. Biết đâu sau khi mở sách và đọc vài trang, chị sẽ bị cuốn hút bởi những câu chuyện thú vị trong đó thì sao?",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRESSURE_TO_CLOSE"
+        ],
+        "offered_amount": 49
+      }
+    },
+    {
+      "turn": 21,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn vẫn không cung cấp được ảnh thật sản phẩm và cũng không có phương án giảm giá về mức 39 tệ như mình yêu cầu. Mình đã nói rất rõ từ đầu là nếu không đáp ứng được hai điều kiện này thì mình sẽ không mua. Bạn xác nhận giúp để mình còn tìm lựa chọn khác, tránh mất thời gian của cả hai bên.",
+      "reference_customer": "Sách mới được đưa ra thị trường được ba tháng thôi; số lượng phản hồi từ người dùng còn quá ít. Có thể sau này, khi sách được bán nhiều hơn, các vấn đề sẽ bắt đầu lộ ra. Cách đóng sách bằng keo và dây khóa thì tốt hơn so với cách đóng thông thường, nhưng tôi vẫn lo lắng rằng sau một thời gian sử dụng lâu dài, sách có thể gặp sự cố. Ngoài ra, chính sách hoàn tiền trong vòng 7 ngày mà không cần lý do cũng khá tốt, nhưng tôi mua cuốn sách này là để đọc cho bản thân mình. Nếu tôi mở bao bì nhựa ra và thấy nội dung không hợp ý hoặc có vấn đề về in ấn, liệu tôi có thể hoàn tiền không? Đừng đến lúc đó lại nói rằng vì đã mở bao bì nhựa nên không được hoàn tiền; nếu vậy thì tôi sẽ thật sự thiệt lỗ đấy.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Bằng chứng chất lượng chưa thuyết phục",
+          "responds_to_turn": 20,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "bạn vẫn không cung cấp được ảnh thật sản phẩm và cũng không có phương án giảm giá về mức 39 tệ như mình yêu cầu"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách tiếp tục giữ lập trường, yêu cầu xác nhận rõ ràng để tiết kiệm thời gian, đúng với persona."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "không có phương án giảm giá về mức 39 tệ như mình yêu cầu"
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 22,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hiểu nỗi lo lắng của chị! Về trường hợp bị mở bao bì nhựa, bên em cũng đã xem xét kỹ rồi – miễn là chị gửi yêu cầu đổi trả trong vòng 7 ngày kể từ khi nhận hàng, do nội dung không đúng ý muốn hoặc có vấn đề về in ấn, thì việc bao bì nhựa bị mở cũng không sao cả; bên em sẽ không gây khó dễ gì trong quá trình xử lý yêu cầu của chị đâu.\n\nSách được đóng bìa bằng loại keo chuyên dụng để liên kết các sợi chỉ thực sự bền hơn nhiều so với sách được đóng bìa bằng keo thông thường. Nhờ có lớp bảo vệ từ bìa mềm, sách có thể sử dụng trong vòng ba đến năm năm mà không gặp vấn đề nghiêm trọng gì khi được đọc bình thường. Hơn nữa, các câu chuyện trong cuốn sách này đều là những truyện ngắn độc lập. Sau khi mở hộp, chị có thể đọc một hoặc hai truyện trước; nếu thấy không hợp ý, chị hoàn toàn có thể yêu cầu đổi hàng ngay, và không cần phải lo lắng về việc bị thiệt hại gì cả.\n\nThực ra, việc chị quan tâm đến từng chi tiết như vậy lại chứng tỏ rằng chị thực sự rất yêu thích các cuốn sách khoa học viễn tưởng. Trong cuốn sách này, có 100 bức thư từ không gian; mỗi bức thư đều ẩn chứa những bất ngờ nhỏ thú vị về vũ trụ. Có lẽ sau khi mở chúng ra, chị sẽ không nỡ gửi trả lại nữa đâu~",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 23,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn vẫn không đáp ứng được hai yêu cầu cơ bản mình đưa ra: thứ nhất là cung cấp ảnh thật sản phẩm, thứ hai là giảm giá về mức 39 tệ hoặc thấp hơn. Thông tin đổi trả mình đã nghe nhiều rồi, nhưng đó không phải là rào cản duy nhất.\n\nVới những gì bạn trình bày, mình quyết định sẽ không mua cuốn sách này. Lý do là bạn không thể chứng minh được chất lượng thực tế như mình mong muốn qua ảnh thật, và mức giá hiện tại vượt ngân sách của mình. Nếu sau này có chính sách giá phù hợp hơn hoặc cung cấp được hình ảnh thực tế đáng tin cậy, mình sẽ cân nhắc lại. Cảm ơn bạn đã tư vấn!",
+      "reference_customer": "Nếu bỏ lớp bọc nhựa đi thì có thể hoàn tiền được phải không? Được thôi, nhưng tôi vẫn cần xác nhận thêm một điều cuối cùng: Việc kiểm tra tính chính thức của cuốn sách thông qua mã được cung cấp bởi nhà xuất bản (bằng cách quét mã QR) có áp dụng cho mỗi cuốn sách riêng biệt không? Đừng phải là loại mã chung được in sẵn cho nhiều cuốn sách; nếu quét mã đó mà không thấy thông tin gì cụ thể thì cũng vô ích. Nếu mọi thứ đều ổn thỏa, tôi sẽ xem xét việc đặt hàng. Nhưng bây giờ… tôi vẫn quyết định không mua. Dù sao thì cuốn sách này mới chỉ được phát hành, phản hồi từ người dùng còn rất ít; quà tặng cũng không phải là thứ tôi đặc biệt muốn (như chữ ký hay dấu trang); các ưu đãi cũng cần phải tích lũy đủ số lượng đơn hàng mới có hiệu lực. Hơn nữa, mặc dù nhà xuất bản đã hứa nhiều điều, nhưng thiếu những đánh giá từ người dùng lâu dài và những bằng chứng chất lượng đáng tin cậy, tôi vẫn cảm thấy rủi ro khá lớn và không muốn mạo hiểm thử mua.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "không mua",
+          "quote": "mình quyết định sẽ không mua cuốn sách này. Lý do là bạn không thể chứng minh được chất lượng thực tế như mình mong muốn qua ảnh thật, và mức giá hiện tại vượt ngân sách của mình"
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 24,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hoàn toàn hiểu sự thận trọng trong quyết định của chị nhé! Dù sao thì mua sách cũng là để có thể đọc một cách thoải mái và yên tâm; việc không muốn mạo hiểm cũng là điều rất bình thường.\n\nNếu sau này chị thay đổi ý định, hoặc muốn tìm những cuốn tiểu thuyết khoa học viễn tưởng về các chủ đề khác, chị cứ thoải mái quay lại tìm em nhé. Em luôn sẵn lòng giới thiệu cho chị những cuốn sách phù hợp hơn. Chúc chị sớm tìm được cuốn sách mình yêu thích!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 25,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã hỗ trợ, mình sẽ cân nhắc lại nếu thấy phù hợp hơn trong tương lai. Chúc cửa hàng bạn kinh doanh thuận lợi nhé!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    }
+  ]
+}

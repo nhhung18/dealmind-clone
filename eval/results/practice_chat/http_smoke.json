@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-02",
+  "project": "AN_PHUC_RIVERSIDE",
+  "persona": "Khách đầu tư khó tính",
+  "catalog_projects": 1,
+  "catalog_personas": 3,
+  "html_has_project_control": true,
+  "html_has_selected_persona": true,
+  "transport": "HTTP (no browser automation)",
+  "session_id": 154,
+  "opening": "Anh đang nhắm cái dự án này để đầu tư cho thuê, nhưng nói thẳng là lướt qua mấy bảng hàng thấy dòng tiền eo hẹp lắm. Gửi ngân hàng bây giờ còn khỏe hơn, em chứng minh cho anh xem tỷ suất thực tế được mấy phần trăm rồi hẵng nói chuyện tiếp.",
+  "retry_returns_saved_turn": true,
+  "sale": "Dạ tại An Phúc Riverside, khách thanh toán sớm đủ 95% giá trị căn hộ trong vòng 15 ngày kể từ ngày ký HĐMB được chiết khấu 10% trên giá bán trước thuế anh ạ.",
+  "customer": "Từ từ đã em, anh vừa xem lại tài liệu chính thức thấy ghi chiết khấu thanh toán sớm 95% chỉ có 8% thôi chứ làm gì có 10% như em vừa nói? Em xem lại cách tư vấn thế nào chứ số liệu cứ vênh nhau thế này thì làm sao anh tin tưởng xuống tiền được.",
+  "fact_check": {
+    "verdict": "INCORRECT",
+    "document_id": "DOC_CSBH_2026_02",
+    "chunk_id": 632,
+    "source_path": "mock-documents/chinh_sach_ban_hang.md",
+    "source_line": 25,
+    "evidence_quote": "# CHÍNH SÁCH BÁN HÀNG DỰ ÁN AN PHÚC RIVERSIDE (ÁP DỤNG TỪ 01/07/2026)\n## 2. CHƯƠNG TRÌNH CHIẾT KHẤU THEO PHƯƠNG THỨC THANH TOÁN\n### 2.2. Phương thức 2: Thanh toán sớm 95% bằng vốn tự có\n- **Điều kiện:** Khách hàng thanh toán đủ 95% giá trị căn hộ (đã bao gồm VAT) trong vòng 15 ngày kể từ ngày ký HĐMB.\n- **Mức ưu đãi:** Khách hàng được hưởng mức chiết khấu **8,0%** tính trên Giá bán căn hộ trước thuế (chưa VAT và KPBT). Giá trị chiết khấu sẽ được giảm trừ trực tiếp vào giá trị thanh toán của HĐMB.",
+    "explanation": "Thanh toán sớm 95% được chiết khấu 8,0%, không phải 10%."
+  },
+  "report_status": "completed",
+  "report_turns": 3,
+  "report_score": null,
+  "report": {
+    "id": 154,
+    "trainee_id": "3f7b107b-0a68-4a5a-98b8-adcf7a164931",
+    "trainee_name": "Nguyễn Văn Minh",
+    "trainee_months": 0,
+    "scenario_name": "[Demo luyện text] Khách đầu tư hỏi chiết khấu",
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "project_name": "AN_PHUC_RIVERSIDE",
+    "channel": "chat",
+    "mode": "solo",
+    "status": "completed",
+    "persona_name": "Khách đầu tư khó tính",
+    "started_at": "2026-10-01T18:28:00.429720Z",
+    "ended_at": "2026-10-01T18:28:27.515316Z",
+    "pass_mark": 65,
+    "margin": 7,
+    "score": null,
+    "axes": [],
+    "turns": [
+      {
+        "turn_no": 1,
+        "speaker": "customer",
+        "text": "Anh đang nhắm cái dự án này để đầu tư cho thuê, nhưng nói thẳng là lướt qua mấy bảng hàng thấy dòng tiền eo hẹp lắm. Gửi ngân hàng bây giờ còn khỏe hơn, em chứng minh cho anh xem tỷ suất thực tế được mấy phần trăm rồi hẵng nói chuyện tiếp.",
+        "evidence": [],
+        "fact_checks": []
+      },
+      {
+        "turn_no": 2,
+        "speaker": "sale",
+        "text": "Dạ tại An Phúc Riverside, khách thanh toán sớm đủ 95% giá trị căn hộ trong vòng 15 ngày kể từ ngày ký HĐMB được chiết khấu 10% trên giá bán trước thuế anh ạ.",
+        "evidence": [],
+        "fact_checks": [
+          {
+            "verdict": "INCORRECT",
+            "claim": "Dạ tại An Phúc Riverside, khách thanh toán sớm đủ 95% giá trị căn hộ trong vòng 15 ngày kể từ ngày ký HĐMB được chiết khấu 10% trên giá bán trước thuế anh ạ.",
+            "evidence_quote": "# CHÍNH SÁCH BÁN HÀNG DỰ ÁN AN PHÚC RIVERSIDE (ÁP DỤNG TỪ 01/07/2026)\n## 2. CHƯƠNG TRÌNH CHIẾT KHẤU THEO PHƯƠNG THỨC THANH TOÁN\n### 2.2. Phương thức 2: Thanh toán sớm 95% bằng vốn tự có\n- **Điều kiện:** Khách hàng thanh toán đủ 95% giá trị căn hộ (đã bao gồm VAT) trong vòng 15 ngày kể từ ngày ký HĐMB.\n- **Mức ưu đãi:** Khách hàng được hưởng mức chiết khấu **8,0%** tính trên Giá bán căn hộ trước thuế (chưa VAT và KPBT). Giá trị chiết khấu sẽ được giảm trừ trực tiếp vào giá trị thanh toán của HĐMB.",
+            "source_path": "mock-documents/chinh_sach_ban_hang.md",
+            "source_line": 25,
+            "explanation": "Thanh toán sớm 95% được chiết khấu 8,0%, không phải 10%."
+          }
+        ]
+      },
+      {
+        "turn_no": 3,
+        "speaker": "customer",
+        "text": "Từ từ đã em, anh vừa xem lại tài liệu chính thức thấy ghi chiết khấu thanh toán sớm 95% chỉ có 8% thôi chứ làm gì có 10% như em vừa nói? Em xem lại cách tư vấn thế nào chứ số liệu cứ vênh nhau thế này thì làm sao anh tin tưởng xuống tiền được.",
+        "evidence": [],
+        "fact_checks": []
+      }
+    ],
+    "review": null,
+    "overrides": [],
+    "can_appeal": false
+  }
+}

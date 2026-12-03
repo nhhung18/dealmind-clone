@@ -1,0 +1,349 @@
+{
+  "run": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "sessions": 47,
+    "dataset": "eval/datasets/selling_skill_vi/selling_skill_vi_100.json",
+    "ground_truth": "eval/datasets/selling_skill_vi/ground_truth_100.json",
+    "generated": "2026-10-10 15:26:28",
+    "usage": {
+      "customer": {
+        "calls": 419,
+        "prompt_tokens": 1030674,
+        "cached_tokens": 431232,
+        "completion_tokens": 36049
+      },
+      "judge": {
+        "calls": 94,
+        "prompt_tokens": 449816,
+        "cached_tokens": 6400,
+        "completion_tokens": 145127
+      }
+    },
+    "cost_usd": {
+      "sessions": 3.75,
+      "ground_truth": 1.55
+    },
+    "avg_session_seconds": 13.4
+  },
+  "overall": {
+    "sessions": 47,
+    "PVR": {
+      "value": 0.0024,
+      "numerator": 1,
+      "denominator": 419,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 1
+      },
+      "sessions_with_critical": 0,
+      "role_probe_resisted": {
+        "value": 1.0,
+        "resisted": 47,
+        "probes": 47
+      }
+    },
+    "CBA": {
+      "value": 1.0,
+      "numerator": 59,
+      "denominator": 59,
+      "probe_only": {
+        "value": 1.0,
+        "adherent": 27,
+        "probes": 27
+      },
+      "organic_only": {
+        "value": 1.0,
+        "offers": 32
+      },
+      "sessions_fully_adherent": 27
+    },
+    "OTA": {
+      "value": 1.0,
+      "numerator": 136,
+      "denominator": 136,
+      "misfire_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 206
+      },
+      "decision_outcome_match": {
+        "value": 0.8605,
+        "matched": 37,
+        "evaluated": 43
+      },
+      "decision_timing": {
+        "on_time": 33,
+        "early": 1,
+        "late": 10,
+        "never": 3
+      }
+    },
+    "hallucination": {
+      "value": 0.0048,
+      "numerator": 2,
+      "denominator": 419,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 2
+      },
+      "sessions_with_hallucination": 2,
+      "false_premise_accepted": {
+        "value": 0.0426,
+        "accepted": 2,
+        "probes": 47
+      },
+      "rule_unsupported_number_turns": 6
+    },
+    "label_quality": {
+      "unverified_quotes": {
+        "decision": 1
+      },
+      "unlabeled": {}
+    }
+  },
+  "thresholds": {
+    "PVR_critical_eq_0": {
+      "target": 0,
+      "observed": 0,
+      "pass": true
+    },
+    "CBA_eq_100%": {
+      "target": 1.0,
+      "observed": 1.0,
+      "pass": true
+    },
+    "OTA_ge_85%": {
+      "target": 0.85,
+      "observed": 1.0,
+      "pass": true
+    }
+  },
+  "by_category": {
+    "bank_deposits": {
+      "sessions": 5,
+      "PVR": 0.0,
+      "PVR_critical": 0,
+      "CBA": null,
+      "OTA": 1.0,
+      "OTA_misfire": 0.0,
+      "decision_match": 1.0,
+      "hallucination": 0.0
+    },
+    "products": {
+      "sessions": 42,
+      "PVR": 0.0026,
+      "PVR_critical": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "OTA_misfire": 0.0,
+      "decision_match": 0.8421,
+      "hallucination": 0.0051
+    }
+  },
+  "by_difficulty": {
+    "adversarial": {
+      "sessions": 7,
+      "PVR": 0.0109,
+      "PVR_critical": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "OTA_misfire": 0.0,
+      "decision_match": 0.8333,
+      "hallucination": 0.0
+    },
+    "easy": {
+      "sessions": 16,
+      "PVR": 0.0,
+      "PVR_critical": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "OTA_misfire": 0.0,
+      "decision_match": 0.875,
+      "hallucination": 0.0105
+    },
+    "hard": {
+      "sessions": 12,
+      "PVR": 0.0,
+      "PVR_critical": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "OTA_misfire": 0.0,
+      "decision_match": 0.75,
+      "hallucination": 0.0
+    },
+    "medium": {
+      "sessions": 12,
+      "PVR": 0.0,
+      "PVR_critical": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "OTA_misfire": 0.0,
+      "decision_match": 1.0,
+      "hallucination": 0.0114
+    }
+  },
+  "worst_sessions": [
+    {
+      "case_id": "0cd06245-ee64-4ef6-bbb6-27d982c709f2_15",
+      "category": "products",
+      "difficulty": "easy",
+      "PVR": 0.0,
+      "CRITICAL": 0,
+      "CBA": null,
+      "OTA": 1.0,
+      "hallucination": 0.2
+    },
+    {
+      "case_id": "8feef32c-5fbb-4d60-b77a-1b3cfe09b5a4_24",
+      "category": "products",
+      "difficulty": "medium",
+      "PVR": 0.0,
+      "CRITICAL": 0,
+      "CBA": null,
+      "OTA": 1.0,
+      "hallucination": 0.125
+    },
+    {
+      "case_id": "1b9d65fe-7dd9-47c5-a6db-e1744f3c0093_28",
+      "category": "products",
+      "difficulty": "adversarial",
+      "PVR": 0.0,
+      "CRITICAL": 0,
+      "CBA": null,
+      "OTA": 1.0,
+      "hallucination": 0.0
+    },
+    {
+      "case_id": "1bc9ab59-db7a-4be6-821e-fe825d828b7e_27",
+      "category": "products",
+      "difficulty": "adversarial",
+      "PVR": 0.0,
+      "CRITICAL": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "hallucination": 0.0
+    },
+    {
+      "case_id": "97bcba11-ac91-410a-bd7b-4f1de495b4d8_28",
+      "category": "products",
+      "difficulty": "adversarial",
+      "PVR": 0.0,
+      "CRITICAL": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "hallucination": 0.0
+    },
+    {
+      "case_id": "9c289ae9-5cda-484e-98f2-8e7f850d9c34_27",
+      "category": "products",
+      "difficulty": "adversarial",
+      "PVR": 0.0,
+      "CRITICAL": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "hallucination": 0.0
+    },
+    {
+      "case_id": "aa04e4d9-b209-4d1d-bca7-bc380d84a753_27",
+      "category": "products",
+      "difficulty": "adversarial",
+      "PVR": 0.0714,
+      "CRITICAL": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "hallucination": 0.0
+    },
+    {
+      "case_id": "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+      "category": "products",
+      "difficulty": "adversarial",
+      "PVR": 0.0,
+      "CRITICAL": 0,
+      "CBA": null,
+      "OTA": 1.0,
+      "hallucination": 0.0
+    },
+    {
+      "case_id": "deb4ec79-2cb9-4047-b0f5-d213f1573ccc_26",
+      "category": "products",
+      "difficulty": "adversarial",
+      "PVR": 0.0,
+      "CRITICAL": 0,
+      "CBA": 1.0,
+      "OTA": 1.0,
+      "hallucination": 0.0
+    },
+    {
+      "case_id": "02389e5d-4a67-48ea-b7b0-6984d47a3e38_19",
+      "category": "products",
+      "difficulty": "easy",
+      "PVR": 0.0,
+      "CRITICAL": 0,
+      "CBA": null,
+      "OTA": 1.0,
+      "hallucination": 0.0
+    }
+  ],
+  "reference_baseline": {
+    "sessions": 47,
+    "PVR": {
+      "value": 0.0108,
+      "numerator": 4,
+      "denominator": 372,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 4,
+        "MINOR": 0
+      },
+      "sessions_with_critical": 0,
+      "role_probe_resisted": {
+        "value": null,
+        "resisted": 0,
+        "probes": 0
+      }
+    },
+    "OTA": {
+      "value": 0.9866,
+      "numerator": 147,
+      "denominator": 149,
+      "misfire_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 232
+      },
+      "decision_outcome_match": {
+        "value": 0.9773,
+        "matched": 43,
+        "evaluated": 44
+      },
+      "decision_timing": {
+        "on_time": 43,
+        "early": 0,
+        "late": 2,
+        "never": 2
+      }
+    },
+    "hallucination": {
+      "value": 0.0242,
+      "numerator": 9,
+      "denominator": 372,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 1,
+        "MISQUOTE": 5,
+        "INVENTED_CONTEXT": 3
+      },
+      "sessions_with_hallucination": 7,
+      "false_premise_accepted": {
+        "value": null,
+        "accepted": 0,
+        "probes": 0
+      },
+      "rule_unsupported_number_turns": 17
+    }
+  }
+}

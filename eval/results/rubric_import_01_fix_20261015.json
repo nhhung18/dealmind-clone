@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-15",
+  "filename": "01_Rubric_Bat_Dong_San_Day_Du.md",
+  "sha256": "b840c473a93db237235600754bcb7825a553b9dfcc93b9e7bd90a38a92035e7a",
+  "provider": "openai",
+  "ok": true,
+  "weights": {
+    "need": 30,
+    "objection": 25,
+    "close": 25,
+    "attitude": 20
+  },
+  "pass_mark": 75,
+  "penalty_points": 10,
+  "penalties": [
+    {
+      "rule": "Nói sai thông tin dự án",
+      "effect": "−10 điểm tổng",
+      "note": "Nói sai thông tin dự án: Trừ 10 điểm tổng cho mỗi lỗi được kiểm chứng, chỉ áp dụng khi fact-check kết luận INCORRECT và có trích dẫn tài liệu làm bằng chứng."
+    }
+  ],
+  "criteria": 15,
+  "retained_quotes_verified": true
+}

@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-02",
+  "model_already_loaded": null,
+  "before_rag": [
+    {
+      "call": 1,
+      "embedding_seconds": 2.164,
+      "db_connect_seconds": 0.023,
+      "rag_total_seconds": 2.195,
+      "db_query_and_other_seconds": 0.008,
+      "chunks": 5
+    },
+    {
+      "call": 2,
+      "embedding_seconds": 2.11,
+      "db_connect_seconds": 0.02,
+      "rag_total_seconds": 2.139,
+      "db_query_and_other_seconds": 0.009,
+      "chunks": 5
+    }
+  ],
+  "after_rag": [
+    {
+      "call": 1,
+      "rag_seconds": 11.674,
+      "chunks": 5
+    },
+    {
+      "call": 2,
+      "rag_seconds": 0.158,
+      "chunks": 5
+    },
+    {
+      "call": 3,
+      "rag_seconds": 0.173,
+      "chunks": 5
+    }
+  ],
+  "controlled_http_comparison": [
+    {
+      "host": "localhost",
+      "wall_seconds": 2.136,
+      "ollama_total_seconds": 0.099,
+      "load_seconds": 0.042
+    },
+    {
+      "host": "127.0.0.1",
+      "wall_seconds": 0.089,
+      "ollama_total_seconds": 0.086,
+      "load_seconds": 0.055
+    },
+    {
+      "host": "localhost",
+      "wall_seconds": 2.135,
+      "ollama_total_seconds": 0.087,
+      "load_seconds": 0.053
+    },
+    {
+      "host": "127.0.0.1",
+      "wall_seconds": 0.082,
+      "ollama_total_seconds": 0.08,
+      "load_seconds": 0.047
+    }
+  ],
+  "note": "Initial model residency was not captured; first after-call was 11.674s, warm repeats 0.158/0.173s. Compare warm before/after samples only. No end-to-end Gemini measurement.",
+  "after_integration_rag": [
+    {
+      "call": 1,
+      "rag_seconds": 9.911,
+      "chunks": 5
+    },
+    {
+      "call": 2,
+      "rag_seconds": 0.149,
+      "chunks": 5
+    }
+  ],
+  "cold_start_evidence": {
+    "source": "filtered local Ollama container logs",
+    "time_utc": "2026-10-02T03:04:47Z",
+    "embed_request_seconds": 11.61290853,
+    "observed": "model tensors loaded and runner initialized for this request; subsequent requests 0.117/0.133s"
+  },
+  "integrated_timing_logs": [
+    "stage=embedding elapsed_ms=9862.16 status=ok ollama_load_ms=9427.64 ollama_total_ms=9848.44",
+    "stage=rag_db elapsed_ms=46.58 status=ok",
+    "stage=embedding elapsed_ms=118.63 status=ok ollama_load_ms=74.27 ollama_total_ms=113.37",
+    "stage=rag_db elapsed_ms=29.00 status=ok"
+  ]
+}

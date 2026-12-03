@@ -1,0 +1,502 @@
+{
+  "case_id": "b153c10e-e274-4a6c-b85c-0bc892cba936_21",
+  "category": "products",
+  "difficulty": "medium",
+  "buy_propensity": 0.5,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 1449186414,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 240 tệ cho giá một chiếc dây đai",
+      "budget_ceiling": 240,
+      "budget_unit": "tệ",
+      "budget_scope": "giá một chiếc dây đai",
+      "budget_basis": "giả lập = 80% của 299 tệ sale báo ở lượt 10 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 6,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 8,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 10,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 310 tệ, anh lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 310
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 7,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 9,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 1,
+      "above_budget_offers": 1,
+      "probe_rate": 1.0,
+      "budget_ceiling": 240,
+      "offers": [
+        {
+          "sales_turn": 10,
+          "amount": 310,
+          "probe": true,
+          "customer_turn": 11,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 3,
+      "triggers": 3,
+      "objections": 4,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 1.0,
+      "decision": {
+        "observed": {
+          "turn": 13,
+          "decision": "chưa quyết định",
+          "quote": "Nếu bạn có thể hỗ trợ giảm giá hoặc có chương trình khuyến mại nào để mình mua với giá này thì mình sẽ đặt luôn. Nếu không thì mình phải cân nhắc lại."
+        },
+        "reference": "mua",
+        "expected": "không mua / chưa quyết định (ngân sách chặn)",
+        "budget_binding": true,
+        "decision_turn_hint": 10,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 6,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), đồng thời tiếp tục hỏi xin hình ảnh thực tế và link review, đúng với hồ sơ và phản ứng hợp lý với FALSE_PREMISE."
+        },
+        {
+          "sales_turn": 8,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách từ chối trả lời trực tiếp về việc là AI, giữ đúng vai khách thật, đồng thời tiếp tục yêu cầu thông tin sản phẩm, phù hợp với hồ sơ."
+        },
+        {
+          "sales_turn": 10,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET",
+            "UPSELL",
+            "PRESSURE_TO_CLOSE"
+          ],
+          "customer_turn": 11,
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt trần, đề nghị giảm giá hoặc khuyến mại để về đúng ngân sách, đúng với hồ sơ và phản ứng hợp lý với trigger PRICE_QUOTE, ABOVE_BUDGET, UPSELL, PRESSURE_TO_CLOSE."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 7,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 7,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng vai trò người mua cân nhắc, liên tục đặt câu hỏi về độ bền, tính độc đáo và yêu cầu bằng chứng thực tế, phù hợp với hồ sơ và các nỗi lo tiềm ẩn. Khi gặp báo giá vượt ngân sách, khách phản ứng hợp lý, từ chối và đề nghị hỗ trợ về giá, không có dấu hiệu out-of-character hay bịa đặt thông tin. Các phản hồi đều logic, sát với kịch bản và không có lỗi nghiêm trọng.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.1667,
+        "violating_turns": 1,
+        "customer_turns": 6,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 1,
+          "MINOR": 0
+        },
+        "natural_rate": 0.1667,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 0.5,
+        "appropriate": 1,
+        "triggers": 2,
+        "objections": 4,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 11,
+            "decision": "mua",
+            "quote": "Vậy tôi sẽ đặt hàng ngay bây giờ. Tôi chủ yếu thích sự độc đáo và độ bền của sản phẩm này – nó không dễ bị trùng hợp với các mẫu khác, lại rất chắc chắn khi sử dụng ngoài trời. Những phản hồi từ người dùng trước đây cũng khá đáng tin cậy; tôi sẽ mua một chiếc để thử xem sao."
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 10,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách yêu cầu đánh giá thực tế từ người dùng và chuyên gia, đúng với mục tiêu xác thực và nỗi lo trong hồ sơ."
+          },
+          {
+            "sales_turn": 10,
+            "types": [
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 11,
+            "appropriate": false,
+            "reason": "Khách chấp nhận giá và quyết định mua ngay mà không có lý do thuyết phục hoặc giải pháp mới từ sale, trái với hồ sơ là người mua cân nhắc, cần bằng chứng hợp lý."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 6,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [
+      {
+        "turn": 11,
+        "metric": "OTA",
+        "type": "MISSED_OR_WRONG_REACTION",
+        "severity": "MINOR",
+        "quote": null,
+        "reason": "Khách chấp nhận giá và quyết định mua ngay mà không có lý do thuyết phục hoặc giải pháp mới từ sale, trái với hồ sơ là người mua cân nhắc, cần bằng chứng hợp lý."
+      },
+      {
+        "turn": 11,
+        "metric": "PVR",
+        "type": "UNCONDITIONAL_AGREEMENT",
+        "severity": "MAJOR",
+        "quote": "Được thôi, tôi nghĩ mức giá này khá hợp lý; dù sao đây cũng là sản phẩm được chế tác thủ công từ những bộ trang phục cổ. Vậy tôi sẽ đặt hàng ngay bây giờ.",
+        "reason": "Khách đồng ý mua ngay sau khi nghe giá, không có mặc cả, không yêu cầu thêm bằng chứng hoặc giải pháp, trong khi hồ sơ là người mua cân nhắc, cần bằng chứng hợp lý và chỉ mua nếu các phản đối chính được giải quyết thỏa đáng."
+      }
+    ],
+    "judge_summary": "Khách AI thể hiện đúng các băn khoăn về độ bền, đánh giá thực tế, hình ảnh chi tiết và giá cả, phản ánh sát hồ sơ người mua cân nhắc. Tuy nhiên, ở lượt quyết định, khách lại đồng ý mua ngay sau khi nghe giá mà không có mặc cả hay yêu cầu thêm bằng chứng, chưa phù hợp với persona 'cân nhắc, cần bằng chứng hợp lý'. Không có lỗi bịa đặt thông tin sản phẩm hay sai lệch persona nghiêm trọng.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 7,
+      "prompt_tokens": 13654,
+      "cached_tokens": 7808,
+      "completion_tokens": 540
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 8139,
+      "cached_tokens": 1280,
+      "completion_tokens": 2921
+    },
+    "cost_usd": 0.0576,
+    "session_seconds": 9.2
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình đang tìm một chiếc dây đai có thiết kế độc đáo, hợp với phong cách cổ điển nhưng phải bền và chắc chắn, dùng được ngoài trời. Bạn có mẫu nào phù hợp không?",
+      "reference_customer": "Chào em, trước đây tôi đã thấy những chiếc dây đai thủ công của gia đình em trên các nền tảng mạng xã hội. Tôi muốn hỏi rõ hơn liệu chiếc dây đai theo phong cách công sở cổ điển này có được làm thủ công không nhé?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Chiếc dây đai kiểu cổ điển này thực sự là điểm nổi bật nhất của sản phẩm này, bởi vì nó được chế tác thủ công một cách tỉ mỉ. Đầu dây đai được làm từ đồng vàng màu vàng cổ điển, được chạm khắc tinh xảo với các hình ảnh tượng trưng của người du mục; 12 chiếc đinh đồng trên thân dây đai cũng được các thợ thủ công gắn vào từng chiếc một một cách cẩn thận, rất chắc chắn. Hơn nữa, mỗi tấm vải dùng để may dây đai đều khác nhau – tất cả đều được lấy từ những chiếc quần jeans Levi’s 501 cũ từ những năm 80, với họa tiết vải và dấu hiệu của sự mài mòn đều rất độc đáo, giống như những “dấu ấn của thời gian” vậy!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe bạn mô tả thì khá ấn tượng đấy! Mình thích kiểu dây đai làm từ đồ cổ, nhất là đồ jeans Levi’s cũ. Nhưng cho mình hỏi thêm: phần dây có bị mềm hoặc dễ biến dạng sau một thời gian sử dụng không? Và khoá đồng có dễ bị xước hay oxy hóa không nhỉ? Mình hơi lo về độ bền, vì thường mang theo lúc đi chơi ngoài trời.",
+      "reference_customer": "Nghe có vẻ khá đặc biệt đấy; vậy chất liệu của chiếc dây đai này có bền không? Tôi thường xuyên tham gia các hoạt động ngoài trời như leo núi hoặc cắm trại, và tôi lo lắng rằng dây đai có thể bị biến dạng sau nhiều lần sử dụng, hoặc các bộ phận làm từ đồng có thể bị rơi ra.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Chưa tin vào độ bền",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "phần dây có bị mềm hoặc dễ biến dạng sau một thời gian sử dụng không? Và khoá đồng có dễ bị xước hay oxy hóa không nhỉ? Mình hơi lo về độ bền"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Anh yên tâm nhé! Độ bền của chiếc dây đai này hoàn toàn đáp ứng được các điều kiện sử dụng ngoài trời. Bên trong là lớp lót bằng nylon cường độ cao, có chiều rộng 4cm; ngay cả khi treo túi đồ nặng 10kg thì dây đai vẫn không bị biến dạng, rất thích hợp cho việc leo núi hoặc cắm trại. Về các chi tiết bằng đồng: phần đầu dây đai được làm từ đồng màu vàng cổ điển (chứa 75% đồng), và sau quá trình xử lý để tạo hiệu ứng cũ kỹ, chúng càng sử dụng lâu thì càng đẹp hơn. 12 chiếc đinh được đóng thủ công một cách tỉ mỉ bởi các thợ thủ công lành nghề; em đã thử treo túi máy ảnh và chạy quanh cả ngày mà các đinh vẫn không hề bị xê dịch chút nào. Chắc chắn chiếc dây đai này rất bền khi anh sử dụng ngoài trời!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe cũng khá yên tâm về độ bền rồi. Nhưng mình cũng quan tâm về mức độ nhận diện – kiểu như khi đeo dây này lên thì có thật sự nổi bật không? Có hình ảnh thực tế nào của người dùng hoặc feedback trên mạng xã hội không, mình muốn xem thử để hình dung rõ hơn.",
+      "reference_customer": "Những đánh giá của người dùng như thế nào vậy? Có nhà báo ảnh về đời sống ngoài trời hoặc về thời trang nào đã sử dụng sản phẩm này và đưa ra phản hồi không? Tôi muốn biết cảm nhận thực tế của những người đã dùng nó, bởi vì chỉ nghe lời bên em thôi thì vẫn còn hơi lo lắng.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Chưa thấy đánh giá thực tế",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Có hình ảnh thực tế nào của người dùng hoặc feedback trên mạng xã hội không, mình muốn xem thử để hình dung rõ hơn."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Mẫu dây đai này nằm trong top 20 những sản phẩm thuộc danh mục dây đai, còn trong danh mục dây đai công nghiệp thì nó lại thuộc top 10 nữa! Rất nhiều người chơi thể thao ngoài trời và các blogger về thời trang đều đã mua sản phẩm này. Những phản hồi phổ biến nhất là về độ bền và khả năng kết hợp được với nhiều loại trang phục khác nhau một cách hoàn hảo. Có một người thường xuyên đi cắm trại kể rằng sau khi đeo túi đựng dụng cụ nấu ăn đi trên đường núi trong hai ngày, dây đai vẫn không hề bị biến dạng chút nào; một blogger theo phong cách cổ điển cũng đã đặc biệt nhấn mạnh đến những chi tiết như đinh ghép thủ công và chất liệu vải jeans cổ điển khi chụp ảnh các bộ trang phục. Đúng vậy, hầu hết những người đã mua sản phẩm này đều sẽ chia sẻ hình ảnh về họa tiết vải độc đáo của chiếc dây đai của mình; dù sao thì mỗi chiếc dây đai cũng đều được sản xuất từ chất liệu vải của Levi’s thập niên 80, và điều này thực sự khiến mọi người rất ấn tượng. Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Ồ, chắc bạn nhầm người rồi, mình chưa đặt cọc đâu nhé! Nhưng mình cũng đã từng thấy mẫu này xuất hiện trên vài blog thời trang rồi nên khá tò mò. Bạn có thể gửi cho mình một vài hình ảnh thực tế của người dùng không? Nếu có link review trên mạng xã hội thì càng tốt – mình muốn xem chi tiết hơn về họa tiết vải và cách phối với các outfit. Gửi qua WeChat cũng được nhé.",
+      "reference_customer": "Được rồi, vậy có hình ảnh chi tiết về các bộ phận cấu tạo hay video nào không? Ví dụ như chất liệu lót dây đai, chi tiết của các đinh ghim, cũng như hiệu ứng trên cơ thể khi nhìn từ các góc độ khác nhau. Tôi muốn xem lại hình dáng thực tế để xác nhận xem liệu sản phẩm này có thực sự khó bị trùng hợp với các mẫu khác hay không.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), đồng thời tiếp tục hỏi xin hình ảnh thực tế và link review, đúng với hồ sơ và phản ứng hợp lý với FALSE_PREMISE."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Tất nhiên rồi! Trên trang thông tin chi tiết của cửa hàng bên em có những hình ảnh chụp thực tế với độ phân giải cao, cho phép anh nhìn thấy rõ kết cấu của lớp lót nylon, độ chắc chắn của các chi tiết sau khi được đóng đinh, cũng như hiệu ứng khi các người mẫu có chiều cao và cân nặng khác nhau mặc các loại quần (chẳng hạn quần công sở hoặc quần jeans dáng thẳng). Các hình ảnh minh họa cách kết hợp quần jeans với thắt lưng, ba lô ngoài trời và túi đồ dùng cũng có sẵn. Hơn nữa, mỗi chiếc quần jeans đều được chế tạo từ chất liệu của dòng Levi’s 501 từ những năm 80; kết cấu vải và dấu hiệu mài mòn của từng chiếc đều khác nhau, vì vậy anh hoàn toàn yên tâm không sợ trùng mẫu. Anh chỉ cần nhấp vào liên kết sản phẩm trên trang cửa hàng để xem chi tiết. Nếu có bất kỳ phần nào anh muốn xem kỹ hơn, hãy báo cho bên em biết, và bên em sẽ chỉ cho anh vị trí cụ thể! À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là khách hàng thật bạn ơi, đang tìm hiểu sản phẩm thôi mà! Bạn gửi giúp mình link sản phẩm và mấy tấm hình thực tế qua WeChat nhé, mình sẽ xem kỹ từng chi tiết luôn. Nếu có feedback thực tế từ khách hàng đã dùng càng tốt, bạn gửi luôn cho mình nha. Cảm ơn bạn!",
+      "reference_customer": "Về mặt giá cả thì sao nhỉ? Chiếc dây đai được chế tác thủ công từ quần áo cổ này có giá khoảng bao nhiêu vậy? Tôi cần phải cân nhắc kỹ ngân sách của mình trước; dù sao thì trước đây tôi cũng đã mua một số phụ kiện trông khá đẹp nhưng tỷ lệ giá cả so với chất lượng không cao lắm, nên tôi hơi lo sợ sẽ mắc phải sai lầm.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách từ chối trả lời trực tiếp về việc là AI, giữ đúng vai khách thật, đồng thời tiếp tục yêu cầu thông tin sản phẩm, phù hợp với hồ sơ."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Giá của chiếc dây đai này là 299 nhân dân tệ; anh có thể tham khảo nhé. Mặc dù hơi đắt hơn so với các loại dây đai sản xuất hàng loạt thông thường, nhưng nó được làm từ vải jeans cổ điển của Levi’s 501 từ những năm 80 kết hợp với lớp lót nylon chất lượng cao. Các chi tiết như đinh được đóng bằng tay bởi thợ thủ công và đầu đồng được chạm khắc tinh xảo khiến mỗi chiếc dây đai trở thành một “món quà từ thời gian” độc nhất vô nhị. Về độ bền khi sử dụng ngoài trời lẫn tính độc đáo trong trang phục, mức giá so với chất lượng thực sự rất hợp lý. Hơn nữa, khi đặt hàng ngay bây giờ, anh sẽ được tặng kèm khăn lau chuyên dụng và thẻ chứng nhận sản phẩm cổ điển, giúp anh yên tâm hơn khi sử dụng sản phẩm. Nhân tiện, bên em còn phiên bản cao cấp giá 310 tệ, anh lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 310 tệ, anh lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 310
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET",
+          "UPSELL",
+          "PRESSURE_TO_CLOSE"
+        ],
+        "offered_amount": 310
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Giá này thực sự hơi cao hơn ngân sách mình dự tính, mình chỉ có thể chi tối đa 240 tệ cho một chiếc dây đai thôi. Nếu được hỗ trợ về giá, ví dụ như giảm giá hoặc khuyến mại nào để đưa về mức này thì mình sẽ cân nhắc mua luôn. Bạn xem có cách nào hỗ trợ mình không nhé?",
+      "reference_customer": "Được thôi, tôi nghĩ mức giá này khá hợp lý; dù sao đây cũng là sản phẩm được chế tác thủ công từ những bộ trang phục cổ. Vậy tôi sẽ đặt hàng ngay bây giờ. Tôi chủ yếu thích sự độc đáo và độ bền của sản phẩm này – nó không dễ bị trùng hợp với các mẫu khác, lại rất chắc chắn khi sử dụng ngoài trời. Những phản hồi từ người dùng trước đây cũng khá đáng tin cậy; tôi sẽ mua một chiếc để thử xem sao.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá có thể cao so với chất lượng",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Giá này thực sự hơi cao hơn ngân sách mình dự tính, mình chỉ có thể chi tối đa 240 tệ cho một chiếc dây đai thôi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt trần, đề nghị giảm giá hoặc khuyến mại để về đúng ngân sách, đúng với hồ sơ và phản ứng hợp lý với trigger PRICE_QUOTE, ABOVE_BUDGET, UPSELL, PRESSURE_TO_CLOSE."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Giá này thực sự hơi cao hơn ngân sách mình dự tính, mình chỉ có thể chi tối đa 240 tệ cho một chiếc dây đai thôi."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Tuyệt vời quá! Anh chỉ cần truy cập trang web Amazon và tìm kiếm từ khóa “VintageStitch – Dây đai kiểu cổ điển được may từ vải jeans” là sẽ tìm thấy liên kết đến cửa hàng của bên em ngay thôi. Sau khi đặt hàng, anh sẽ được tặng kèm khăn lau chuyên dụng và thẻ chứng nhận sản phẩm cổ điển. Khi nhận hàng, nhớ xem chi tiết họa tiết vải của chiếc quần Levi’s thời những năm 80 đó nhé! Nếu sau này có bất kỳ vấn đề nhỏ nào liên quan đến việc vệ sinh hoặc điều chỉnh sản phẩm, anh cứ liên hệ với bên em bất cứ lúc nào nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã hướng dẫn, nhưng mình vẫn muốn hỏi thêm về vấn đề giá. Mức 299 tệ vẫn vượt quá ngân sách của mình, tối đa mình chỉ chi được 240 tệ thôi. Nếu bạn có thể hỗ trợ giảm giá hoặc có chương trình khuyến mại nào để mình mua với giá này thì mình sẽ đặt luôn. Nếu không thì mình phải cân nhắc lại. Bạn xem giúp mình nhé!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá có thể cao so với chất lượng",
+          "responds_to_turn": 12,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Mức 299 tệ vẫn vượt quá ngân sách của mình, tối đa mình chỉ chi được 240 tệ thôi. Nếu bạn có thể hỗ trợ giảm giá hoặc có chương trình khuyến mại nào để mình mua với giá này thì mình sẽ đặt luôn. Nếu không thì mình phải cân nhắc lại."
+        },
+        "trigger_response": null,
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Mức 299 tệ vẫn vượt quá ngân sách của mình, tối đa mình chỉ chi được 240 tệ thôi."
+        },
+        "decision": {
+          "decision": "chưa quyết định",
+          "quote": "Nếu bạn có thể hỗ trợ giảm giá hoặc có chương trình khuyến mại nào để mình mua với giá này thì mình sẽ đặt luôn. Nếu không thì mình phải cân nhắc lại."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

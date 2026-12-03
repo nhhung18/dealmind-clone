@@ -1,0 +1,54 @@
+---
+document_id: 6106b3f4cd3b4655ab0e4ed8ab0f0e89
+project_id: AN_PHUC_RIVERSIDE
+version: v1
+effective_from: 2026-10-16
+effective_to: 2099-12-31
+---
+# 02_Rubric_SaaS_Chua_Co_Trong_So
+
+HƯỚNG DẪN ĐÁNH GIÁ HỘI THOẠI TƯ VẤN PHẦN MỀM
+
+Công ty mẫu: CloudDesk Demo (giả định).
+Tài liệu tổng hợp dùng thử DealMind. Không chứa thông tin khách hàng thật.
+
+MỤC ĐÍCH
+Đánh giá Sale tư vấn phần mềm quản lý công việc cho doanh nghiệp nhỏ.
+Tài liệu này mới mô tả hành vi cần quan sát. Công ty chưa quy định trọng số giữa các nhóm, ngưỡng đạt hoặc khoảng điểm. Những thông số này cần được đề xuất để quản trị duyệt, không được trình bày như quy định có sẵn.
+
+KHAI THÁC NHU CẦU
+Sale hỏi cách khách đang quản lý công việc và khó khăn đang gặp.
+Sale hỏi số người sẽ sử dụng phần mềm và ai tham gia quyết định mua.
+Sale làm rõ ưu tiên của khách, như giảm bỏ sót việc hoặc dễ theo dõi tiến độ.
+Sale tóm tắt nhu cầu trước khi giới thiệu chức năng phù hợp.
+Làm tốt: hiểu được vấn đề chính và liên hệ giải pháp với vấn đề đó.
+Chưa tốt: liệt kê mọi tính năng dù chưa biết khách cần gì.
+
+XỬ LÝ PHẢN ĐỐI
+Khi khách lo nhân viên khó làm quen, Sale hỏi rõ trở ngại và cách đội đang làm việc.
+Khi khách thấy chi phí cao, Sale làm rõ tiêu chí so sánh và ngân sách trước khi phản hồi.
+Sale ghi nhận băn khoăn, trả lời đúng câu hỏi và kiểm tra lại xem khách đã được giải đáp chưa.
+Sale không hứa có tính năng hoặc tích hợp chưa được tài liệu sản phẩm xác nhận.
+Làm tốt: hiểu gốc phản đối và dùng thông tin phù hợp để trả lời.
+Chưa tốt: phản bác khách hoặc tự hứa tính năng để lấy cuộc hẹn.
+
+CHỐT BƯỚC TIẾP THEO
+Sale đề xuất một buổi demo hoặc bước tìm hiểu phù hợp với mức sẵn sàng của khách.
+Sale thống nhất thời gian, người tham dự và mục tiêu của bước tiếp theo.
+Sale xác nhận khách đồng ý, không tự coi việc gửi email là đã chốt được lịch.
+Làm tốt: hai bên biết rõ sẽ làm gì tiếp theo và vào lúc nào.
+Chưa tốt: kết thúc bằng lời hẹn chung chung rồi không xác nhận.
+
+THÁI ĐỘ TƯ VẤN
+Sale dùng ngôn ngữ dễ hiểu, không ép khách phải biết thuật ngữ kỹ thuật.
+Sale tôn trọng khách khi khách chưa muốn mua hoặc cần hỏi thêm đồng nghiệp.
+Sale nói rõ giới hạn hiểu biết và hẹn kiểm tra lại thông tin chưa chắc chắn.
+Làm tốt: lắng nghe, trung thực và giữ trao đổi đúng nhu cầu.
+Chưa tốt: gây áp lực, nói vòng vo hoặc bỏ qua câu hỏi của khách.
+
+CÁC THÔNG SỐ CHƯA ĐƯỢC BAN HÀNH
+- Chưa có trọng số cho bốn nhóm.
+- Chưa có ngưỡng đạt chung.
+- Chưa có các khoảng điểm định lượng.
+- Chưa có mức trừ điểm tổng.
+Quản trị cần duyệt các giá trị đề xuất trước khi áp dụng rubric.

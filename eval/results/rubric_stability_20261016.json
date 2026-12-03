@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-10-16T14:34:01.400714+00:00",
+  "synthetic_input_only": true,
+  "rubric_saved_or_activated": false,
+  "import_verified": true,
+  "grading_verified": true,
+  "native_total": 10.0,
+  "total_scale": 10,
+  "quotes_verified": true,
+  "confidence": "high",
+  "verification": {
+    "backend_tests_passed": 246,
+    "frontend_tests_passed": 224,
+    "typecheck": "passed",
+    "production_build": "passed; 57/57 pages",
+    "ruff": "passed",
+    "alembic_check": "No new upgrade operations detected",
+    "browser_admin_form": "Chrome: add custom criterion, total 10/pass 8, binary 0/1, required-field validation, cancel preserves active v3/60",
+    "real_employee_calibration": false,
+    "concurrent_load_tested": false,
+    "independent_antigravity_review": false
+  },
+  "axes": [
+    {
+      "axis_key": "listening",
+      "score": 5
+    },
+    {
+      "axis_key": "compliance",
+      "score": 1
+    }
+  ]
+}

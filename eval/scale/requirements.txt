@@ -1,0 +1,3 @@
+# Chỉ cho eval/scale/analyze_scale.py — không thuộc dependency chạy app (requirements.txt gốc).
+pandas>=2.2
+matplotlib>=3.9

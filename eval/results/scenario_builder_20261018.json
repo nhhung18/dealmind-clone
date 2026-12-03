@@ -1,0 +1,152 @@
+{
+  "date": "2026-10-18",
+  "baseline_commit": "9b35365a32d8931856811923b916dc87b3bfebc7",
+  "environment": "local checkout; real OpenAI requests; no deployment",
+  "model": "gpt-4.1-mini",
+  "source_job_id": "4125fda8-db2a-4dd4-b31d-74cb1df85e6a",
+  "source": "Read-only copy of the original 18 approved claims; short case uses first three claims",
+  "measurement_scope": "Tree build only, excluding document extraction, browser/network and publish",
+  "results": [
+    {
+      "claims": 3,
+      "seconds": 4.812,
+      "nodes": 24,
+      "edges": 46,
+      "passed": true,
+      "blockers": 0,
+      "notes": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "kind": "lời thoại",
+          "intents": [
+            "gia_cao",
+            "kha_nang_chi_tra",
+            "thoi_diem",
+            "phap_ly"
+          ],
+          "received": 4,
+          "error_code": null
+        },
+        {
+          "attempt": 0,
+          "kind": "lời thoại",
+          "intents": [
+            "san_pham_vi_tri",
+            "canh_tranh",
+            "can_hoi_y_kien",
+            "khong_tin_moi_gioi"
+          ],
+          "received": 4,
+          "error_code": null
+        }
+      ],
+      "usage": {
+        "prompt": 888,
+        "completion": 460
+      },
+      "artifact_sha256": "da9a2d6aa49ab0bc8c544e7432838bb24a5424ef7cb2ff0f627d0887f6fd8c18",
+      "intent_scope": [
+        "gia_cao",
+        "kha_nang_chi_tra",
+        "thoi_diem",
+        "phap_ly",
+        "san_pham_vi_tri",
+        "canh_tranh",
+        "can_hoi_y_kien",
+        "khong_tin_moi_gioi"
+      ]
+    },
+    {
+      "claims": 18,
+      "seconds": 3.922,
+      "nodes": 26,
+      "edges": 51,
+      "passed": true,
+      "blockers": 0,
+      "notes": [],
+      "attempts": [
+        {
+          "attempt": 0,
+          "kind": "lời thoại",
+          "intents": [
+            "gia_cao",
+            "kha_nang_chi_tra",
+            "thoi_diem",
+            "phap_ly"
+          ],
+          "received": 4,
+          "error_code": null
+        },
+        {
+          "attempt": 0,
+          "kind": "lời thoại",
+          "intents": [
+            "tien_do_ban_giao",
+            "san_pham_vi_tri",
+            "canh_tranh",
+            "can_hoi_y_kien"
+          ],
+          "received": 3,
+          "error_code": null
+        },
+        {
+          "attempt": 0,
+          "kind": "lời thoại",
+          "intents": [
+            "khong_tin_moi_gioi"
+          ],
+          "received": 1,
+          "error_code": null
+        },
+        {
+          "attempt": 1,
+          "kind": "lời thoại",
+          "intents": [
+            "san_pham_vi_tri"
+          ],
+          "received": 1,
+          "error_code": null
+        }
+      ],
+      "usage": {
+        "prompt": 1562,
+        "completion": 666
+      },
+      "artifact_sha256": "5a3c48c7c9d9dc978e2b41a0f434f360074ec88051e96cfd12b08da19733757c",
+      "intent_scope": [
+        "gia_cao",
+        "kha_nang_chi_tra",
+        "thoi_diem",
+        "phap_ly",
+        "tien_do_ban_giao",
+        "san_pham_vi_tri",
+        "canh_tranh",
+        "can_hoi_y_kien",
+        "khong_tin_moi_gioi"
+      ]
+    }
+  ],
+  "attempts_format_note": "Live measurements preceded metadata-only conversion to per-round attempts; entries here are the original per-batch trace",
+  "production_changes": [],
+  "limitations": [
+    "Two live samples do not establish a universal latency or success guarantee",
+    "Generated trees remain drafts until lead approval/publication",
+    "Trainee runtime traversal verified locally; no new production trainee session"
+  ],
+  "verification": {
+    "focused_backend": "50 passed after adding scoped client and strict output schema regression coverage",
+    "frontend": "19 passed",
+    "typecheck": "passed",
+    "ruff": "passed",
+    "diff_check": "passed",
+    "full_backend": "1027 passed, 2 third-party VAD warnings in 234.60s"
+  },
+  "source_fingerprints": {
+    "src/scenario/tree_builder.py": "265e2bf47d9640b81e8510cbe4bf2feb5b0ca45bce26a5349a686aa4185d5b86",
+    "src/scenario/generator.py": "b5112c043e3ee0ebbbdad69ae795cec9d8ca562b31403b1f4812ca2d8c3dc49f",
+    "src/scenario/llm_client.py": "068e647997672820a1d3dfc78a3c5bc2c25921d672ac8ab77a43859cc93873dd",
+    "src/scenario/metrics.py": "c64514d4026f0932eb34025f64f3e98b278eee01d013f432a9e80f456a8713b4",
+    "src/scenario/schema.py": "4c79652496b7a03a84b7ff249cc5a2b0ec93ac092b7eaf4255f9de2895a7fc08"
+  }
+}

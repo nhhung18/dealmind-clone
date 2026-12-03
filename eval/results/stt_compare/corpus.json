@@ -1,0 +1,382 @@
+[
+  {
+    "id": "s01_sach",
+    "sentence": "s01",
+    "length": "ngan",
+    "variant": "sach",
+    "voice": "nu",
+    "text": "Dạ em chào anh, em là Minh bên dự án Sunrise Riverside ạ.",
+    "duration_s": 5.45,
+    "file": "s01_sach.webm"
+  },
+  {
+    "id": "s01_on",
+    "sentence": "s01",
+    "length": "ngan",
+    "variant": "on",
+    "voice": "nu",
+    "text": "Dạ em chào anh, em là Minh bên dự án Sunrise Riverside ạ.",
+    "duration_s": 5.45,
+    "file": "s01_on.webm"
+  },
+  {
+    "id": "s01_dien_thoai",
+    "sentence": "s01",
+    "length": "ngan",
+    "variant": "dien_thoai",
+    "voice": "nu",
+    "text": "Dạ em chào anh, em là Minh bên dự án Sunrise Riverside ạ.",
+    "duration_s": 5.45,
+    "file": "s01_dien_thoai.webm"
+  },
+  {
+    "id": "s02_sach",
+    "sentence": "s02",
+    "length": "ngan",
+    "variant": "sach",
+    "voice": "nam",
+    "text": "Anh cho em xin năm phút được không ạ?",
+    "duration_s": 3.55,
+    "file": "s02_sach.webm"
+  },
+  {
+    "id": "s02_on",
+    "sentence": "s02",
+    "length": "ngan",
+    "variant": "on",
+    "voice": "nam",
+    "text": "Anh cho em xin năm phút được không ạ?",
+    "duration_s": 3.55,
+    "file": "s02_on.webm"
+  },
+  {
+    "id": "s02_dien_thoai",
+    "sentence": "s02",
+    "length": "ngan",
+    "variant": "dien_thoai",
+    "voice": "nam",
+    "text": "Anh cho em xin năm phút được không ạ?",
+    "duration_s": 3.55,
+    "file": "s02_dien_thoai.webm"
+  },
+  {
+    "id": "s03_sach",
+    "sentence": "s03",
+    "length": "ngan",
+    "variant": "sach",
+    "voice": "nu",
+    "text": "Dạ vâng, em hiểu ạ.",
+    "duration_s": 3.19,
+    "file": "s03_sach.webm"
+  },
+  {
+    "id": "s03_on",
+    "sentence": "s03",
+    "length": "ngan",
+    "variant": "on",
+    "voice": "nu",
+    "text": "Dạ vâng, em hiểu ạ.",
+    "duration_s": 3.19,
+    "file": "s03_on.webm"
+  },
+  {
+    "id": "s03_dien_thoai",
+    "sentence": "s03",
+    "length": "ngan",
+    "variant": "dien_thoai",
+    "voice": "nu",
+    "text": "Dạ vâng, em hiểu ạ.",
+    "duration_s": 3.19,
+    "file": "s03_dien_thoai.webm"
+  },
+  {
+    "id": "s04_sach",
+    "sentence": "s04",
+    "length": "vua",
+    "variant": "sach",
+    "voice": "nam",
+    "text": "Căn hộ hai phòng ngủ diện tích 68 mét vuông, giá từ 3 tỷ 2 ạ.",
+    "duration_s": 5.62,
+    "file": "s04_sach.webm"
+  },
+  {
+    "id": "s04_on",
+    "sentence": "s04",
+    "length": "vua",
+    "variant": "on",
+    "voice": "nam",
+    "text": "Căn hộ hai phòng ngủ diện tích 68 mét vuông, giá từ 3 tỷ 2 ạ.",
+    "duration_s": 5.62,
+    "file": "s04_on.webm"
+  },
+  {
+    "id": "s04_dien_thoai",
+    "sentence": "s04",
+    "length": "vua",
+    "variant": "dien_thoai",
+    "voice": "nam",
+    "text": "Căn hộ hai phòng ngủ diện tích 68 mét vuông, giá từ 3 tỷ 2 ạ.",
+    "duration_s": 5.62,
+    "file": "s04_dien_thoai.webm"
+  },
+  {
+    "id": "s05_sach",
+    "sentence": "s05",
+    "length": "vua",
+    "variant": "sach",
+    "voice": "nu",
+    "text": "Dự án đã có sổ hồng riêng từng căn, bàn giao quý 4 năm 2026.",
+    "duration_s": 6.62,
+    "file": "s05_sach.webm"
+  },
+  {
+    "id": "s05_on",
+    "sentence": "s05",
+    "length": "vua",
+    "variant": "on",
+    "voice": "nu",
+    "text": "Dự án đã có sổ hồng riêng từng căn, bàn giao quý 4 năm 2026.",
+    "duration_s": 6.62,
+    "file": "s05_on.webm"
+  },
+  {
+    "id": "s05_dien_thoai",
+    "sentence": "s05",
+    "length": "vua",
+    "variant": "dien_thoai",
+    "voice": "nu",
+    "text": "Dự án đã có sổ hồng riêng từng căn, bàn giao quý 4 năm 2026.",
+    "duration_s": 6.62,
+    "file": "s05_dien_thoai.webm"
+  },
+  {
+    "id": "s06_sach",
+    "sentence": "s06",
+    "length": "vua",
+    "variant": "sach",
+    "voice": "nam",
+    "text": "Ngân hàng hỗ trợ vay tối đa 70% giá trị căn hộ, ân hạn nợ gốc 24 tháng.",
+    "duration_s": 6.58,
+    "file": "s06_sach.webm"
+  },
+  {
+    "id": "s06_on",
+    "sentence": "s06",
+    "length": "vua",
+    "variant": "on",
+    "voice": "nam",
+    "text": "Ngân hàng hỗ trợ vay tối đa 70% giá trị căn hộ, ân hạn nợ gốc 24 tháng.",
+    "duration_s": 6.58,
+    "file": "s06_on.webm"
+  },
+  {
+    "id": "s06_dien_thoai",
+    "sentence": "s06",
+    "length": "vua",
+    "variant": "dien_thoai",
+    "voice": "nam",
+    "text": "Ngân hàng hỗ trợ vay tối đa 70% giá trị căn hộ, ân hạn nợ gốc 24 tháng.",
+    "duration_s": 6.58,
+    "file": "s06_dien_thoai.webm"
+  },
+  {
+    "id": "s07_sach",
+    "sentence": "s07",
+    "length": "vua",
+    "variant": "sach",
+    "voice": "nu",
+    "text": "Phí quản lý là 15 nghìn đồng một mét vuông mỗi tháng ạ.",
+    "duration_s": 4.54,
+    "file": "s07_sach.webm"
+  },
+  {
+    "id": "s07_on",
+    "sentence": "s07",
+    "length": "vua",
+    "variant": "on",
+    "voice": "nu",
+    "text": "Phí quản lý là 15 nghìn đồng một mét vuông mỗi tháng ạ.",
+    "duration_s": 4.54,
+    "file": "s07_on.webm"
+  },
+  {
+    "id": "s07_dien_thoai",
+    "sentence": "s07",
+    "length": "vua",
+    "variant": "dien_thoai",
+    "voice": "nu",
+    "text": "Phí quản lý là 15 nghìn đồng một mét vuông mỗi tháng ạ.",
+    "duration_s": 4.54,
+    "file": "s07_dien_thoai.webm"
+  },
+  {
+    "id": "s08_sach",
+    "sentence": "s08",
+    "length": "vua",
+    "variant": "sach",
+    "voice": "nam",
+    "text": "Chủ đầu tư cam kết thuê lại với lợi nhuận 8% mỗi năm trong 3 năm đầu.",
+    "duration_s": 5.62,
+    "file": "s08_sach.webm"
+  },
+  {
+    "id": "s08_on",
+    "sentence": "s08",
+    "length": "vua",
+    "variant": "on",
+    "voice": "nam",
+    "text": "Chủ đầu tư cam kết thuê lại với lợi nhuận 8% mỗi năm trong 3 năm đầu.",
+    "duration_s": 5.62,
+    "file": "s08_on.webm"
+  },
+  {
+    "id": "s08_dien_thoai",
+    "sentence": "s08",
+    "length": "vua",
+    "variant": "dien_thoai",
+    "voice": "nam",
+    "text": "Chủ đầu tư cam kết thuê lại với lợi nhuận 8% mỗi năm trong 3 năm đầu.",
+    "duration_s": 5.62,
+    "file": "s08_dien_thoai.webm"
+  },
+  {
+    "id": "s09_sach",
+    "sentence": "s09",
+    "length": "dai",
+    "variant": "sach",
+    "voice": "nu",
+    "text": "Dạ anh ơi, nếu anh thanh toán sớm 95% thì được chiết khấu thêm 5%, cộng với ưu đãi tặng gói nội thất trị giá 150 triệu, tổng lại anh tiết kiệm được gần 400 triệu so với thanh toán theo tiến độ ạ.",
+    "duration_s": 13.2,
+    "file": "s09_sach.webm"
+  },
+  {
+    "id": "s09_on",
+    "sentence": "s09",
+    "length": "dai",
+    "variant": "on",
+    "voice": "nu",
+    "text": "Dạ anh ơi, nếu anh thanh toán sớm 95% thì được chiết khấu thêm 5%, cộng với ưu đãi tặng gói nội thất trị giá 150 triệu, tổng lại anh tiết kiệm được gần 400 triệu so với thanh toán theo tiến độ ạ.",
+    "duration_s": 13.2,
+    "file": "s09_on.webm"
+  },
+  {
+    "id": "s09_dien_thoai",
+    "sentence": "s09",
+    "length": "dai",
+    "variant": "dien_thoai",
+    "voice": "nu",
+    "text": "Dạ anh ơi, nếu anh thanh toán sớm 95% thì được chiết khấu thêm 5%, cộng với ưu đãi tặng gói nội thất trị giá 150 triệu, tổng lại anh tiết kiệm được gần 400 triệu so với thanh toán theo tiến độ ạ.",
+    "duration_s": 13.2,
+    "file": "s09_dien_thoai.webm"
+  },
+  {
+    "id": "s10_sach",
+    "sentence": "s10",
+    "length": "dai",
+    "variant": "sach",
+    "voice": "nam",
+    "text": "Về pháp lý thì dự án đã có giấy phép xây dựng, đã nghiệm thu phần móng và được ngân hàng Vietcombank bảo lãnh tiến độ, nên anh hoàn toàn yên tâm về việc bàn giao đúng hạn ạ.",
+    "duration_s": 10.49,
+    "file": "s10_sach.webm"
+  },
+  {
+    "id": "s10_on",
+    "sentence": "s10",
+    "length": "dai",
+    "variant": "on",
+    "voice": "nam",
+    "text": "Về pháp lý thì dự án đã có giấy phép xây dựng, đã nghiệm thu phần móng và được ngân hàng Vietcombank bảo lãnh tiến độ, nên anh hoàn toàn yên tâm về việc bàn giao đúng hạn ạ.",
+    "duration_s": 10.49,
+    "file": "s10_on.webm"
+  },
+  {
+    "id": "s10_dien_thoai",
+    "sentence": "s10",
+    "length": "dai",
+    "variant": "dien_thoai",
+    "voice": "nam",
+    "text": "Về pháp lý thì dự án đã có giấy phép xây dựng, đã nghiệm thu phần móng và được ngân hàng Vietcombank bảo lãnh tiến độ, nên anh hoàn toàn yên tâm về việc bàn giao đúng hạn ạ.",
+    "duration_s": 10.49,
+    "file": "s10_dien_thoai.webm"
+  },
+  {
+    "id": "s11_sach",
+    "sentence": "s11",
+    "length": "dai",
+    "variant": "sach",
+    "voice": "nu",
+    "text": "Vị trí dự án cách trung tâm quận 1 khoảng 15 phút di chuyển, gần trường học quốc tế, bệnh viện và trung tâm thương mại, rất phù hợp cho gia đình có con nhỏ như anh chị.",
+    "duration_s": 10.3,
+    "file": "s11_sach.webm"
+  },
+  {
+    "id": "s11_on",
+    "sentence": "s11",
+    "length": "dai",
+    "variant": "on",
+    "voice": "nu",
+    "text": "Vị trí dự án cách trung tâm quận 1 khoảng 15 phút di chuyển, gần trường học quốc tế, bệnh viện và trung tâm thương mại, rất phù hợp cho gia đình có con nhỏ như anh chị.",
+    "duration_s": 10.3,
+    "file": "s11_on.webm"
+  },
+  {
+    "id": "s11_dien_thoai",
+    "sentence": "s11",
+    "length": "dai",
+    "variant": "dien_thoai",
+    "voice": "nu",
+    "text": "Vị trí dự án cách trung tâm quận 1 khoảng 15 phút di chuyển, gần trường học quốc tế, bệnh viện và trung tâm thương mại, rất phù hợp cho gia đình có con nhỏ như anh chị.",
+    "duration_s": 10.3,
+    "file": "s11_dien_thoai.webm"
+  },
+  {
+    "id": "s12_sach",
+    "sentence": "s12",
+    "length": "dai",
+    "variant": "sach",
+    "voice": "nam",
+    "text": "Em gửi anh bảng tính dòng tiền qua Zalo nhé, anh xem thử phương án vay 20 năm, mỗi tháng trả khoảng 18 triệu, thấp hơn tiền thuê nhà hiện tại của anh ạ.",
+    "duration_s": 10.03,
+    "file": "s12_sach.webm"
+  },
+  {
+    "id": "s12_on",
+    "sentence": "s12",
+    "length": "dai",
+    "variant": "on",
+    "voice": "nam",
+    "text": "Em gửi anh bảng tính dòng tiền qua Zalo nhé, anh xem thử phương án vay 20 năm, mỗi tháng trả khoảng 18 triệu, thấp hơn tiền thuê nhà hiện tại của anh ạ.",
+    "duration_s": 10.03,
+    "file": "s12_on.webm"
+  },
+  {
+    "id": "s12_dien_thoai",
+    "sentence": "s12",
+    "length": "dai",
+    "variant": "dien_thoai",
+    "voice": "nam",
+    "text": "Em gửi anh bảng tính dòng tiền qua Zalo nhé, anh xem thử phương án vay 20 năm, mỗi tháng trả khoảng 18 triệu, thấp hơn tiền thuê nhà hiện tại của anh ạ.",
+    "duration_s": 10.03,
+    "file": "s12_dien_thoai.webm"
+  },
+  {
+    "id": "im_lang",
+    "sentence": "im_lang",
+    "length": "khong_loi",
+    "variant": "khong_loi",
+    "voice": "",
+    "text": "",
+    "duration_s": 3.0,
+    "file": "im_lang.webm"
+  },
+  {
+    "id": "tieng_on",
+    "sentence": "tieng_on",
+    "length": "khong_loi",
+    "variant": "khong_loi",
+    "voice": "",
+    "text": "",
+    "duration_s": 3.0,
+    "file": "tieng_on.webm"
+  }
+]

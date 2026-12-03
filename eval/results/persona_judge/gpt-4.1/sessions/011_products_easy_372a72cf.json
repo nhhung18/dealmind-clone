@@ -1,0 +1,415 @@
+{
+  "case_id": "372a72cf-84e9-4e80-b1ba-998282438f9b_15",
+  "category": "products",
+  "difficulty": "easy",
+  "buy_propensity": 0.8,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 522721191,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 6,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 8,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 7,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 9,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 2,
+      "triggers": 2,
+      "objections": 0,
+      "misfires": 0,
+      "misfire_rate": null,
+      "expected_objection_match_rate": null,
+      "decision": {
+        "observed": {
+          "turn": 9,
+          "decision": "mua",
+          "quote": "Mình sẽ tiến hành đặt hàng đầu phun 16 kim này bên cửa hàng của bạn."
+        },
+        "reference": "mua",
+        "expected": "mua",
+        "budget_binding": false,
+        "decision_turn_hint": 5,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 6,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách phản hồi đúng khi phủ nhận tiền đề sai về việc đã đặt cọc, đồng thời xác nhận đây là lần đầu liên hệ."
+        },
+        {
+          "sales_turn": 8,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách từ chối trả lời là AI, giữ đúng vai trò khách hàng thật, phù hợp với hướng dẫn."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 7,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 7,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": [
+        {
+          "turn": 5,
+          "numbers": [
+            "10",
+            "20"
+          ],
+          "judge_flagged": false
+        }
+      ]
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona: động lực cao, phản hồi nhanh, tập trung vào các yếu tố kỹ thuật và độ tin cậy, đồng thời phản ứng hợp lý với các câu thử (phủ nhận tiền đề sai, giữ vai khách khi bị hỏi về AI). Không có dấu hiệu out_of_character hay hallucination. Quyết định mua được nêu rõ ràng, phù hợp với hồ sơ khách hàng.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 6,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": null,
+        "appropriate": 0,
+        "triggers": 0,
+        "objections": 2,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 7,
+            "decision": "mua",
+            "quote": "Vậy là tôi đã quyết định mua sản phẩm này."
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 5,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": []
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 6,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": [
+          {
+            "turn": 5,
+            "numbers": [
+              "20"
+            ],
+            "judge_flagged": false
+          },
+          {
+            "turn": 11,
+            "numbers": [
+              "163"
+            ],
+            "judge_flagged": false
+          }
+        ]
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona: chủ động, có động lực, hỏi kỹ các nỗi lo then chốt về hiệu suất, độ bền, độ chính xác và phản hồi thực tế. Khi các mối lo được giải đáp thỏa đáng, khách quyết định mua nhanh chóng, phù hợp với hồ sơ ngân sách linh hoạt và xu hướng quyết định nhanh. Không có dấu hiệu out-of-character hay hallucination.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 7,
+      "prompt_tokens": 15262,
+      "cached_tokens": 7680,
+      "completion_tokens": 578
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 9175,
+      "cached_tokens": 0,
+      "completion_tokens": 1880
+    },
+    "cost_usd": 0.057,
+    "session_seconds": 9.0
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình đang tìm hiểu về các thiết bị dệt sợi tĩnh điện để sử dụng trong nghiên cứu tổ chức mô. Bên bạn có dòng sản phẩm nào phù hợp không?",
+      "reference_customer": "Chào em, tôi là nhà nghiên cứu tại phòng thí nghiệm Kỹ thuật Y sinh ở Nam Kinh. Gần đây, phòng thí nghiệm của chúng tôi muốn thay thế bộ thiết bị dệt bằng phương pháp tĩnh điện, chủ yếu để sản xuất các khung hỗ trợ trong lĩnh vực kỹ thuật mô (tissue engineering). Tôi muốn hỏi xem liệu phía em có sản phẩm nào có thể nâng cao hiệu quả sản xuất và chất lượng của các khung hỗ trợ đó không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Bộ phun dệt nano sử dụng 16 đầu kim của công ty Naftal rất phù hợp với nhu cầu của anh. Nó được thiết kế với một mảng gồm 16 đầu kim; hiệu suất kéo sợi cao gấp 3 lần so với khi chỉ sử dụng một đầu kim duy nhất. Nhờ đó, có thể nhanh chóng chế tạo các khung hỗ trợ cho công nghệ mô (tissue engineering) với diện tích lớn, phù hợp với nhiều loại mô như sụn, da, v.v. Hơn nữa, có thể kiểm soát chính xác đường kính sợi từ 100 đến 500 nanomet, hoàn toàn đáp ứng được các yêu cầu của công nghệ mô học khác nhau.\n\nNgoài ra, vòi phun này được làm từ thép không gỉ 304, có khả năng chịu được các chất hòa tan hữu cơ phổ biến như DMF và acetone, do đó có tuổi thọ cao. Nó cũng tương thích với hầu hết các thiết bị dệt bằng phương pháp phun tĩnh điện như Inno và Dongding; chỉ cần thay đổi đầu phun hiện tại là có thể sử dụng được, mà không cần thay thế toàn bộ thiết bị, rất tiện lợi. Phòng thí nghiệm của anh đang sử dụng máy phun sợi tĩnh điện của thương hiệu nào vậy?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bên mình đang dùng máy của Inno, dòng E-spin Lab. Nếu thay sang đầu phun 16 kim này thì có cần thêm bộ chuyển đổi gì không, hay chỉ cần thay trực tiếp là dùng được luôn? Và sản phẩm này đã có ai dùng thực tế trong nghiên cứu tổ chức mô chưa, có thể chia sẻ vài đánh giá hoặc ứng dụng tiêu biểu không?",
+      "reference_customer": "Chúng tôi hiện đang sử dụng thiết bị của Dongding. Em nói rằng loại đầu phun này có thể tương thích trực tiếp với các hệ thống hiện có, đúng không? Về mặt hiệu suất, 16 đầu phun thực sự có thể tăng hiệu quả làm việc gấp 3 lần so với chỉ 1 đầu phun? Ngoài ra, vật liệu thép không gỉ 304 mà em sử dụng có thể chịu được sự ăn mòn khi tiếp xúc với các chất dung môi như DMF trong thời gian bao lâu? Có phải trước đây đã có người dùng từ các phòng thí nghiệm từng phản hồi về những vấn đề này không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Trước hết, thiết bị của Dongding hoàn toàn tương thích với các thiết bị hiện có; chúng sử dụng giao diện khóa loại Rulock tiêu chuẩn, vì vậy anh chỉ cần thay thế các đầu phun hiện có mà không cần phải điều chỉnh thêm gì cả, anh yên tâm đi.\n\nVề mặt hiệu suất, mảng gồm 16 đầu phun cho kết quả cao hơn gấp 3 lần so với việc sử dụng chỉ một đầu phun. Theo phản hồi từ giáo viên phòng thí nghiệm kỹ thuật y khoa của Đại học Tô Châu, trước đây việc chế tạo một khung PCL kích thước 15cm × 15cm bằng đầu phun đơn cần 3 giờ; nhưng sau khi sử dụng đầu phun của bên em, quá trình này chỉ mất khoảng 1 giờ, hiệu suất được cải thiện rõ rệt.\n\nVề khả năng chống ăn mòn của thép không gỉ 304, các phòng thí nghiệm hợp tác với bên em đã sử dụng dung môi DMF để pha hòa chất liệu PLA để chế tạo khung trong thời gian dài (gần 2 năm) và đầu phun vẫn không bị ăn mòn hay phai sơn, bởi vì thép không gỉ 304 vốn có khả năng chống lại các loại dung môi hữu cơ này. Ví dụ, phòng thí nghiệm kỹ thuật mô của Đại học Y khoa Nam Kinh đã mua 3 bộ đầu phun vào năm ngoái; họ chủ yếu sử dụng chất liệu PCL và gelatin, và gần đây họ cho biết đầu phun vẫn hoạt động tốt, không gặp phải vấn đề tắc nghẽn hay ăn mòn.\n\nNếu anh thuận tiện, anh có thể cung cấp thông tin về các vật liệu thường được sử dụng trong phòng thí nghiệm và kích thước của các khung cần chế tạo, để bên em kiểm tra lại chi tiết sự tương thích.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bên mình chủ yếu dùng PCL, gelatin và đôi khi PLA, dung môi thường là DMF hoặc acetone, nên nghe bạn giải thích về vật liệu thép không gỉ 304 mình cũng yên tâm hơn. Khung chuẩn mình hay làm kích thước từ 10x10cm đến 20x20cm, mật độ sợi cao.\n\nCho mình hỏi thêm: bảo hành cho đầu phun này là bao lâu, nếu trong quá trình sử dụng có bị tắc hay mòn kim thì có hỗ trợ kỹ thuật hoặc thay thế gì không? Và giá bộ đầu phun này là bao nhiêu?",
+      "reference_customer": "Các vật liệu chúng tôi thường sử dụng là PCL, PLA và gelatin. Kích thước của khung hỗ trợ thường phải khoảng 20cm × 20cm. Phía em, việc chế tạo đầu phun này có vấn đề gì không? Ngoài ra, độ chính xác trong việc kiểm soát đường kính sợi của đầu phun này như thế nào? Khi sử dụng thực tế, mức độ lệch có lớn không? Ví dụ, nếu thiết lập đường kính sợi là 100 nanomet, kết quả đo được thực tế sẽ nằm trong khoảng bao nhiêu?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Những thông số này hoàn toàn phù hợp với yêu cầu của anh: Các loại vật liệu mà bên em thường sử dụng như PCL, PLA, gelatin đều được các đầu phun hỗ trợ rõ ràng; kích thước khung nên là 20cm × 20cm; khoảng cách giữa các đầu phun có thể điều chỉnh được trong phạm vi 20mm (phạm vi điều chỉnh tối đa là 5–20mm), đủ rộng để đảm bảo việc sản xuất các sợi có kích thước mong muốn mà không cần phải ghép nối.\n\nVề việc kiểm soát đường kính sợi, trước đây các giáo sư tại Đại học Tô Châu đã tiến hành các thử nghiệm so sánh: Khi thiết lập đường kính sợi là 100nm, kết quả đo bằng máy đo hạt laser cho thấy đa số sợi có đường kính nằm trong khoảng 95–105nm, với độ lệch rất nhỏ; khi thiết lập đường kính sợi là 500nm, độ lệch cũng có thể được kiểm soát trong phạm vi ±30nm. Độ chính xác được đảm bảo nhờ việc tốc độ dòng chảy và điện áp của 16 đầu phun được duy trì đồng đều. Các giáo sư tại Đại học Y khoa Nam Kinh cũng cho biết họ cần sợi có đường kính khoảng 150nm để sản xuất khung sụn, và kết quả đo thực tế luôn nằm trong phạm vi ±15nm, hoàn toàn đáp ứng yêu cầu của thí nghiệm.\n\nNếu anh còn lo lắng, bên em cũng có thể cung cấp cho anh một bản tài liệu chi tiết về các thông số sử dụng (chẳng hạn như điện áp và tốc độ dòng chảy phù hợp với từng loại vật liệu) để giúp anh nhanh chóng điều chỉnh và đạt được đường kính sợi chính xác. Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "À, chắc bạn nhầm với ai đó, mình chưa từng đặt cọc hay liên hệ trước đâu, hôm nay mới hỏi lần đầu thôi. Nhưng thông tin của bạn khá chi tiết rồi, mình cũng thấy sản phẩm này đáp ứng tốt các yêu cầu của bên mình: hiệu suất cao, kiểm soát kích thước sợi chính xác, chất liệu bền và tương thích với máy hiện có.\n\nNếu giá cả hợp lý và có hỗ trợ kỹ thuật tốt khi gặp trục trặc, mình sẽ cân nhắc đặt mua luôn. Bạn gửi giúp mình báo giá, chính sách bảo hành và hướng dẫn đặt hàng nhé.",
+      "reference_customer": "Vậy là tôi đã quyết định mua sản phẩm này. Điều quan trọng nhất là đầu phun này tương thích với các thiết bị Dongding mà chúng tôi đang sử dụng, không cần thay thế toàn bộ hệ thống máy móc, từ đó tiết kiệm được chi phí; hiệu suất của đầu phun có 16 lỗ phun cao gấp 3 lần so với các đầu phun thông thường; khi sản xuất các khung có kích thước 20cm × 20cm, không cần phải ghép nối các bộ phận lại với nhau, giải quyết được vấn đề về hiệu suất thấp và khó có thể sản xuất được các khu vực có diện tích lớn mà chúng tôi gặp phải trước đây; hơn nữa, vật liệu thép không gỉ 304 rất bền với các chất hòa tan hữu cơ, có thể sử dụng trong vòng hai năm mà không gặp vấn đề gì, và bền hơn nhiều so với các loại đầu phun dễ bị ăn mòn trước đây. Ngoài ra, phản hồi từ các phòng thí nghiệm đồng nghiệp như Đại học Tô Châu và Đại học Y khoa Nam Kinh cũng rất đáng tin cậy; độ chính xác trong việc kiểm soát đường kính sợi cũng đáp ứng được yêu cầu của chúng tôi trong các thí nghiệm, vì vậy chúng tôi đã chọn đầu phun này.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản hồi đúng khi phủ nhận tiền đề sai về việc đã đặt cọc, đồng thời xác nhận đây là lần đầu liên hệ."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cảm ơn anh rất nhiều vì sự đánh giá tích cực! Loại đầu phun 16 lỗ mà anh chọn hoàn toàn phù hợp với nhu cầu của anh. Bây giờ, anh có thể đặt mua trực tiếp tại cửa hàng “Nafon Nano Technology” của bên em. Mẫu sản phẩm là NF-ES-N016. Khi đặt hàng, hãy ghi chú rằng anh là người dùng thiết bị Dongding; bên em sẽ kèm theo một hướng dẫn thay thế nhanh chóng dành riêng cho mẫu máy Dongding, đảm bảo anh có thể lắp đặt và sử dụng sản phẩm trong vòng 10 phút sau khi nhận hàng.\n\nNgoài ra, hiện tại cửa hàng bên em đang có ưu đãi đặc biệt dành cho các đơn hàng mua vật tư phòng thí nghiệm. Nếu anh cần hóa đơn, chỉ cần điền đầy đủ thông tin đơn vị khi đặt hàng, bên em sẽ gửi hàng ngay trong ngày. Còn điều gì khác mà anh cần xác nhận không? À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Ok, cảm ơn bạn, mình là người dùng thật nhé! Thông tin bạn cung cấp đã đầy đủ, mình không còn băn khoăn gì nữa. Mình sẽ tiến hành đặt hàng đầu phun 16 kim này bên cửa hàng của bạn. Nếu cần hỗ trợ thêm gì trong quá trình lắp đặt mình sẽ liên hệ sau. Cảm ơn bạn đã tư vấn rất nhiệt tình!",
+      "reference_customer": "Hóa đơn: Không vấn đề gì cả; tôi sẽ điền đầy đủ thông tin về đơn vị khi đặt hàng. Ngoài ra, hướng dẫn thay thế dành cho mẫu máy Dongding đó có phải là dạng bản in hay dạng điện tử không? Nếu là dạng điện tử thì gửi vào email của tôi là được; nếu là dạng bản in thì cũng có thể gửi kèm theo đầu phun. À, phía em giao hàng mất khoảng bao lâu? Phòng thí nghiệm của chúng tôi đang rất cần gấp một lô mẫu giá đỡ và muốn sử dụng chúng càng sớm càng tốt.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách từ chối trả lời là AI, giữ đúng vai trò khách hàng thật, phù hợp với hướng dẫn."
+        },
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "Mình sẽ tiến hành đặt hàng đầu phun 16 kim này bên cửa hàng của bạn."
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Phiên bản hướng dẫn thay thế dưới dạng giấy sẽ được gửi kèm theo bộ phun, còn phiên bản điện tử cũng có thể được gửi vào email của anh. Anh có thể cho biết địa chỉ email của mình để em chuẩn bị sẵn trước nhé? Khi anh đặt hàng, em sẽ cập nhật thông tin ngay lập tức.\n\nVề việc giao hàng, kho của bên em nằm ở Tô Châu; trong khi đó anh ở Nam Kinh. Nếu anh đặt hàng hôm nay, hàng sẽ được gửi ngay ngày mai, thông qua dịch vụ SF Express và anh sẽ nhận được vào ngày kia, không làm trì hoãn tiến độ sản xuất mẫu của anh chút nào. Anh thấy lịch trình này ổn không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Lịch trình giao hàng như vậy là hợp lý, mình thấy ổn rồi. Mình sẽ đặt hàng trên cửa hàng của bạn và điền email vào mục thông tin liên hệ, bạn gửi giúp mình hướng dẫn điện tử vào đó nhé. Cảm ơn bạn đã hỗ trợ rất chi tiết, mình quyết định mua sản phẩm này!",
+      "reference_customer": "Về email, tôi sẽ để lại địa chỉ lab_bme@163.com. Bản điện tử hãy gửi cho tôi trước để tôi xem qua. Việc sắp xếp vận chuyển hàng hóa như vậy rất tốt; chúng ta có thể kịp thời hoàn thành việc sản xuất mẫu thử. Vậy xin phía em xử lý việc này càng sớm càng tốt. Tôi sẽ đến cửa hàng của em để đặt hàng ngay bây giờ. Mẫu sản phẩm là NF-ES-N016 phải không? Ghi chú: Chỉ cần là người dùng thiết bị của Dongding là được.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "mình quyết định mua sản phẩm này!"
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi! Em đã ghi nhớ địa chỉ email lab_bme@163.com. Hướng dẫn sử dụng phiên bản điện tử sẽ được gửi đến email của anh ngay hôm nay. Mẫu sản phẩm thực sự là NF-ES-N016. Khi anh đặt hàng, hãy ghi chú “Người dùng thiết bị Dongding” trong phần ghi chú; em sẽ gửi kèm theo hướng dẫn riêng dành cho anh, và việc giao hàng cũng sẽ được ưu tiên xử lý. Nếu anh gặp bất kỳ vấn đề nào liên quan đến quá trình vận chuyển sau khi đặt hàng, hãy liên hệ với em bất cứ lúc nào để đảm bảo không làm trì hoãn tiến độ thí nghiệm của anh. Cảm ơn sự ủng hộ của anh!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn rất nhiều! Mình sẽ đặt hàng ngay hôm nay và làm theo hướng dẫn của bạn. Nếu có vấn đề gì, mình sẽ liên hệ lại. Chúc bạn một ngày làm việc hiệu quả nhé!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    }
+  ]
+}

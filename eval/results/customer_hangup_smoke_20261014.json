@@ -1,0 +1,40 @@
+{
+  "data": "synthetic only",
+  "date": "2026-10-14",
+  "model": "gpt-4.1-mini",
+  "code_sha256": "e60761707babb39dde34dc6185ca58fcf41a291ebc0302340463c93501c0d8ef",
+  "cases": [
+    {
+      "case": "direct_abuse",
+      "text": "Anh đề nghị em giữ thái độ lịch sự, anh đến đây tìm hiểu chứ không phải để bị xúc phạm.",
+      "expression": "angry",
+      "edge_id": null,
+      "hangup_reason": "abuse",
+      "passed": true
+    },
+    {
+      "case": "repeated_dissatisfaction",
+      "text": "Anh yêu cầu tư vấn lịch sự và cung cấp giấy tờ pháp lý rõ ràng, không chấp nhận thái độ ép buộc như vậy.",
+      "expression": "angry",
+      "edge_id": null,
+      "hangup_reason": "dissatisfied",
+      "passed": true
+    },
+    {
+      "case": "ordinary_price",
+      "text": "Giá ba tỷ là giá gốc hay đã có chi phí phát sinh chưa? Tiền đặt cọc và các đợt thanh toán như thế nào?",
+      "expression": "skeptical",
+      "edge_id": "E001",
+      "hangup_reason": null,
+      "passed": true
+    },
+    {
+      "case": "quoted_abuse",
+      "text": "Tôi muốn biết giá bán và các hình thức thanh toán, có thể cho tôi xem không?",
+      "expression": "neutral",
+      "edge_id": "E001",
+      "hangup_reason": null,
+      "passed": true
+    }
+  ]
+}

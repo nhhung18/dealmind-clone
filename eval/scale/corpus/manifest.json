@@ -1,0 +1,65 @@
+[
+ {
+  "file": "w01000.md",
+  "target_words": 1000,
+  "words": 1036,
+  "chars": 4701,
+  "real_words": 1036,
+  "synthetic_words": 0,
+  "synthetic_share": 0.0
+ },
+ {
+  "file": "w02500.md",
+  "target_words": 2500,
+  "words": 2688,
+  "chars": 12247,
+  "real_words": 2688,
+  "synthetic_words": 0,
+  "synthetic_share": 0.0
+ },
+ {
+  "file": "w05000.md",
+  "target_words": 5000,
+  "words": 5036,
+  "chars": 22913,
+  "real_words": 3139,
+  "synthetic_words": 1897,
+  "synthetic_share": 0.377
+ },
+ {
+  "file": "w10000.md",
+  "target_words": 10000,
+  "words": 10091,
+  "chars": 45977,
+  "real_words": 3139,
+  "synthetic_words": 6952,
+  "synthetic_share": 0.689
+ },
+ {
+  "file": "w20000.md",
+  "target_words": 20000,
+  "words": 20190,
+  "chars": 91736,
+  "real_words": 3139,
+  "synthetic_words": 17051,
+  "synthetic_share": 0.845
+ },
+ {
+  "file": "w35000.md",
+  "target_words": 35000,
+  "words": 35012,
+  "chars": 159141,
+  "real_words": 3139,
+  "synthetic_words": 31873,
+  "synthetic_share": 0.91
+ },
+ {
+  "file": "w50000.md",
+  "target_words": 50000,
+  "words": 50197,
+  "chars": 228149,
+  "real_words": 3139,
+  "synthetic_words": 47058,
+  "synthetic_share": 0.937
+ }
+]

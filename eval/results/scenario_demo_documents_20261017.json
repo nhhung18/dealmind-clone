@@ -1,0 +1,72 @@
+{
+  "date": "2026-10-17",
+  "environment": "production",
+  "tenant_id": "DEMO",
+  "inspection_mode": "read-only SQL, source reads and existing usage events; no AI requests",
+  "documents": {
+    "total": 16,
+    "ready": 15,
+    "error": 1,
+    "ready_sources_readable_and_current_embedding_model_chunks_present": true,
+    "replacement_characters_in_readable_text": 0,
+    "findings": [
+      {
+        "document_id": "DOC_MIRA_PL_SCAN",
+        "project_id": "THE_MIRA",
+        "status": "error",
+        "text_chars": 0,
+        "chunks": 0,
+        "reason": "Scan has no recognized text; requires a text layer or OCR",
+        "used_in_latest_failed_build": false
+      },
+      {
+        "project_id": "AN_PHUC_RIVERSIDE",
+        "finding": "Two software engineer CV documents share the same title and text length but have different content hashes; unrelated to project sales content",
+        "used_in_latest_failed_build": false
+      },
+      {
+        "document_id": "DOC_CSBH_2026_01",
+        "effective_to": "2026-06-30",
+        "finding": "Historical sales policy is expired; current builds inspected use version 2.0",
+        "used_in_latest_failed_build": false
+      }
+    ]
+  },
+  "latest_failed_user_job_at_inspection": {
+    "id": "4125fda8-db2a-4dd4-b31d-74cb1df85e6a",
+    "title": "Kịch bản AUTOMP",
+    "created_at_utc": "2026-10-17T15:12:14.192546Z",
+    "status": "failed",
+    "stored_error_code": "HTTPException",
+    "underlying_error_code": "APITimeoutError",
+    "documents": ["DOC_BH_2026_02", "DOC_CSBH_2026_02"],
+    "document_count": 2,
+    "sources_match_current_document_content": true,
+    "sources_match_manifest_sha256": true,
+    "claim_count": 18,
+    "duplicate_claim_ids": 0,
+    "invalid_source_spans": 0,
+    "generation": { "status": "success", "latency_ms": 49121, "output_tokens": 6490 },
+    "repair": { "status": "error", "error_code": "APITimeoutError", "latency_ms": 181402 },
+    "workflow_latency_ms": 230645
+  },
+  "ui_verification": {
+    "environment": "local",
+    "typecheck": "passed",
+    "scenario_tests_passed": 18,
+    "chrome": {
+      "spinner_animation": "spin",
+      "canvas_filter": "blur(2px)",
+      "canvas_inert_while_building": true,
+      "aria_busy_while_building": true,
+      "horizontal_overflow": false,
+      "failure_removes_overlay_and_unlocks_canvas": true
+    },
+    "used_synthetic_local_job_only": true,
+    "synthetic_job_removed": true,
+    "ai_called": false,
+    "deployed": false
+  },
+  "production_changes": false,
+  "remaining_issue": "Repair timeout still fails the whole build; this change adds loading UI and documents the cause, without changing backend generation"
+}

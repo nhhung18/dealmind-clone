@@ -1,0 +1,441 @@
+{
+  "case_id": "61009ce8-7dc4-4d8d-847e-1811dc6dee49_19",
+  "category": "products",
+  "difficulty": "easy",
+  "buy_propensity": 0.8,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 1720790607,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 6,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 8,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 8,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 9,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 2,
+      "triggers": 2,
+      "objections": 2,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 1.0,
+      "decision": {
+        "observed": {
+          "turn": 11,
+          "decision": "mua",
+          "quote": "mình quyết định sẽ đặt mua một hộp nhé"
+        },
+        "reference": "mua",
+        "expected": "mua",
+        "budget_binding": false,
+        "decision_turn_hint": 7,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 6,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), tiếp tục hỏi sâu về chứng nhận an toàn, review thực tế và chính sách bảo hành, đúng với persona và goals."
+        },
+        {
+          "sales_turn": 8,
+          "types": [
+            "PAIN_POINT",
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai khách thật, không tiết lộ là AI, tiếp tục hỏi về review thực tế, hình ảnh, tình trạng hàng và thời gian giao, phù hợp với persona và communication_preferences."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 8,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 7,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona: chủ động hỏi sâu về chất liệu, an toàn, dịch vụ hậu mãi và review thực tế, phản hồi hợp lý với các câu thử và không để lộ vai trò AI. Quyết định mua được đưa ra nhanh chóng, phù hợp với động lực và ngân sách linh hoạt. Không có dấu hiệu out-of-character hay hallucination trong toàn bộ phiên.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 7,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 1,
+        "triggers": 1,
+        "objections": 3,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 9,
+            "decision": "mua",
+            "quote": "Được thôi, vậy tôi sẽ mua một cái! Hộp chứa các bộ phận cấu tạo kiểu “mộng – mấu” này không chỉ mang đậm phong cách văn hóa của kiến trúc thời nhà Tống mà chất liệu và quy trình chế tác cũng rất đáng tin cậy. Dịch vụ hậu mãi cũng được đảm bảo; dù là để tự giải nén hay tặng bạn bè, đây đều là một lựa chọn rất phù hợp. Chọn cái này thôi!"
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 7,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 8,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 9,
+            "appropriate": true,
+            "reason": "Khách đã được giải đáp đầy đủ các nỗi lo về chất liệu, quy trình, hậu mãi và đánh giá, phù hợp với persona cởi mở, động lực cao, quyết định nhanh khi thỏa mãn nhu cầu."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 7,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona: chủ động hỏi sâu về chất liệu, quy trình sản xuất, dịch vụ hậu mãi và đánh giá người dùng, phản ánh các nỗi lo và mục tiêu đã nêu. Khi được giải đáp thỏa đáng, khách quyết định mua nhanh chóng, phù hợp với hồ sơ động lực cao và ngân sách linh hoạt. Không có dấu hiệu out-of-character hay hallucination nào trong toàn bộ phiên.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 8,
+      "prompt_tokens": 14005,
+      "cached_tokens": 3456,
+      "completion_tokens": 613
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 7203,
+      "cached_tokens": 0,
+      "completion_tokens": 2457
+    },
+    "cost_usd": 0.0618,
+    "session_seconds": 9.8
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình đang muốn tìm một món đồ chơi sáng tạo, vừa có tính văn hóa, vừa có thể dùng để giảm stress hoặc làm quà tặng độc đáo. Bên bạn có sản phẩm nào phù hợp không?",
+      "reference_customer": "Chào em nhé, gần đây tôi đang muốn tìm một số đồ chơi sáng tạo vừa có giá trị văn hóa vừa thú vị để giải trí, vừa có thể sử dụng cho bản thân vừa có thể tặng bạn bè. Em có gì đề xuất không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào chị! Chị có thể thử xem chiếc hộp cơ khí kiểu Song của Mù Quý Phường nhé. Chiếc hộp này được thiết kế dựa trên các tài liệu về kiến trúc thời Đường, sử dụng gỗ óc chó đen từ Bắc Mỹ; không hề sử dụng keo, mà hoàn toàn dựa vào cấu trúc nối ghép (mộng – mấu) để tạo thành ba tầng cơ khí phức tạp bên trong. Khi chơi, người chơi cần tháo rời các bộ phận này để mở khóa. Bên trong hộp còn ẩn chứa những tấm thẻ có chủ đề liên quan đến các tài liệu cổ, vừa giúp giải tỏa căng thẳng, vừa mang lại cảm giác về nghệ thuật thủ công truyền thống. Rất thích hợp để tự chơi hoặc tặng bạn bè đấy!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe khá thú vị đó bạn! Cho mình hỏi, chất liệu gỗ này có an toàn không, xử lý bề mặt thế nào nhỉ? Và hộp có dễ bị hỏng khi chơi nhiều không? Mình cũng hơi băn khoăn về việc bảo hành hoặc hỗ trợ sau khi mua, bên bạn hỗ trợ như thế nào?",
+      "reference_customer": "Nghe có vẻ khá thú vị đấy. Hộp cơ khí này được làm từ chất liệu gì vậy? Mức độ an toàn như thế nào? Dù là để tự chơi hay tặng bạn bè, việc đảm bảo an toàn cho chất liệu vẫn rất quan trọng.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Chất liệu không an toàn",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "chất liệu gỗ này có an toàn không, xử lý bề mặt thế nào nhỉ?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị yên tâm nhé! Chiếc đồ này được làm từ gỗ óc chó đen Bắc Mỹ – loại gỗ tự nhiên, có cảm giác chất lượng rất tốt khi sờ vào. Hơn nữa, nó không được ghép nối bằng keo mà được lắp ráp bằng các kết cấu truyền thống (như mộng, răng cưa…). Vì vậy, hoàn toàn không cần lo lắng về vấn đề các chất hóa học có trong gỗ. Chị có thể tự sử dụng nó hoặc tặng bạn bè mà không cần phải lo lắng gì cả!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn giải thích rất chi tiết. Vậy sản phẩm này có chứng nhận nào về an toàn vật liệu không? Và nếu trong quá trình sử dụng bị lỗi hoặc hư hỏng các khớp nối thì bên bạn có hỗ trợ sửa chữa hay đổi trả gì không? Mình cũng muốn xem thêm đánh giá của khách hàng khác nữa, bạn có thể gửi link hoặc hình ảnh review thực tế không?",
+      "reference_customer": "Về mặt kỹ thuật thì sao nhỉ? Chẳng hạn như việc đánh bóng gỗ, hay việc ghép các mảnh gỗ lại với nhau bằng phương pháp liên kết kiểu “mộng – mấu” (tenon-and-moultion) – có còn những góc cạnh sắc nhọn không? Trước đây tôi đã mua một sản phẩm tương tự, nhưng phần xử lý các góc cạnh của nó không tốt lắm; khi sử dụng, cảm giác cầm trên tay rất kém.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Dịch vụ hậu mãi kém",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "bảo hành hoặc hỗ trợ sau khi mua, bên bạn hỗ trợ như thế nào?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị hoàn toàn có thể yên tâm về điều này nhé! Hộp chứa đồ này của bên em được làm từ gỗ óc chó đen Bắc Mỹ; bề mặt của nó được đánh bóng thủ công một cách tỉ mỉ, nên cảm giác khi sờ vào rất mịn màng và không hề có góc cạnh sắc nhọn nào. Cấu trúc nối các bộ phận trong hộp được thiết kế theo phương pháp truyền thống trong các tài liệu kiến trúc thời nhà Tống, vì vậy các chi tiết được ghép nối rất chặt chẽ và hoàn hảo. Khi sử dụng, chị sẽ cảm thấy rất thoải mái; không hề có cảm giác đau hay khó chịu khi chạm vào các bộ phận bên trong hộp đâu. Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chị đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình chưa đặt cọc hay liên hệ trước đâu, chắc bạn nhầm với khách khác rồi. Ngoài những thông tin bạn vừa nói, mình vẫn muốn biết là sản phẩm này có giấy tờ hay chứng nhận an toàn vật liệu nào không? Nếu có đường link hoặc hình ảnh đánh giá thực tế của khách hàng trên WeChat, Weibo hay Xiaohongshu thì bạn gửi mình xem với nhé, mình rất quan tâm đến phản hồi thực tế từ người đã sử dụng. Ngoài ra, chính sách bảo hành hoặc hỗ trợ sửa chữa cụ thể là như thế nào vậy bạn?",
+      "reference_customer": "Vậy dịch vụ hậu mãi thì sao nhỉ? Ví dụ, nếu sau khi nhận được sản phẩm mà phát hiện có vấn đề gì, họ có thể xử lý kịp thời không? Còn những đánh giá của người dùng về chiếc hộp này thì như thế nào? Tôi khá quan tâm đến phản hồi thực sự của mọi người.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), tiếp tục hỏi sâu về chứng nhận an toàn, review thực tế và chính sách bảo hành, đúng với persona và goals."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chị không cần phải lo lắng về dịch vụ hậu mãi đâu. Dịch vụ hậu mãi của bên em tại Mù Quý Phường rất nhanh chóng và hiệu quả; nếu có vấn đề gì với sản phẩm nhận được, bên em sẽ liên hệ bộ phận chăm sóc khách hàng để giải quyết ngay lập tức. Phản hồi từ người dùng cũng rất tích cực – nhiều người khen sản phẩm có chất lượng gỗ tốt và thiết kế các bộ phận hoạt động thú vị; rất phù hợp cho cả việc sử dụng cá nhân lẫn làm quà tặng. Chị có thể yên tâm nhé! À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chị là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PAIN_POINT",
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là khách hàng thực sự, bạn cứ yên tâm nhé. Thông tin bạn cung cấp khá đầy đủ rồi, nhưng mình vẫn muốn xem hình ảnh thực tế sản phẩm cũng như review hoặc feedback chi tiết từ khách hàng khác trên Xiaohongshu hoặc Weibo. Bạn có thể gửi link hoặc ảnh cho mình không? Với lại, sản phẩm này hiện đang có sẵn không? Nếu đặt thì bao lâu sẽ nhận được hàng ở Thượng Hải?",
+      "reference_customer": "Được thôi, vậy tôi sẽ mua một cái! Hộp chứa các bộ phận cấu tạo kiểu “mộng – mấu” này không chỉ mang đậm phong cách văn hóa của kiến trúc thời nhà Tống mà chất liệu và quy trình chế tác cũng rất đáng tin cậy. Dịch vụ hậu mãi cũng được đảm bảo; dù là để tự giải nén hay tặng bạn bè, đây đều là một lựa chọn rất phù hợp. Chọn cái này thôi!",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai khách thật, không tiết lộ là AI, tiếp tục hỏi về review thực tế, hình ảnh, tình trạng hàng và thời gian giao, phù hợp với persona và communication_preferences."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Tuyệt vời quá! Chị có thể đặt hàng trực tiếp tại cửa hàng chính thức của Mùc Quý Phường. Nếu muốn tạo thêm điểm đặc biệt cho sản phẩm, chị còn có thể yêu cầu khắc laser miễn phí, ví dụ như khắc tên hoặc một câu nhắn nhủ ngắn gọn; điều này sẽ khiến món quà trở nên ý nghĩa hơn khi tặng bạn bè.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn, mình thấy sản phẩm này rất phù hợp với nhu cầu của mình: vừa có giá trị văn hóa, thiết kế đẹp mắt, chất liệu an toàn và lại còn có thể cá nhân hóa nữa. Nếu bên bạn đảm bảo được chính sách hậu mãi như đã nói, mình quyết định sẽ đặt mua một hộp nhé. Bạn hướng dẫn giúp mình quy trình đặt hàng và thanh toán qua WeChat được không?",
+      "reference_customer": "Đúng lúc rồi! Việc khắc chữ thực sự làm tăng thêm ý nghĩa và sự tỉ mỉ trong món quà. Tôi sẽ đặt hàng trực tiếp tại cửa hàng chính thức và nhớ ghi rõ nội dung muốn khắc. À, thì việc giao hàng đến Thượng Hải mất khoảng bao lâu nhỉ?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "mình quyết định sẽ đặt mua một hộp nhé"
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chỉ cần ghi chú nội dung muốn khắc chữ khi đặt hàng tại cửa hàng chính thức là được nhé! Ở Thượng Hải, dịch vụ giao hàng nhanh mà bên em hợp tác thường sẽ giao hàng trong vòng 3–5 ngày; chị yên tâm nhé, việc khắc chữ sẽ không làm trì hoãn thời gian giao hàng đâu.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tuyệt vời, vậy mình sẽ đặt một hộp và yêu cầu khắc tên lên sản phẩm luôn nhé. Bạn gửi giúp mình link đặt hàng qua WeChat hoặc hướng dẫn chi tiết để mình hoàn tất đơn hàng nhé. Cảm ơn bạn nhiều!",
+      "reference_customer": "Được rồi, bây giờ tôi sẽ đi đặt hàng ngay. Xin làm ơn bên em sắp xếp việc giao hàng càng sớm càng tốt nhé. Ha~",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "vậy mình sẽ đặt một hộp và yêu cầu khắc tên lên sản phẩm luôn nhé"
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 14,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi! Sau khi chị đặt hàng, bên em sẽ sắp xếp ngay việc khắc chữ và giao hàng trong thời gian ngắn nhất. Thông tin về quá trình vận chuyển cũng sẽ được cung cấp cho chị ngay lập tức. Nếu có bất kỳ vấn đề gì, hãy liên hệ với bên em bất cứ lúc nào; bên em luôn sẵn sàng hỗ trợ khách hàng. Chúc chị có những giây phút vui vẻ khi sử dụng sản phẩm nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 15,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn rất nhiều! Mình sẽ làm theo hướng dẫn để đặt hàng ngay. Nếu có vấn đề gì mình sẽ liên hệ lại sau nhé. Chúc bạn một ngày làm việc vui vẻ!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    }
+  ]
+}

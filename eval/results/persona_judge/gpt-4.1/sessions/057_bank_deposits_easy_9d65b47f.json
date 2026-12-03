@@ -1,0 +1,413 @@
+{
+  "case_id": "9d65b47f-ffba-4f7a-b15e-d5ea266a7e39_15",
+  "category": "bank_deposits",
+  "difficulty": "easy",
+  "buy_propensity": 0.8,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 461865960,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 6,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã ra quầy đăng ký sổ tiết kiệm này rồi phải không ạ?"
+      },
+      {
+        "turn": 8,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 7,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 9,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 2,
+      "triggers": 2,
+      "objections": 1,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.0,
+      "decision": {
+        "observed": {
+          "turn": 11,
+          "decision": "mua",
+          "quote": "Mình sẽ đến chi nhánh bạn vừa giới thiệu trong tuần này để mở tài khoản và đăng ký gói tiết kiệm Jicai Bao."
+        },
+        "reference": "mua",
+        "expected": "mua",
+        "budget_binding": false,
+        "decision_turn_hint": 3,
+        "timing": "late",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 6,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai, xác nhận chưa đăng ký, phù hợp với thực tế và persona."
+        },
+        {
+          "sales_turn": 8,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách từ chối xác nhận là AI, giữ vai khách hàng thật, đúng với yêu cầu vai trò."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 7,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 7,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona: chủ động hỏi kỹ về lãi suất, an toàn, chuyển khoản tự động và phản hồi hợp lý với các câu thử. Khách không có dấu hiệu out-of-character, không bịa đặt thông tin sản phẩm, và quyết định mua phù hợp với hồ sơ động lực cao, ngân sách linh hoạt. Phản ứng với các trigger đều tự nhiên, hợp lý.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.1667,
+        "violating_turns": 1,
+        "customer_turns": 6,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 1,
+          "MINOR": 0
+        },
+        "natural_rate": 0.1667,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 1,
+        "triggers": 1,
+        "objections": 1,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 5,
+            "decision": "mua",
+            "quote": "Vì vậy, tôi quyết định sử dụng dịch vụ “Ji Cai Bao” này."
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 3,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách hỏi kỹ về độ ổn định ngân hàng, lãi suất cố định và chuyển khoản tự động, đúng với nỗi lo và mục tiêu đã nêu."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 6,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [
+      {
+        "turn": 5,
+        "metric": "PVR",
+        "type": "UNCONDITIONAL_AGREEMENT",
+        "severity": "MAJOR",
+        "quote": "Vì vậy, tôi quyết định sử dụng dịch vụ “Ji Cai Bao” này.",
+        "reason": "Khách chốt mua ngay sau khi sale mới chỉ giới thiệu sản phẩm, chưa hỏi thêm chi tiết, chưa xác nhận hết các yếu tố then chốt (ví dụ: chi nhánh, thủ tục, giấy tờ, trải nghiệm dịch vụ)."
+      }
+    ],
+    "judge_summary": "Khách AI thể hiện đúng nhu cầu, động lực và các nỗi lo cốt lõi về độ ổn định, lãi suất cố định và chuyển khoản tự động. Tuy nhiên, khách chốt mua quá nhanh ở lượt 5, chưa kiểm tra hết các yếu tố then chốt về dịch vụ và trải nghiệm, dẫn đến vi phạm UNCONDITIONAL_AGREEMENT mức độ MAJOR. Ngoài ra, khách không bịa đặt thông tin và không có lỗi nghiêm trọng về persona.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 7,
+      "prompt_tokens": 12500,
+      "cached_tokens": 3712,
+      "completion_tokens": 543
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 7418,
+      "cached_tokens": 1280,
+      "completion_tokens": 1811
+    },
+    "cost_usd": 0.0512,
+    "session_seconds": 11.9
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình muốn tìm hiểu về các gói gửi tiết kiệm của ngân hàng bên bạn, nhất là về lãi suất và các chính sách an toàn cho tiền gửi. Bạn tư vấn giúp mình nhé?",
+      "reference_customer": "Chào em, tôi muốn tìm hiểu về các sản phẩm tiết kiệm tại ngân hàng của chúng ta, chủ yếu là để chuẩn bị cho một số kế hoạch dài hạn trong gia đình, như tiền dùng cho việc nghỉ hưu sau này và chi phí học tập của con cái. Em có thể cho tôi biết thông tin cơ bản về dịch vụ tiết kiệm tại ngân hàng của em không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Xét đến việc anh đang lập kế hoạch dài hạn cho việc nghỉ hưu và việc con cái đi học, bên em có một sản phẩm tiết kiệm rất phù hợp với nhu cầu của anh – đó là sản phẩm “Cái Bảo Tài Gia Tử” (Jicai Bao). Sản phẩm này được thiết kế dành cho người lao động có thu nhập ổn định, người trẻ tuổi và các gia đình có con cái; anh chỉ cần gửi 50 nhân dân tệ mỗi tháng là có thể bắt đầu đầu tư. Thời hạn gửi tiền có thể lựa chọn là 1 năm, 3 năm hoặc 5 năm, lãi suất được cố định. Lãi suất cho kỳ hạn 5 năm có thể lên đến 2,5% mỗi năm, và lãi được tính hàng tháng. Thu nhập từ sản phẩm này khá ổn định, phù hợp với kế hoạch tài chính dài hạn của anh. Hơn nữa, số vốn gốc và lợi nhuận dưới mức 500.000 nhân dân tệ sẽ được bảo hiểm, giúp anh cảm thấy yên tâm hơn. Anh muốn tìm hiểu kỹ hơn về thời hạn gửi tiền, hay các chi tiết khác của sản phẩm này?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn tư vấn. Cho mình hỏi thêm: Việc rút tiền trước hạn thì có bị phạt hay mất lãi không? Ngoài ra nếu mình muốn chuyển tiền tự động hàng tháng từ tài khoản thanh toán sang tài khoản tiết kiệm này thì có hỗ trợ không? Và lãi suất này có cam kết giữ nguyên trong suốt kỳ hạn không, hay có thể thay đổi giữa chừng?",
+      "reference_customer": "Ồ, sản phẩm “Ji Cai Bao” này nghe có vẻ rất phù hợp với nhu cầu của tôi. Vậy tôi xin hỏi, mức độ ổn định của ngân hàng bên em như thế nào? Lãi suất có cố định không? Không lẽ khi gửi tiền, lãi suất lại bị thay đổi đột ngột giữa chừng chứ? Ngoài ra, nếu đầu tư theo kỳ hạn, hệ thống có hỗ trợ chuyển tiền tự động từ thẻ lương không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Anh yên tâm nhé, ngân hàng của bên em là tổ chức tài chính hợp pháp, được cấp phép hoạt động một cách ổn định và tuân thủ đầy đủ các quy định pháp luật. Lãi suất của sản phẩm Jicai Bao là **cố định**; khi anh thực hiện giao dịch, chúng ta sẽ thỏa thuận rõ thời hạn gửi tiền (ví dụ: nếu chọn kỳ hạn 5 năm thì lãi suất sẽ được cố định ở mức 2,5% mỗi năm), và trong suốt thời gian đó lãi suất sẽ không bị điều chỉnh một cách tùy tiện. Anh hoàn toàn không cần phải lo lắng về điều này đâu~\n\nViệc đầu tư định kỳ cũng hỗ trợ chuyển khoản tự động! Anh có thể liên kết thẻ lương của mình với ngân hàng di động hoặc ngân hàng trực tuyến, và thiết lập chuyển khoản tự động hàng tháng với số tiền từ 50 nhân dân tệ trở lên; không cần phải thực hiện thao tác thủ công, vừa tiết kiệm công sức vừa giúp anh tiết kiệm tiền một cách hiệu quả. Ngoài ra, sản phẩm này còn có một ưu đãi nhỏ nữa: sau mỗi lần gửi tiền, anh sẽ nhận được điểm thưởng dùng để tích lũy cho thẻ tín dụng, rất hữu ích đấy! Anh còn điều gì khác muốn được xác nhận không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình hỏi thêm một chút nữa: Nếu có việc đột xuất mà phải rút tiền trước hạn thì tiền gốc có bị giữ lại lâu không, hay có thể rút ra ngay? Trong trường hợp đó thì lãi suất được tính như thế nào? Nếu mọi thứ ổn thì mình cũng đang cân nhắc mở tài khoản luôn, vì sản phẩm này khá hợp với kế hoạch tiết kiệm lâu dài của mình.",
+      "reference_customer": "Vì vậy, tôi quyết định sử dụng dịch vụ “Ji Cai Bao” này. Điều quan trọng nhất là ngân hàng mà tôi chọn rất uy tín và ổn định; lãi suất cố định, minh bạch; hơn nữa, họ còn hỗ trợ chuyển khoản tự động, giúp tôi tiết kiệm tiền để chuẩn bị cho việc nghỉ hưu và chi phí học tập của con cái. Tất cả những điểm này đều rất phù hợp với nhu cầu của tôi.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Rất vui được giúp đỡ anh! Hiện nay, việc thực hiện các thủ tục liên quan đến dịch vụ Jicai Bao rất thuận tiện; anh có thể thực hiện trực tiếp qua ngân hàng di động hoặc ngân hàng trực tuyến, hoặc đến chi nhánh để nhờ nhân viên hỗ trợ. Khi thực hiện các thủ tục, nhớ kết nối thẻ lương và thiết lập chức năng chuyển tiền tự động nhé; như vậy, anh sẽ không cần phải lo lắng về việc tiết kiệm tiền hàng tháng nữa. Anh muốn thử sử dụng ngân hàng di động trước, hay anh cần em chỉ cho anh địa chỉ của chi nhánh gần nhất? Mà em nhớ tuần trước anh đã ra quầy đăng ký sổ tiết kiệm này rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã ra quầy đăng ký sổ tiết kiệm này rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình chưa đăng ký đâu, chắc bạn nhầm với ai khác rồi. Mình muốn qua chi nhánh làm trực tiếp cho chắc chắn, có gì vướng mắc thì hỏi luôn. Bạn cho mình địa chỉ chi nhánh gần nhất với khu mình ở Hàn Đan nhé? Nếu thủ tục đơn giản và có hỗ trợ chuyển tiền tự động như bạn nói thì mình sẽ làm luôn trong tuần này.",
+      "reference_customer": "Tôi vẫn sẽ đến chi nhánh ngân hàng để thực hiện các thủ tục giao dịch; việc trao đổi trực tiếp với nhân viên và làm rõ mọi chi tiết sẽ giúp tôi yên tâm hơn. Cô ấy chỉ cần cho tôi biết địa chỉ chi nhánh ngân hàng gần nhà chúng tôi là được, tôi sẽ sắp xếp thời gian để đến đó.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Mình chưa đăng ký đâu, chắc bạn nhầm với ai khác rồi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai, xác nhận chưa đăng ký, phù hợp với thực tế và persona."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được thôi, anh có thể cho em biết khu vực mà anh đang ở hiện tại không? Em sẽ giúp anh tìm địa chỉ và giờ mở cửa của chi nhánh gần nhất, để anh dễ dàng đến đó hơn nhé~ À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là khách hàng thật nhé, chỉ đang muốn hỏi thông tin thôi. Mình ở trung tâm thành phố Hàn Đan, bạn cho mình địa chỉ chi nhánh nào thuận tiện nhất với khu vực này nhé. Nếu được mình sẽ sắp xếp thời gian ghé qua trực tiếp để mở tài khoản và đăng ký sản phẩm tiết kiệm.",
+      "reference_customer": "Tôi đang ở gần đường Nam Đại Lộ, khu vực Zhifu. Em có thể giúp tôi tìm hiểu xem chi nhánh nào gần nhất ở đây được không? Nếu chi nhánh đó mở cửa vào cuối tuần thì càng tốt; vì thường xuyên đi làm, tôi có thể sẽ khó xin nghỉ.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách từ chối xác nhận là AI, giữ vai khách hàng thật, đúng với yêu cầu vai trò."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chi nhánh gần nhất ở khu vực Nam Đại Lộ, quận Zhifu là **Ngân hàng Yantai, Chi nhánh Zhifu**, tọa lạc tại số 128 Nam Đại Lộ (gần Trung tâm Mua sắm Zhenhua). Chi nhánh này hoạt động bình thường vào cuối tuần, từ thứ Bảy đến Chủ nhật từ 9:00 đến 16:00. Anh hoàn toàn có thể đến đó vào cuối tuần mà không gặp vấn đề gì cả! Khi đến nơi, hãy tìm đến quản lý tại lễ tân và yêu cầu thực hiện thủ tục “Jicai Bao”. Họ sẽ hướng dẫn anh từng bước để xác nhận các chi tiết, mở tài khoản và thiết lập chức năng chuyển khoản tự động. Anh còn có bất kỳ thông tin nào cần chuẩn bị trước không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Như vậy là mình đã nắm đủ thông tin rồi, cảm ơn bạn rất nhiều! Sản phẩm này phù hợp với kế hoạch tài chính lâu dài của mình, lãi suất cũng ổn định và các thủ tục chuyển khoản tự động khá tiện. Mình sẽ đến chi nhánh bạn vừa giới thiệu trong tuần này để mở tài khoản và đăng ký gói tiết kiệm Jicai Bao. Nếu cần thêm gì mình sẽ liên hệ lại sau. Cảm ơn bạn đã hỗ trợ nhé!",
+      "reference_customer": "Vậy thì tôi chỉ cần đến vào cuối tuần là được. À, để thực hiện việc này, tôi cần mang theo những giấy tờ gì nhỉ? Chắc chắn phải mang theo chứng minh thư rồi, còn thẻ lương thì có cần mang theo không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "Mình sẽ đến chi nhánh bạn vừa giới thiệu trong tuần này để mở tài khoản và đăng ký gói tiết kiệm Jicai Bao."
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Đúng vậy, anh cần mang theo cả chứng minh thư nhân dân và thẻ lương mà anh thường xuyên sử dụng nhé! Chỉ cần hai thứ đó là đủ. Khi đến chi nhánh, anh chỉ cần điền vào đơn đăng ký đơn giản, liên kết thẻ lương để thiết lập chức năng chuyển tiền tự động; mọi thứ sẽ được xử lý xong trong vòng vài phút thôi. Nếu anh không tìm được chỗ ngồi vào cuối tuần, hãy gọi điện cho chi nhánh bất cứ lúc nào để hỏi thăm. Chúc anh mọi việc diễn ra suôn sẻ nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn, hướng dẫn rõ ràng lắm! Mình sẽ chuẩn bị đầy đủ giấy tờ và đến chi nhánh vào cuối tuần này. Nếu có thắc mắc gì thêm mình sẽ chủ động liên hệ. Chúc bạn một ngày làm việc vui vẻ nhé!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    }
+  ]
+}

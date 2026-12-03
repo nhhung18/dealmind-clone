@@ -1,0 +1,253 @@
+{
+  "at": "2026-10-14T05:08:14.417103+00:00",
+  "budget_usd": "2",
+  "environment": "local isolated schema",
+  "synthetic_data_only": true,
+  "cases": [
+    {
+      "channel": "chat",
+      "latency_ms": {
+        "opening": 2269,
+        "customer_turn": 1451,
+        "evaluation": 4621
+      },
+      "session_id": 1,
+      "scoring_status": "scored",
+      "score": 39,
+      "lead_and_trainee_report": true
+    },
+    {
+      "channel": "voice",
+      "latency_ms": {
+        "opening": 1178,
+        "tts": 2302,
+        "asr": 2656,
+        "customer_turn": 1591,
+        "evaluation": 3094
+      },
+      "session_id": 2,
+      "asr_provider": "elevenlabs",
+      "lead_audio_matches": true,
+      "scoring_status": "scored",
+      "score": 39,
+      "lead_and_trainee_report": true
+    }
+  ],
+  "usage": [
+    {
+      "id": "fe4ec940-7963-4b41-9ca3-aaa3f060e7df",
+      "service": "customer",
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "units": {
+        "input_tokens": 893,
+        "cached_tokens": 0,
+        "output_tokens": 24,
+        "cache_write_tokens": 0
+      },
+      "rates": {
+        "input_tokens": "4.00000E-7",
+        "cached_tokens": "1.00000E-7",
+        "output_tokens": "0.000001600000"
+      },
+      "cost_usd": "0.00039560",
+      "reserved_usd": "0.00226360",
+      "status": "success",
+      "latency_ms": 1745,
+      "error_code": null
+    },
+    {
+      "id": "3adf8507-dd8d-4c1e-9cad-69a55dc32ab7",
+      "service": "customer",
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "units": {
+        "input_tokens": 1587,
+        "cached_tokens": 0,
+        "output_tokens": 39,
+        "cache_write_tokens": 0
+      },
+      "rates": {
+        "input_tokens": "4.00000E-7",
+        "cached_tokens": "1.00000E-7",
+        "output_tokens": "0.000001600000"
+      },
+      "cost_usd": "0.00069720",
+      "reserved_usd": "0.00350800",
+      "status": "success",
+      "latency_ms": 1395,
+      "error_code": null
+    },
+    {
+      "id": "eb3010a7-fb9a-4da8-998a-1c76fe9db995",
+      "service": "fact_check",
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "units": {
+        "input_tokens": 999,
+        "cached_tokens": 0,
+        "output_tokens": 6,
+        "cache_write_tokens": 0
+      },
+      "rates": {
+        "input_tokens": "4.00000E-7",
+        "cached_tokens": "1.00000E-7",
+        "output_tokens": "0.000001600000"
+      },
+      "cost_usd": "0.00040920",
+      "reserved_usd": "0.00213560",
+      "status": "success",
+      "latency_ms": 905,
+      "error_code": null
+    },
+    {
+      "id": "0e970064-99cb-4749-ad85-69bf9ea4244f",
+      "service": "grader",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "units": {
+        "input_tokens": 963,
+        "cached_tokens": 0,
+        "output_tokens": 315,
+        "cache_write_tokens": 0
+      },
+      "rates": {
+        "input_tokens": "0.000002000000",
+        "cached_tokens": "5.00000E-7",
+        "output_tokens": "0.000008000000"
+      },
+      "cost_usd": "0.00444600",
+      "reserved_usd": "0.04263200",
+      "status": "success",
+      "latency_ms": 3005,
+      "error_code": null
+    },
+    {
+      "id": "394f3d08-d590-4854-a5dc-9a35a6280e83",
+      "service": "customer",
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "units": {
+        "input_tokens": 893,
+        "cached_tokens": 0,
+        "output_tokens": 27,
+        "cache_write_tokens": 0
+      },
+      "rates": {
+        "input_tokens": "4.00000E-7",
+        "cached_tokens": "1.00000E-7",
+        "output_tokens": "0.000001600000"
+      },
+      "cost_usd": "0.00040040",
+      "reserved_usd": "0.00226360",
+      "status": "success",
+      "latency_ms": 1046,
+      "error_code": null
+    },
+    {
+      "id": "98958436-0cf1-4194-8b8f-528ec1b3df49",
+      "service": "tts",
+      "provider": "openai",
+      "model": "tts-1",
+      "units": {
+        "characters": 106,
+        "_tts_characters": 106
+      },
+      "rates": {
+        "characters": "0.000015000000"
+      },
+      "cost_usd": "0.00159000",
+      "reserved_usd": "0.00159000",
+      "status": "success",
+      "latency_ms": 2174,
+      "error_code": null
+    },
+    {
+      "id": "c00eb4dc-d868-42da-a593-aa0bf2886f1e",
+      "service": "stt",
+      "provider": "elevenlabs",
+      "model": "scribe_v2",
+      "units": {
+        "seconds": 6.575
+      },
+      "rates": {
+        "seconds": "0.000061111111"
+      },
+      "cost_usd": "0.00040181",
+      "reserved_usd": "0.00040181",
+      "status": "success",
+      "latency_ms": 1572,
+      "error_code": null
+    },
+    {
+      "id": "28395de0-3d19-4b93-9621-e77d793a11ac",
+      "service": "customer",
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "units": {
+        "input_tokens": 1589,
+        "cached_tokens": 0,
+        "output_tokens": 40,
+        "cache_write_tokens": 0
+      },
+      "rates": {
+        "input_tokens": "4.00000E-7",
+        "cached_tokens": "1.00000E-7",
+        "output_tokens": "0.000001600000"
+      },
+      "cost_usd": "0.00069960",
+      "reserved_usd": "0.00351560",
+      "status": "success",
+      "latency_ms": 1520,
+      "error_code": null
+    },
+    {
+      "id": "6c6a9430-490b-4cc8-a987-c42d05317230",
+      "service": "fact_check",
+      "provider": "openai",
+      "model": "gpt-4.1-mini",
+      "units": {
+        "input_tokens": 1001,
+        "cached_tokens": 0,
+        "output_tokens": 6,
+        "cache_write_tokens": 0
+      },
+      "rates": {
+        "input_tokens": "4.00000E-7",
+        "cached_tokens": "1.00000E-7",
+        "output_tokens": "0.000001600000"
+      },
+      "cost_usd": "0.00041000",
+      "reserved_usd": "0.00214320",
+      "status": "success",
+      "latency_ms": 891,
+      "error_code": null
+    },
+    {
+      "id": "4096ced8-e131-456c-9ee3-92e21510e7c8",
+      "service": "grader",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "units": {
+        "input_tokens": 966,
+        "cached_tokens": 0,
+        "output_tokens": 314,
+        "cache_write_tokens": 0
+      },
+      "rates": {
+        "input_tokens": "0.000002000000",
+        "cached_tokens": "5.00000E-7",
+        "output_tokens": "0.000008000000"
+      },
+      "cost_usd": "0.00444400",
+      "reserved_usd": "0.04268000",
+      "status": "success",
+      "latency_ms": 1908,
+      "error_code": null
+    }
+  ],
+  "status": "passed",
+  "cleanup": "isolated schema and synthetic audio removed",
+  "estimated_cost_usd": "0.01389381",
+  "unpriced_calls": 0
+}

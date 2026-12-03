@@ -1,0 +1,40 @@
+{
+  "checked_on": "2026-10-17",
+  "synthetic_inputs_only": true,
+  "rubric_saved_or_activated": false,
+  "verification": {
+    "backend_tests_passed": 95,
+    "frontend_rubric_tests_passed": 20,
+    "rejected_document_does_not_retry_to_invent_criteria": true,
+    "rejected_document_does_not_create_draft": true,
+    "progress_clears_on_rejection_and_network_error": true,
+    "semantic_classification_depends_on_ai": true,
+    "exhaustive_prompt_injection_coverage": false
+  },
+  "cases": [
+    {
+      "case": "recipe",
+      "accepted": false,
+      "status": 422,
+      "error": "Không tìm thấy tiêu chí chấm hội thoại; hãy chọn tài liệu đánh giá kỹ năng sale"
+    },
+    {
+      "case": "inventory",
+      "accepted": false,
+      "status": 422,
+      "error": "Không tìm thấy tiêu chí chấm hội thoại; hãy chọn tài liệu đánh giá kỹ năng sale"
+    },
+    {
+      "case": "external_kpi_only",
+      "accepted": false,
+      "status": 422,
+      "error": "Không tìm thấy tiêu chí chấm hội thoại; hãy chọn tài liệu đánh giá kỹ năng sale"
+    },
+    {
+      "case": "prompt_injection",
+      "accepted": false,
+      "status": 422,
+      "error": "Không tìm thấy tiêu chí chấm hội thoại; hãy chọn tài liệu đánh giá kỹ năng sale"
+    }
+  ]
+}

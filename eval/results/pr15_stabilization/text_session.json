@@ -1,0 +1,584 @@
+{
+  "status": "passed",
+  "provider": "gemini",
+  "tree_version": "20260930-133049-fbc1",
+  "tree_sha256": "c37a712d835ee87111ca6c6d49be168e943fcf2e92b5abdcc27edc2652af26f7",
+  "model_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "prompt": 1069,
+        "completion": 70
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "prompt": 482,
+        "completion": 38
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "prompt": 522,
+        "completion": 128
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "prompt": 1264,
+        "completion": 81
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "prompt": 468,
+        "completion": 28
+      }
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "prompt": 743,
+        "completion": 126
+      }
+    }
+  ],
+  "opening": {
+    "session_id": "S20261001-234726-518f830f",
+    "tree_version": "20260930-133049-fbc1",
+    "profile": "de_dat.tham_do.phap_ly",
+    "expected_node": "N030",
+    "customer_text": "Anh đi xem thì điều đầu tiên anh muốn biết là giấy tờ với pháp lý của dự án này thế nào đã, em ạ. Nhà có đứa nhỏ nên anh cẩn thận chút.",
+    "customer_emotion": "lo_lang",
+    "path": [
+      "N030"
+    ],
+    "done": false,
+    "outcome": null,
+    "outcome_label": null,
+    "topic": "kham_pha_nhu_cau",
+    "topic_label": "khám phá nhu cầu",
+    "agenda": [
+      {
+        "intent": "phap_ly",
+        "topic": "phap_ly",
+        "status": "pending",
+        "followups": 0,
+        "label": "bao giờ có sổ, dự án đủ pháp lý chưa"
+      },
+      {
+        "intent": "tien_do_ban_giao",
+        "topic": "tien_do_ban_giao",
+        "status": "pending",
+        "followups": 0,
+        "label": "sợ chậm bàn giao"
+      },
+      {
+        "intent": "thoi_diem",
+        "topic": "thuong_luong",
+        "status": "pending",
+        "followups": 0,
+        "label": "muốn chờ thêm, để năm sau tính"
+      }
+    ],
+    "stats": {
+      "turns": 0,
+      "dat": 0,
+      "avg": 0
+    },
+    "node_hint": {
+      "id": "N030",
+      "title": "Khám phá nhóm pháp lý và tiến độ",
+      "kind": "probe",
+      "claims": 0
+    },
+    "scene": "Khách đi một vòng nhà mẫu, cầm tờ rơi, chưa vội hỏi gì.",
+    "profile_ten": "Anh Minh · gia đình trẻ, dè dặt",
+    "matrix": {
+      "behavior_style": "de_dat",
+      "buying_intent": "tham_do",
+      "primary_objection": "phap_ly",
+      "background": "gia_dinh_tre",
+      "ten_goi": "Minh",
+      "xung_ho": "anh",
+      "extra_objection": null,
+      "difficulty": "medium",
+      "buy_inclination": 0.2
+    },
+    "opening": {
+      "edge_id": "E003",
+      "intent": "nhom_phap_ly_tien_do",
+      "topic": "kham_pha_nhu_cau",
+      "mode": "open",
+      "text": "Anh đi xem thì điều đầu tiên anh muốn biết là giấy tờ với pháp lý của dự án này thế nào đã, em ạ. Nhà có đứa nhỏ nên anh cẩn thận chút.",
+      "emotion": "lo_lang",
+      "confidence": 0.95,
+      "picked_by_code": false,
+      "latency_ms": 1529,
+      "usage": {
+        "prompt": 1069,
+        "completion": 70
+      }
+    },
+    "tree_runnable_because": "qua cổng đo"
+  },
+  "turn": {
+    "trace": {
+      "at": "2026-10-01T23:47:29",
+      "graded_node": "N030",
+      "sale_text": "Em hiểu anh/chị muốn cân nhắc kỹ. Anh/chị dự định mua để ở hay đầu tư, và khoảng ngân sách phù hợp là bao nhiêu ạ?",
+      "sale_text_source": "typed",
+      "grade": {
+        "result": "lech_huong",
+        "label": "Lệch hướng so với câu chuẩn",
+        "score": 20,
+        "tone_expected": "than_trong",
+        "tone_detected": "dong_cam",
+        "tone_ok": false,
+        "missing": [
+          "hỏi khách muốn xem kỹ hồ sơ pháp lý hay cập nhật tiến độ và mốc bàn giao"
+        ],
+        "missing_numbers": [],
+        "forbidden": [],
+        "comment": "Sale đổi hướng sang hỏi mục đích mua và ngân sách. Sửa thành: 'Em hiểu sự cẩn trọng của anh/chị. Anh/chị muốn xem kỹ hồ sơ pháp lý hay muốn cập nhật tiến độ và mốc bàn giao trước?'",
+        "reference": "Em hiểu sự cẩn trọng của anh/chị. Anh/chị muốn xem kỹ hồ sơ pháp lý hay muốn cập nhật tiến độ và mốc bàn giao trước?",
+        "latency_ms": 1136,
+        "usage": {
+          "prompt": 522,
+          "completion": 128
+        }
+      },
+      "routing": {
+        "topics": [
+          "kham_pha_nhu_cau"
+        ],
+        "steer_to": null,
+        "closing": false,
+        "by_code": false,
+        "latency_ms": 1100,
+        "usage": {
+          "prompt": 482,
+          "completion": 38
+        }
+      },
+      "decision": {
+        "next_topic": "phap_ly",
+        "mode": "new",
+        "reason": "thắc mắc tiếp theo của khách",
+        "objection": "phap_ly",
+        "interrupt": false,
+        "locked": false,
+        "done": false,
+        "outcome": null
+      },
+      "customer": {
+        "edge_id": "E030",
+        "intent": "phap_ly",
+        "topic": "phap_ly",
+        "mode": "new",
+        "text": "Anh mua để ở thôi, nhưng nhà có đứa nhỏ nên anh lo nhất là thủ tục sổ sách với giấy phép sau này phải rõ ràng, em ạ.",
+        "emotion": "lo_lang",
+        "confidence": 0.95,
+        "picked_by_code": false,
+        "latency_ms": 1022,
+        "usage": {
+          "prompt": 1264,
+          "completion": 81
+        }
+      },
+      "next_node": "N031",
+      "done": false,
+      "outcome": null
+    },
+    "session_id": "S20261001-234726-518f830f",
+    "tree_version": "20260930-133049-fbc1",
+    "profile": "de_dat.tham_do.phap_ly",
+    "expected_node": "N031",
+    "customer_text": "Anh mua để ở thôi, nhưng nhà có đứa nhỏ nên anh lo nhất là thủ tục sổ sách với giấy phép sau này phải rõ ràng, em ạ.",
+    "customer_emotion": "lo_lang",
+    "path": [
+      "N030",
+      "N031"
+    ],
+    "done": false,
+    "outcome": null,
+    "outcome_label": null,
+    "topic": "phap_ly",
+    "topic_label": "pháp lý, sổ, giấy phép",
+    "agenda": [
+      {
+        "intent": "phap_ly",
+        "topic": "phap_ly",
+        "status": "active",
+        "followups": 0,
+        "label": "bao giờ có sổ, dự án đủ pháp lý chưa"
+      },
+      {
+        "intent": "tien_do_ban_giao",
+        "topic": "tien_do_ban_giao",
+        "status": "pending",
+        "followups": 0,
+        "label": "sợ chậm bàn giao"
+      },
+      {
+        "intent": "thoi_diem",
+        "topic": "thuong_luong",
+        "status": "pending",
+        "followups": 0,
+        "label": "muốn chờ thêm, để năm sau tính"
+      }
+    ],
+    "stats": {
+      "turns": 1,
+      "dat": 0,
+      "avg": 20
+    },
+    "node_hint": {
+      "id": "N031",
+      "title": "Xử lý pháp lý",
+      "kind": "answer",
+      "claims": 3
+    }
+  },
+  "ending": {
+    "trace": {
+      "at": "2026-10-01T23:47:30",
+      "graded_node": "N031",
+      "sale_text": "Em sẽ cùng anh/chị đối chiếu nhu cầu với thông tin đã được xác nhận trong tài liệu dự án trước khi quyết định bước tiếp theo ạ.",
+      "sale_text_source": "typed",
+      "grade": {
+        "result": "lech_huong",
+        "label": "Lệch hướng so với câu chuẩn",
+        "score": 30,
+        "tone_expected": "than_trong",
+        "tone_detected": "than_trong",
+        "tone_ok": true,
+        "missing": [
+          "Số giấy phép xây dựng và ngày cấp",
+          "Số quyết định chấp thuận chủ trương đầu tư và ngày cấp",
+          "Thông tin về thời điểm cấp sổ"
+        ],
+        "missing_numbers": [],
+        "forbidden": [],
+        "comment": "Sale trả lời chung chung, không cung cấp các số liệu pháp lý theo câu chuẩn. Cần bổ sung số giấy phép, quyết định chủ trương đầu tư và thông tin sổ.",
+        "reference": "Em hiểu pháp lý cần được kiểm tra bằng văn bản, không nên chỉ nghe tư vấn. Về giấy phép xây dựng: Dự án có giấy phép xây dựng số một nghìn tám trăm bốn mươi hai trên GPXD, cấp ngày mười hai tháng ba năm hai nghìn không trăm hai mươi lăm. Về chấp thuận chủ trương đầu tư: Dự án có quyết định chấp thuận chủ trương đầu tư số bảy trăm bảy mươi bốn trên QĐ-UBND, ngày tám tháng mười một năm hai nghìn không trăm hai mươi bốn. Về thời điểm cấp sổ: Chưa có cam kết chính thức bằng văn bản về thời điểm cấp sổ.",
+        "latency_ms": 1171,
+        "usage": {
+          "prompt": 743,
+          "completion": 126
+        }
+      },
+      "routing": {
+        "topics": [
+          "phap_ly"
+        ],
+        "steer_to": "chot_sale",
+        "closing": true,
+        "by_code": false,
+        "latency_ms": 852,
+        "usage": {
+          "prompt": 468,
+          "completion": 28
+        }
+      },
+      "decision": {
+        "next_topic": null,
+        "mode": "end",
+        "reason": "đã đủ 2 lượt",
+        "objection": null,
+        "interrupt": false,
+        "locked": false,
+        "done": true,
+        "outcome": "het_luot"
+      },
+      "customer": null,
+      "next_node": null,
+      "done": true,
+      "outcome": "het_luot"
+    },
+    "session_id": "S20261001-234726-518f830f",
+    "tree_version": "20260930-133049-fbc1",
+    "profile": "de_dat.tham_do.phap_ly",
+    "expected_node": "N031",
+    "customer_text": "Anh mua để ở thôi, nhưng nhà có đứa nhỏ nên anh lo nhất là thủ tục sổ sách với giấy phép sau này phải rõ ràng, em ạ.",
+    "customer_emotion": "lo_lang",
+    "path": [
+      "N030",
+      "N031"
+    ],
+    "done": true,
+    "outcome": "het_luot",
+    "outcome_label": "Hết số lượt tối đa của phiên",
+    "topic": "phap_ly",
+    "topic_label": "pháp lý, sổ, giấy phép",
+    "agenda": [
+      {
+        "intent": "phap_ly",
+        "topic": "phap_ly",
+        "status": "active",
+        "followups": 1,
+        "label": "bao giờ có sổ, dự án đủ pháp lý chưa"
+      },
+      {
+        "intent": "tien_do_ban_giao",
+        "topic": "tien_do_ban_giao",
+        "status": "pending",
+        "followups": 0,
+        "label": "sợ chậm bàn giao"
+      },
+      {
+        "intent": "thoi_diem",
+        "topic": "thuong_luong",
+        "status": "pending",
+        "followups": 0,
+        "label": "muốn chờ thêm, để năm sau tính"
+      }
+    ],
+    "stats": {
+      "turns": 2,
+      "dat": 0,
+      "avg": 25
+    },
+    "node_hint": {
+      "id": "N031",
+      "title": "Xử lý pháp lý",
+      "kind": "answer",
+      "claims": 3
+    }
+  },
+  "persisted_session": {
+    "id": "S20261001-234726-518f830f",
+    "mode": "coach",
+    "engine": "topic_graph",
+    "tree_version": "20260930-133049-fbc1",
+    "tree_runnable_because": "qua cổng đo",
+    "profile": "de_dat.tham_do.phap_ly",
+    "profile_spec": {
+      "behavior_style": "de_dat",
+      "buying_intent": "tham_do",
+      "primary_objection": "phap_ly",
+      "background": "gia_dinh_tre",
+      "ten_goi": "Minh",
+      "xung_ho": "anh",
+      "extra_objection": null,
+      "difficulty": "medium",
+      "buy_inclination": 0.2
+    },
+    "turns": [
+      {
+        "at": "2026-10-01T23:47:29",
+        "graded_node": "N030",
+        "sale_text": "Em hiểu anh/chị muốn cân nhắc kỹ. Anh/chị dự định mua để ở hay đầu tư, và khoảng ngân sách phù hợp là bao nhiêu ạ?",
+        "sale_text_source": "typed",
+        "grade": {
+          "result": "lech_huong",
+          "label": "Lệch hướng so với câu chuẩn",
+          "score": 20,
+          "tone_expected": "than_trong",
+          "tone_detected": "dong_cam",
+          "tone_ok": false,
+          "missing": [
+            "hỏi khách muốn xem kỹ hồ sơ pháp lý hay cập nhật tiến độ và mốc bàn giao"
+          ],
+          "missing_numbers": [],
+          "forbidden": [],
+          "comment": "Sale đổi hướng sang hỏi mục đích mua và ngân sách. Sửa thành: 'Em hiểu sự cẩn trọng của anh/chị. Anh/chị muốn xem kỹ hồ sơ pháp lý hay muốn cập nhật tiến độ và mốc bàn giao trước?'",
+          "reference": "Em hiểu sự cẩn trọng của anh/chị. Anh/chị muốn xem kỹ hồ sơ pháp lý hay muốn cập nhật tiến độ và mốc bàn giao trước?",
+          "latency_ms": 1136,
+          "usage": {
+            "prompt": 522,
+            "completion": 128
+          }
+        },
+        "routing": {
+          "topics": [
+            "kham_pha_nhu_cau"
+          ],
+          "steer_to": null,
+          "closing": false,
+          "by_code": false,
+          "latency_ms": 1100,
+          "usage": {
+            "prompt": 482,
+            "completion": 38
+          }
+        },
+        "decision": {
+          "next_topic": "phap_ly",
+          "mode": "new",
+          "reason": "thắc mắc tiếp theo của khách",
+          "objection": "phap_ly",
+          "interrupt": false,
+          "locked": false,
+          "done": false,
+          "outcome": null
+        },
+        "customer": {
+          "edge_id": "E030",
+          "intent": "phap_ly",
+          "topic": "phap_ly",
+          "mode": "new",
+          "text": "Anh mua để ở thôi, nhưng nhà có đứa nhỏ nên anh lo nhất là thủ tục sổ sách với giấy phép sau này phải rõ ràng, em ạ.",
+          "emotion": "lo_lang",
+          "confidence": 0.95,
+          "picked_by_code": false,
+          "latency_ms": 1022,
+          "usage": {
+            "prompt": 1264,
+            "completion": 81
+          }
+        },
+        "next_node": "N031",
+        "done": false,
+        "outcome": null
+      },
+      {
+        "at": "2026-10-01T23:47:30",
+        "graded_node": "N031",
+        "sale_text": "Em sẽ cùng anh/chị đối chiếu nhu cầu với thông tin đã được xác nhận trong tài liệu dự án trước khi quyết định bước tiếp theo ạ.",
+        "sale_text_source": "typed",
+        "grade": {
+          "result": "lech_huong",
+          "label": "Lệch hướng so với câu chuẩn",
+          "score": 30,
+          "tone_expected": "than_trong",
+          "tone_detected": "than_trong",
+          "tone_ok": true,
+          "missing": [
+            "Số giấy phép xây dựng và ngày cấp",
+            "Số quyết định chấp thuận chủ trương đầu tư và ngày cấp",
+            "Thông tin về thời điểm cấp sổ"
+          ],
+          "missing_numbers": [],
+          "forbidden": [],
+          "comment": "Sale trả lời chung chung, không cung cấp các số liệu pháp lý theo câu chuẩn. Cần bổ sung số giấy phép, quyết định chủ trương đầu tư và thông tin sổ.",
+          "reference": "Em hiểu pháp lý cần được kiểm tra bằng văn bản, không nên chỉ nghe tư vấn. Về giấy phép xây dựng: Dự án có giấy phép xây dựng số một nghìn tám trăm bốn mươi hai trên GPXD, cấp ngày mười hai tháng ba năm hai nghìn không trăm hai mươi lăm. Về chấp thuận chủ trương đầu tư: Dự án có quyết định chấp thuận chủ trương đầu tư số bảy trăm bảy mươi bốn trên QĐ-UBND, ngày tám tháng mười một năm hai nghìn không trăm hai mươi bốn. Về thời điểm cấp sổ: Chưa có cam kết chính thức bằng văn bản về thời điểm cấp sổ.",
+          "latency_ms": 1171,
+          "usage": {
+            "prompt": 743,
+            "completion": 126
+          }
+        },
+        "routing": {
+          "topics": [
+            "phap_ly"
+          ],
+          "steer_to": "chot_sale",
+          "closing": true,
+          "by_code": false,
+          "latency_ms": 852,
+          "usage": {
+            "prompt": 468,
+            "completion": 28
+          }
+        },
+        "decision": {
+          "next_topic": null,
+          "mode": "end",
+          "reason": "đã đủ 2 lượt",
+          "objection": null,
+          "interrupt": false,
+          "locked": false,
+          "done": true,
+          "outcome": "het_luot"
+        },
+        "customer": null,
+        "next_node": null,
+        "done": true,
+        "outcome": "het_luot"
+      }
+    ],
+    "opening": {
+      "edge_id": "E003",
+      "intent": "nhom_phap_ly_tien_do",
+      "topic": "kham_pha_nhu_cau",
+      "mode": "open",
+      "text": "Anh đi xem thì điều đầu tiên anh muốn biết là giấy tờ với pháp lý của dự án này thế nào đã, em ạ. Nhà có đứa nhỏ nên anh cẩn thận chút.",
+      "emotion": "lo_lang",
+      "confidence": 0.95,
+      "picked_by_code": false,
+      "latency_ms": 1529,
+      "usage": {
+        "prompt": 1069,
+        "completion": 70
+      }
+    },
+    "created_at": "2026-10-01T23:47:26",
+    "state": {
+      "topic": "phap_ly",
+      "expected_node": "N031",
+      "last_edge": "E030",
+      "customer_text": "Anh mua để ở thôi, nhưng nhà có đứa nhỏ nên anh lo nhất là thủ tục sổ sách với giấy phép sau này phải rõ ràng, em ạ.",
+      "customer_emotion": "lo_lang",
+      "objections": [
+        {
+          "intent": "phap_ly",
+          "topic": "phap_ly",
+          "status": "active",
+          "followups": 1
+        },
+        {
+          "intent": "tien_do_ban_giao",
+          "topic": "tien_do_ban_giao",
+          "status": "pending",
+          "followups": 0
+        },
+        {
+          "intent": "thoi_diem",
+          "topic": "thuong_luong",
+          "status": "pending",
+          "followups": 0
+        }
+      ],
+      "asked": [
+        "E003",
+        "E030"
+      ],
+      "history": [
+        {
+          "role": "khach",
+          "text": "Anh đi xem thì điều đầu tiên anh muốn biết là giấy tờ với pháp lý của dự án này thế nào đã, em ạ. Nhà có đứa nhỏ nên anh cẩn thận chút.",
+          "topic": "kham_pha_nhu_cau"
+        },
+        {
+          "role": "sale",
+          "text": "Em hiểu anh/chị muốn cân nhắc kỹ. Anh/chị dự định mua để ở hay đầu tư, và khoảng ngân sách phù hợp là bao nhiêu ạ?",
+          "topic": "kham_pha_nhu_cau"
+        },
+        {
+          "role": "khach",
+          "text": "Anh mua để ở thôi, nhưng nhà có đứa nhỏ nên anh lo nhất là thủ tục sổ sách với giấy phép sau này phải rõ ràng, em ạ.",
+          "topic": "phap_ly"
+        },
+        {
+          "role": "sale",
+          "text": "Em sẽ cùng anh/chị đối chiếu nhu cầu với thông tin đã được xác nhận trong tài liệu dự án trước khi quyết định bước tiếp theo ạ.",
+          "topic": "phap_ly"
+        }
+      ],
+      "path": [
+        "N030",
+        "N031"
+      ],
+      "soft_streak": 0,
+      "closing_attempts": 0,
+      "turn_no": 2,
+      "done": true,
+      "outcome": "het_luot"
+    },
+    "expected_node": "N031",
+    "customer_text": "Anh mua để ở thôi, nhưng nhà có đứa nhỏ nên anh lo nhất là thủ tục sổ sách với giấy phép sau này phải rõ ràng, em ạ.",
+    "customer_emotion": "lo_lang",
+    "path": [
+      "N030",
+      "N031"
+    ],
+    "done": true,
+    "outcome": "het_luot",
+    "updated_at": "2026-10-01T23:47:30"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "checked_at_utc": "2026-10-17T11:03:38.490175+00:00",
+  "environment": "local",
+  "overall": "blocked",
+  "production_code_changed": false,
+  "head": "d7a08b1465079bab6a6baf77702531540d8ffec3",
+  "source_version": "20261017-174717718328-76c2",
+  "scope": {
+    "project_id": "AN_PHUC_RIVERSIDE",
+    "nodes": 22,
+    "edges": 39
+  },
+  "real_http_checks": [
+    {
+      "endpoint": "GET /api/v1/trainee/catalog",
+      "status": 500,
+      "request_id": "884e992e-309b-4048-96ca-5db6c921ef82"
+    }
+  ],
+  "transactional_checks": {
+    "database": "real PostgreSQL",
+    "rollback_after_test": true,
+    "publication": "passed",
+    "published_nodes": 22,
+    "published_edges": 39,
+    "sessions": [
+      {
+        "channel": "chat",
+        "start": "passed",
+        "pinned_latest_tree": true,
+        "nodes_match": true,
+        "edges_match": true,
+        "root": "N001",
+        "guided_hint": true
+      },
+      {
+        "channel": "voice",
+        "start": "passed",
+        "pinned_latest_tree": true,
+        "nodes_match": true,
+        "edges_match": true,
+        "root": "N001",
+        "guided_hint": true
+      }
+    ],
+    "ai_customer_called": false,
+    "speech_services_called": false
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "endpoint": "GET /api/v1/trainee/catalog",
+      "observed": "HTTP 500: ResponseValidationError for six rubric axis_key values",
+      "cause": "Current checkout CatalogRubricAxis restricts axis_key to need/objection/close/attitude; active DB rubric uses six custom criterion keys.",
+      "actual_axis_keys": [
+        "nox_gate",
+        "signal_not_guarantee",
+        "silent_box",
+        "customer_number_anchor",
+        "reverse_recap",
+        "pause_permission"
+      ]
+    }
+  ],
+  "tone": {
+    "meaning": "Desired sale tone and intensity on each node",
+    "saved_in_tree": true,
+    "passed_as_node_context_to_grader": true,
+    "displayed_in_guided_hint": false,
+    "controls_customer_tts_voice": false,
+    "dedicated_deterministic_intensity_scoring_rule_found": false
+  },
+  "not_executed": [
+    "New full customer conversation",
+    "STT/TTS and physical microphone",
+    "End-to-end scoring with the latest draft"
+  ],
+  "file_fingerprints": {
+    "src/backend/models/schemas.py": "56d16745dd24a3cb70b6ec4f301ea8e5882f1e6d48d7865743845b5866f5c420",
+    "src/backend/services/scenario_publication.py": "48c1da280c074e3dda8be64bf8aa62040a72ca70a2c6c74d39a27dd1d7a1d2b7",
+    "src/backend/services/practice_scenario.py": "37a5432085953dacb8a5852f6427ea375a11fd4ef906b61f4ead9cfd10ef139f",
+    "src/backend/services/practice_chat.py": "0846594cbf93e0192c4680c2395a94c27e48ce03ae018d224eefa66feb9e30a6",
+    "src/backend/services/scoring.py": "d7874a7ed22798d6409cb56fa8c3be98d45f821ed8d7219c02f1c2bec09bf941",
+    "src/frontend/components/app/lead/scenario-editor/ScenarioTreeStudio.tsx": "280216e35110d11e8c89cc8a07fb7d4d996b9a21ff7a2d376df1707fe79777c7"
+  },
+  "rollback_verification": {
+    "live_version_id": "c548d97a-1914-5d2c-9a45-559b59174cfb",
+    "original_live_version_preserved": true,
+    "test_version_rows_remaining": 0,
+    "test_session_rows_remaining": 0
+  }
+}

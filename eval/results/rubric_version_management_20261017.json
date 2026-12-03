@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-17",
+  "features": ["editable rubric name", "version deletion with confirmation and pinned data retention", "penalty note alignment"],
+  "schema_revision": "5b5be88a7195",
+  "checks": {
+    "backend_tests": {"passed": 90, "failed": 0, "skipped": 0},
+    "frontend_rubric_tests": {"passed": 26, "failed": 0},
+    "typecheck": "passed",
+    "ruff": "passed",
+    "diff_check": "passed",
+    "alembic_upgrade": "passed",
+    "alembic_check": "No new upgrade operations detected",
+    "covered_behaviors": ["name trim and validation", "legacy name fallback", "tenant and role checks", "active version cannot be deleted", "deleted version cannot be read or activated", "version number is not reused", "audit entry", "scoring and report for pinned deleted version", "migration downgrade guard", "failed and rejected delete action retain dialog"],
+    "browser": {"name": "Chrome", "desktop_verified": true, "mobile_width_px": 390, "horizontal_overflow": false, "confirmation_opened_and_cancelled": true, "viewport_reset": true}
+  },
+  "qa_side_effects": {"real_rubrics_deleted": 0, "real_rubrics_saved": 0, "real_rubrics_applied": 0, "ai_calls": 0, "local_schema_upgraded": true},
+  "limits": ["Production build and deployment not performed", "No independent Antigravity review: local bridge requires owner acceptance of auto-approval mode"],
+  "screenshot": ".tmp/rubric-names-delete-alignment-20261017.png"
+}

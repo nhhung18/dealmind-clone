@@ -1,0 +1,44 @@
+# DOMAIN_ALIAS (tùy chọn): domain thứ hai trỏ cùng IP, phục vụ y hệt DOMAIN. Để trống thì chỉ có DOMAIN.
+{$DOMAIN} {$DOMAIN_ALIAS} {
+	encode zstd gzip
+
+	# Audio tối đa 20 MB, tài liệu tối đa 10 MB
+	request_body {
+		max_size 25MB
+	}
+
+	# Route API của Next so Origin với request.url = https://localhost:3000 (next start không -H,
+	# PORT=3000), không theo domain thật. Chỉ đổi Origin khi nó đúng là domain này, nên request
+	# từ site khác vẫn bị chặn. Xem docs/DEPLOY_GCP.md mục 2.3.
+	@api_same_origin {
+		path /api/*
+		header Origin https://{$DOMAIN}
+	}
+	request_header @api_same_origin Origin https://localhost:3000
+	# DOMAIN_ALIAS trống thì matcher này chỉ khớp Origin "https://" — trình duyệt không gửi giá trị đó.
+	@api_alias_origin {
+		path /api/*
+		header Origin https://{$DOMAIN_ALIAS}
+	}
+	request_header @api_alias_origin Origin https://localhost:3000
+
+	# Stripe sends signed raw JSON without a browser session or Origin.
+	@stripe_webhook {
+		method POST
+		path /api/v1/billing/webhook
+	}
+	handle @stripe_webhook {
+		reverse_proxy backend:8000
+	}
+	handle {
+		reverse_proxy frontend:3000
+	}
+}
+
+# Trang xem log container (Dozzle), bắt buộc đăng nhập. Biến LOGS_* ở .env, xem DEPLOY_GCP.md mục 9.1.
+{$LOGS_DOMAIN} {
+	basic_auth {
+		{$LOGS_USER} {$LOGS_PASSWORD_HASH}
+	}
+	reverse_proxy dozzle:8080
+}

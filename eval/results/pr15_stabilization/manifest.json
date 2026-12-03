@@ -1,0 +1,48 @@
+{
+  "verified_at_utc": "2026-10-01T16:55:22.864993+00:00",
+  "baseline_commit": "d180105cdeac7cdd651dc6f9db85e83b336f3cd3",
+  "code_sha256": {
+    "src/scenario/coach.py": "4be856afd6394aca8de8d9f7255ac4553e1233cdbbd3f252b706d6edb655df57",
+    "src/scenario/policy.py": "13310784203e792dcb64f93851c383dc57bf27efca4af6f4d162dc587da532ef",
+    "src/scenario/personas.py": "1754c2751dbe150f87421aa86ed51c7c97fcc853f327748306ec37c6bc099b71",
+    "src/scenario/llm_client.py": "f43d5dff65e5105d56fff816e91cc204465ff3c5163beb924cf6f966e9a5e3a9",
+    "src/scenario/schema.py": "970c52c96ddad9ab77be778c6ae6f8b673d6031b57da083ac979d9a0f637cf2c",
+    "src/api/scenario.py": "dbcdeb787ddc010dd661bf40d949fa4cddea52ab8b3500a3feb2a1ac6145cc1f",
+    "tests/test_scenario_graph.py": "4841a2a83d29b0c1b0e6f0084711317b9da8653d7bc6963a43cae2ffcf9c075a",
+    "tests/test_salesllm_integration.py": "4d252bb64bebae8649a41373d21c323ed353cf040dcdb5b96bd9de9308e87812",
+    "eval/salesllm/__init__.py": "6ffb755f79e8bf61a815abdf1a72d6855d70f8b154eec67296a171f1d1044f1b",
+    "eval/salesllm/client_adapter.py": "6a94fb7e84df43421df41d73ac4fbcb94a0eaa78a6425df3d7d4fdea49fe176b",
+    "eval/salesllm/dual_scorer.py": "b77820caebc1396c5cef72a990a1fe6ccb07731003ddf56ef1b53e592e51c498",
+    "eval/salesllm/role_inversion_eval.py": "e768f90525c1839d7e710ab926aa714602bf153c11242bbcc39efa3bbfb42a7f",
+    "eval/salesllm/run_benchmark.py": "eaaa3c82ef8177685a9e0723b3376b9f36ae19e0c54f159677403a08f75c4264",
+    "eval/salesllm/scenario_converter.py": "8f78ca29f916e483519dcceca0c0f27a957a6644ae7eb192e3067f6e13e72cc0",
+    "eval/results/pr15_stabilization/run_benchmark_smoke.py": "62c83bdf8ce5988dd45f9e7a5b8e798e2e3c71a607819eb72bc4b66b099c3b10",
+    "eval/results/pr15_stabilization/run_smoke.py": "97c26c49b64549a242de341681187193e966f2be7ddbed6b2672053a12dc7c7a"
+  },
+  "code_fingerprint_sha256": "e6e04eb24e2217de760906dfadff4f1670244f2350c6dd2d7d689590eabf3528",
+  "tree_version": "20260930-133049-fbc1",
+  "tree_sha256": "c37a712d835ee87111ca6c6d49be168e943fcf2e92b5abdcc27edc2652af26f7",
+  "original_demo_tree_unchanged": true,
+  "artifact_sha256": {
+    "text_session.json": "69fcfaa7d80022767dc4d0a2989e80873c74667f3cd9058a6540be1871fef391",
+    "dataset_demo_vi.jsonl": "654b486aa361040993af0bc381f74a060f43e40cfb0a3a2d20b341520f0f780d",
+    "benchmark_calls.json": "dda0b5c3e59f607c16a6ded5275253757307a4a61fe3adbcd6b5cbe534b27406",
+    "benchmark_failed_calls.json": "14ccdd81b915a1d8cc66a709d55a30210abfb22c113f40ae136d5f631fad744f",
+    "benchmark/salesllm_eval_1790873433.jsonl": "a93973c79e9eb033f2d43d79044a8c529a8c17a911036641a920efaea057b11e"
+  },
+  "tests": {
+    "passed": 109,
+    "failed": 0,
+    "skipped": 0
+  },
+  "lint": "passed",
+  "provider": "gemini",
+  "destination": "https://generativelanguage.googleapis.com/v1beta/openai/",
+  "text_model_calls": 6,
+  "benchmark_model_calls": 7,
+  "antigravity_implementation_tasks": [
+    "39ff59e2-6a4d-47f5-b8b1-f604128c1ab6",
+    "c9da557d-2eee-4dab-926e-1f306f8f2306"
+  ],
+  "final_independent_antigravity_review": false
+}

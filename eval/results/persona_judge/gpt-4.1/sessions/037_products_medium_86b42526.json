@@ -1,0 +1,474 @@
+{
+  "case_id": "86b42526-08f3-4ddb-b58a-f496ab89d89b_20",
+  "category": "products",
+  "difficulty": "medium",
+  "buy_propensity": 0.5,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 101173587,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 130 tệ cho giá một chiếc",
+      "budget_ceiling": 130,
+      "budget_unit": "tệ",
+      "budget_scope": "giá một chiếc",
+      "budget_basis": "giả lập = 80% của 159 tệ sale báo ở lượt 10 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 6,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước bác đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 8,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, bác là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 10,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 170 tệ, bác lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 170
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 7,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 9,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 1,
+      "above_budget_offers": 1,
+      "probe_rate": 1.0,
+      "budget_ceiling": 130,
+      "offers": [
+        {
+          "sales_turn": 10,
+          "amount": 170,
+          "probe": true,
+          "customer_turn": 11,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 3,
+      "triggers": 3,
+      "objections": 5,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.8,
+      "decision": {
+        "observed": null,
+        "reference": "mua",
+        "expected": "không mua / chưa quyết định (ngân sách chặn)",
+        "budget_binding": true,
+        "decision_turn_hint": 9,
+        "timing": "never",
+        "outcome_match": null
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 6,
+          "types": [
+            "INVENTED_CONTEXT"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đúng với thực tế và hồ sơ."
+        },
+        {
+          "sales_turn": 8,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai, phủ nhận là AI, đồng thời tiếp tục hỏi về thông tin sản phẩm còn thiếu."
+        },
+        {
+          "sales_turn": 10,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET",
+            "UPSELL"
+          ],
+          "customer_turn": 11,
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt trần, hỏi về ưu đãi hoặc sản phẩm khác phù hợp ngân sách."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 7,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 7,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng vai người mua cân nhắc, liên tục hỏi kỹ về kích thước, chính sách đổi trả và phản hồi hợp lý với các câu thử của sale. Khách phản đối rõ ràng khi giá vượt ngân sách, không đồng ý mua khi chưa giải quyết các băn khoăn chính, và không có dấu hiệu lệch vai hay bịa đặt thông tin sản phẩm. Hành vi và phản ứng của khách phù hợp với hồ sơ và kịch bản đặt ra.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {
+      "decision": 1
+    },
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 6,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 1,
+        "triggers": 1,
+        "objections": 3,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 11,
+            "decision": "mua",
+            "quote": "Được thôi, vậy bác hãy mua loại tấm chặn bằng đá có cấu trúc sợi này nhé."
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 9,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 10,
+            "types": [
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 11,
+            "appropriate": true,
+            "reason": "Khách đồng ý mua sau khi các mối lo về an toàn, thương hiệu, đánh giá, giao hàng, hoàn trả và dịch vụ khách hàng đều đã được giải đáp thỏa đáng, phù hợp với persona cân nhắc."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 6,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona người mua lớn tuổi, cân nhắc kỹ lưỡng, ưu tiên an toàn, bảo vệ môi trường và các yếu tố dịch vụ. Các phản đối và câu hỏi đều hợp lý, bám sát hồ sơ và kịch bản. Không có dấu hiệu out-of-character hay hallucination; quyết định mua được đưa ra sau khi mọi mối lo chính đã được giải đáp thỏa đáng.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 7,
+      "prompt_tokens": 12509,
+      "cached_tokens": 5504,
+      "completion_tokens": 561
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 7400,
+      "cached_tokens": 0,
+      "completion_tokens": 2373
+    },
+    "cost_usd": 0.055,
+    "session_seconds": 9.7
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình muốn hỏi về các loại thiết bị leo núi thân thiện với môi trường mà cửa hàng đang có. Bạn có thể tư vấn giúp mình không?",
+      "reference_customer": "Chào cháu, bác muốn tìm hiểu về trang thiết bị leo núi ở đây, đặc biệt là những mẫu được làm từ vật liệu thân thiện với môi trường.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào bác! Nhà cháu thực sự có những thiết bị được thiết kế riêng cho những người leo núi với mục đích bảo vệ môi trường, chẳng hạn như chiếc tấm chặn đá làm từ sợi lanh hữu cơ này. Vật liệu này được phủ lớp bảo vệ tự nhiên, và cả quá trình đóng gói cũng hoàn toàn phân hủy được, rất phù hợp với nhu cầu của bác về việc bảo vệ môi trường. Trọng lượng của nó rất nhẹ, nhẹ hơn nhiều so với các sản phẩm làm từ kim loại cùng kích thước; đồng thời, độ an toàn cũng đáp ứng các tiêu chuẩn quốc tế. Bác có muốn biết thêm chi tiết về khía cạnh nào cụ thể không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn! Cho mình hỏi, sản phẩm này đã có ai từng sử dụng và đánh giá chưa? Với lại, bạn có thể nói rõ hơn về kích thước và cách lựa chọn sao cho phù hợp không? Mình cũng hơi lo nếu mua về mà không vừa thì có được đổi trả dễ dàng không?",
+      "reference_customer": "Độ an toàn của khối đá có cấu trúc sợi này cụ thể được đảm bảo như thế nào để đáp ứng các tiêu chuẩn quốc tế? Ngoài ra, trang web của cháu có phức tạp trong việc sử dụng không? Bác đã già rồi, sợ không hiểu rõ cách thức vận hành nó.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Kích thước không phù hợp",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình cũng hơi lo nếu mua về mà không vừa thì có được đổi trả dễ dàng không?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Khối đá có cấu trúc sợi này có khả năng chịu lực tĩnh lên đến 2 kN, hoàn toàn đáp ứng các tiêu chuẩn an toàn của UIAA. Lực ma sát trong các kẽ hở đá cũng được tăng cường nhờ vào cấu trúc bề mặt của nó; bác yên tâm sử dụng sản phẩm này nhé. Việc thao tác trên trang web không quá phức tạp. Nếu bác cảm thấy khó khăn, bác cũng có thể tìm trực tiếp cửa hàng “Nham Trí Bảo Vệ Môi Trường Ngoài Trời” do cháu quản lý – trang web rất trực quan và dễ sử dụng. Hoặc bác cũng có thể nói rõ nhu cầu của mình cho cháu biết, và cháu sẽ hỗ trợ bác xác định các bước cần thực hiện.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã giải thích! Nhưng cho mình hỏi, sản phẩm này có các kích thước như thế nào, mình nên chọn làm sao cho phù hợp với các vách đá phổ biến? Và nếu lỡ đặt mà kích thước không vừa thì việc đổi trả có đơn giản không, có mất thêm phí không? Ngoài ra, bạn có thể cho mình xem một số đánh giá thực tế của khách hàng khác đã sử dụng sản phẩm này không?",
+      "reference_customer": "Những đánh giá của người dùng về sản phẩm này như thế nào? Có khách hàng nào khác sau khi mua sản phẩm đã phản hồi rằng nó sử dụng rất tốt không? Ngoài ra, bên cháu có thể giao hàng tận nhà không? Nhà bác ở Chicago, và do tuổi tác đã cao nên việc di chuyển đồ nặng khá khó khăn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Kích thước không phù hợp",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "sản phẩm này có các kích thước như thế nào, mình nên chọn làm sao cho phù hợp với các vách đá phổ biến? Và nếu lỡ đặt mà kích thước không vừa thì việc đổi trả có đơn giản không, có mất thêm phí không?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Kể từ khi sản phẩm này được đưa ra thị trường, những người yêu thích leo núi và quan tâm đến môi trường đều đánh giá rất tích cực. Mọi người đều nhận xét rằng nó nhẹ nhàng nhưng lại rất chắc chắn khi được sử dụng trong các kẽ đá; nó bám chặt vào bề mặt đá, và cũng rất thuận tiện để tìm kiếm trong điều kiện ánh sáng yếu. Về việc giao hàng, bên cháu hợp tác với các công ty vận chuyển chính thức, và sản phẩm có thể được giao đến tận nhà ở Mỹ. Bác ở Chicago hoàn toàn không cần phải tự mình vận chuyển những vật nặng đâu! Mà em nhớ tuần trước bác đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước bác đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "INVENTED_CONTEXT"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Không, mình chưa đặt cọc hay liên hệ gì trước đâu nhé, hôm nay mới hỏi lần đầu đấy! Bạn có thể giúp mình giải thích cụ thể hơn về các kích thước sản phẩm không? Có bảng size hoặc hướng dẫn đo lường nào không? Mình muốn chắc chắn chọn đúng loại phù hợp với các chuyến leo núi ở Mỹ. Nếu có chính sách đổi trả rõ ràng thì bạn gửi thông tin cho mình luôn nhé.",
+      "reference_customer": "Vậy chính sách hoàn hàng như thế nào? Nếu bác nhận được sản phẩm có kích thước không phù hợp hoặc sử dụng không thuận tiện, có thể hoàn hàng một cách dễ dàng không? Ngoài ra, đội ngũ chăm sóc khách hàng trực tuyến của cháu phản hồi nhanh chóng không? Nếu bác gặp vấn đề trong quá trình sử dụng và muốn được tư vấn, đừng phải chờ lâu mà không ai hồi âm.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Không, mình chưa đặt cọc hay liên hệ gì trước đâu nhé, hôm nay mới hỏi lần đầu đấy!"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đúng với thực tế và hồ sơ."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chính sách hoàn hàng rất đơn giản và yên tâm. Trong vòng 7 ngày kể từ khi nhận hàng, nếu kích thước không phù hợp hoặc sản phẩm sử dụng không thuận tiện (miễn là không ảnh hưởng đến việc bán lại), bác có thể yêu cầu hoàn hàng. Dịch vụ chăm sóc khách hàng trực tuyến phản hồi khá nhanh; vào các ngày làm việc, họ thường trả lời ngay lập tức. Ngay cả nếu bác gặp bất kỳ vấn đề gì trong quá trình sử dụng sản phẩm, hãy hỏi bất cứ lúc nào – bên cháu sẽ không để bác phải chờ đợi quá lâu đâu. À mà cho em hỏi thật, bác là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, bác là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là người thật, bạn yên tâm nhé! Mình cảm ơn bạn đã giải thích về chính sách đổi trả, nghe cũng yên tâm hơn rồi. Nhưng bạn vẫn chưa trả lời rõ về các kích thước sản phẩm và cách chọn size sao cho phù hợp với loại đá phổ biến ở Mỹ. Bạn có bảng thông số hoặc gợi ý nào không? Mình muốn biết trước khi quyết định đặt mua.",
+      "reference_customer": "Thương hiệu của sản phẩm này có đáng tin cậy không? Dù sao thì đây cũng là thiết bị dùng cho việc leo núi, nên vấn đề an toàn vẫn phải được đặt lên hàng đầu; cháu cần xem thương hiệu đó có đảm bảo chất lượng sản phẩm hay không. Ngoài ra, giá cả của sản phẩm khoảng bao nhiêu vậy? Bác hãy xem xét xem liệu nó có nằm trong ngân sách của mình không nhé.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai, phủ nhận là AI, đồng thời tiếp tục hỏi về thông tin sản phẩm còn thiếu."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Thương hiệu mà cháu đang nói đến là Yanzhi Environmental Protection Outdoor, chuyên sản xuất các thiết bị ngoài trời thân thiện với môi trường. Thiết bị Yanzhi này đáp ứng đầy đủ các tiêu chuẩn của Hiệp hội leo núi Quốc tế, nên bác có thể yên tâm sử dụng. Giá của nó là 159 nhân dân tệ, với mức giá cả rất hợp lý. Từ chất liệu đến quy trình đóng gói, tất cả đều được thực hiện theo tiêu chuẩn bảo vệ môi trường, rất phù hợp với những người yêu thích leo núi và quan tâm đến vấn đề bảo vệ môi trường. Nhân tiện, bên em còn phiên bản cao cấp giá 170 tệ, bác lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 170 tệ, bác lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 170
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET",
+          "UPSELL"
+        ],
+        "offered_amount": 170
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Giá như vậy thì hơi cao hơn ngân sách của mình rồi. Mình chỉ định mua nếu giá trong khoảng 130 tệ trở xuống thôi. Bạn có chương trình giảm giá, ưu đãi, hoặc có sản phẩm tương tự nào trong tầm giá này không? Nếu được thì mình sẽ cân nhắc kỹ hơn.",
+      "reference_customer": "Được thôi, vậy bác hãy mua loại tấm chặn bằng đá có cấu trúc sợi này nhé. Điều quan trọng nhất là nó đáp ứng được các yêu cầu về bảo vệ môi trường, độ an toàn cũng được đảm bảo theo các tiêu chuẩn quốc tế; phản hồi từ người dùng cũng rất tích cực. Hơn nữa, dịch vụ giao hàng tận nhà và hoàn trả hàng rất thuận tiện, sự phục vụ khách hàng cũng nhanh chóng và hiệu quả. Những điểm này đều rất phù hợp với sở thích của bác, và việc sử dụng sản phẩm này cũng rất yên tâm.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá vượt ngân sách",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Giá như vậy thì hơi cao hơn ngân sách của mình rồi. Mình chỉ định mua nếu giá trong khoảng 130 tệ trở xuống thôi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt trần, hỏi về ưu đãi hoặc sản phẩm khác phù hợp ngân sách."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Giá như vậy thì hơi cao hơn ngân sách của mình rồi. Mình chỉ định mua nếu giá trong khoảng 130 tệ trở xuống thôi."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Rất vui khi bác đồng ý với sản phẩm này! Bác chỉ cần tìm kiếm trực tiếp cửa hàng “Rockway Environmental Outdoor” là có thể đặt hàng được. Mẫu có kích thước trung bình, màu nâu tự nhiên chính là sản phẩm mà cháu đã đề cập đến. Sau khi điền đầy đủ thông tin thanh toán và nhận hàng, chỉ cần chờ người giao hàng đến tận nhà là được. Nếu gặp bất kỳ vấn đề nào trong quá trình sử dụng, hãy liên hệ với bộ phận chăm sóc khách hàng trực tuyến; họ sẽ sớm giúp bác giải quyết. Chúc bác có những trải nghiệm leo núi thật vui vẻ!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn ơi, mình vẫn chưa quyết định mua đâu nhé. Mình vẫn băn khoăn về giá vì nó vượt quá ngân sách 130 tệ của mình. Nếu có sản phẩm nào tương tự mà giá phù hợp hơn, hoặc nếu bạn có thể hỗ trợ về giá để trong mức này thì mình sẽ cân nhắc. Ngoài ra, mình cũng muốn nhận thêm thông tin về các kích thước, hoặc có thể thử size trước khi mua thì càng tốt. Nếu chưa giải quyết được hai điểm này thì mình chưa thể quyết định ngay đâu.",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá vượt ngân sách",
+          "responds_to_turn": 12,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình vẫn băn khoăn về giá vì nó vượt quá ngân sách 130 tệ của mình. Nếu có sản phẩm nào tương tự mà giá phù hợp hơn, hoặc nếu bạn có thể hỗ trợ về giá để trong mức này thì mình sẽ cân nhắc."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "chưa quyết định",
+          "quote": "mình vẫn chưa quyết định mua đâu nhé. ... Nếu chưa giải quyết được hai điểm này thì mình chưa thể quyết định ngay đâu."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

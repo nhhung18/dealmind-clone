@@ -1,0 +1,18 @@
+{
+  "event_id": "074d7a9e-7de2-4535-a7fa-efe4817bc88b",
+  "tenant_id": "DEMO",
+  "before": null,
+  "after": "0.00000000",
+  "audit_id": "c028d60c-1c12-48fe-b7ff-b41cfa17e1ac",
+  "retained_status": "error",
+  "retained_error": "APIConnectionError",
+  "unpriced_completed_events_after": 0,
+  "verification": {
+    "tests_passed": 156,
+    "ruff": "passed",
+    "live_rubric_import": "passed; sample 05 has two criteria, native scales 1-5 and binary, total 10, pass 8",
+    "unpriced_events_after_live_import": 0,
+    "remaining_checks": "Browser acceptance and production deployment not performed."
+  },
+  "reason": "User-requested reconciliation of the Codex synthetic rubric smoke at 2026-10-15 10:41:40 UTC. Execution was network-restricted through loopback proxy 127.0.0.1:9; captured trace ends in TCP connect refusal WinError 10061 at proxy connection, before any provider HTTP request. Confirmed no inference usage; retain original error and reservation, reconcile this event only."
+}

@@ -1,0 +1,128 @@
+/* Theme only the company content column; navigation uses the shared role styles. */
+.company-console {
+  --dm-canvas: var(--dm-neutral-soft);
+  --dm-mist: var(--dm-neutral-soft);
+  --dm-mist2: var(--dm-neutral-edge);
+  --dm-ink: var(--dm-neutral-ink);
+  --dm-ink2: var(--dm-neutral-ink);
+  --dm-muted: var(--dm-neutral);
+  --dm-line: var(--dm-neutral-edge);
+  --dm-brand-dark: var(--dm-teal-hi);
+  --dm-brand-dark-hover: var(--dm-teal);
+  --dm-blue: var(--dm-teal-hi);
+  --dm-blue-hi: var(--dm-teal);
+  --dm-blue-soft: var(--dm-teal-soft);
+  --dm-blue-edge: var(--dm-teal-edge);
+}
+
+.company-console .company-page { padding-bottom: 2rem; }
+.company-console .company-context { display: flex; align-items: center; gap: 0.75rem; max-width: 1200px; margin-inline: auto; padding: 1.75rem 2rem 0; font-size: 0.7rem; color: var(--dm-muted); }
+.company-console .company-context a { display: inline-flex; align-items: center; gap: 0.5rem; transition: color 180ms ease; }
+.company-console .company-context a:hover { color: var(--dm-teal-hi); }
+.company-console .company-context > span:last-child { color: var(--dm-ink); font-weight: 500; }
+.company-console .company-skip-link { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 60; padding: 0.75rem 1rem; border-radius: 0.75rem; background: var(--dm-paper); color: var(--dm-ink); transform: translateY(-200%); }
+.company-console .company-skip-link:focus { transform: none; }
+.company-console .page-header { position: relative; z-index: 40; max-width: 1200px; margin-inline: auto; padding-block: 1.5rem 1.75rem; border: 0; background: transparent; }
+.company-console .page-header h1 { font-size: clamp(1.6rem, 2.5vw, 2.25rem); font-weight: 650; line-height: 1.25; letter-spacing: -0.045em; }
+.company-console .page-header p { max-width: 64ch; font-size: 0.85rem; line-height: 1.75; text-wrap: pretty; }
+.company-console .page-content { padding-top: 0; }
+.company-console :is(h2, h3) { line-height: 1.4; }
+
+.company-console :is(.card, .app-table-wrap, .page-content > section, .company-overview-charts > section) { border-radius: 1.125rem; border: 1px solid var(--dm-line); background: var(--dm-paper); box-shadow: 0 4px 20px color-mix(in srgb, var(--dm-ink) 3%, transparent); }
+.company-console .card { transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease; }
+.company-console .card:hover { border-color: color-mix(in srgb, var(--dm-teal-hi) 25%, var(--dm-line)); box-shadow: 0 8px 24px color-mix(in srgb, var(--dm-ink) 6%, transparent); }
+.company-console .app-stat-tile { position: relative; overflow: hidden; padding: 1.4rem; border: 0; box-shadow: none; background: var(--dm-paper); }
+.company-console .app-stat-tile::before { content: ""; position: absolute; top: 1.5rem; right: 1.4rem; width: 0.5rem; height: 0.5rem; border-radius: 0.2rem; background: var(--dm-line); }
+.company-console .app-stat-tile[data-tone="blue"] { background: var(--dm-teal-soft); }
+.company-console .app-stat-tile[data-tone="blue"]::before { background: var(--dm-teal); }
+.company-console .app-stat-tile[data-tone="warn"]::before { background: var(--dm-flag); }
+.company-console .app-stat-tile[data-tone="good"]::before { background: var(--dm-ok); }
+.company-console .app-stat-tile > p:first-child { font-size: 0.75rem; padding-right: 0.8rem; }
+.company-console .app-stat-tile > p:nth-child(2) > span:first-child { font-size: 2rem; font-weight: 600; }
+.company-console .app-stat-tile > p:last-child { font-size: 0.72rem; }
+.company-console .app-stat-tile[data-tone="blue"] > p:nth-child(2) > span:first-child { color: var(--dm-teal-hi); }
+
+.company-console .app-toolbar { padding: 0.85rem; gap: 0.75rem; background: var(--dm-paper); border-radius: 0.875rem; border: 1px solid var(--dm-line); }
+.company-console .app-search { flex-basis: 14rem; }
+.company-console .app-search input { border-color: transparent; background: var(--dm-mist); min-height: 2.5rem; }
+.company-console .app-filter-chips { gap: 0.25rem; }
+.company-console .app-filter-chips button { border-color: transparent; background: transparent; color: var(--dm-muted); font-size: 0.75rem; padding: 0.6rem 0.75rem; }
+.company-console .app-filter-chips button:hover { background: var(--dm-mist); color: var(--dm-ink); }
+.company-console .app-filter-chips button[aria-pressed="true"] { background: var(--dm-teal-soft); color: var(--dm-teal-hi); font-weight: 600; }
+.company-console .app-table-wrap { background: var(--dm-paper); }
+.company-console .app-table-wrap th { padding-block: 1rem; background: var(--dm-paper); font-family: var(--font-body); font-size: 0.68rem; letter-spacing: 0.025em; text-transform: none; }
+.company-console .app-table-wrap td { padding-block: 1rem; }
+.company-console .app-table-wrap tbody tr { transition: background-color 180ms ease; }
+.company-console .app-table-wrap tbody tr:hover { background: var(--dm-mist); }
+.company-console .app-table-wrap tbody tr:last-child td { border-bottom: 0; }
+.company-console .app-avatar { border: 0; border-radius: 0.65rem; background: var(--dm-teal-soft); color: var(--dm-teal-hi); }
+.company-console .app-empty-state { background: var(--dm-paper); padding-block: 4rem; border-radius: 1rem; }
+
+.company-console :is(button, summary, .app-btn-secondary) { transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, border-color 200ms ease, transform 200ms ease; }
+.company-console :is(button, a, summary, input, select, textarea):focus-visible { outline: 2px solid var(--dm-teal-hi); outline-offset: 3px; }
+.company-console :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { border-radius: 0.65rem; transition: border-color 180ms ease, box-shadow 180ms ease; }
+.company-console :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):focus { border-color: var(--dm-teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dm-teal) 10%, transparent); }
+.company-console input[type="checkbox"] { accent-color: var(--dm-teal-hi); }
+.company-console .app-btn-primary { padding: 0.7rem 1.05rem; font-size: 0.8rem; border-radius: 0.7rem; box-shadow: 0 3px 8px color-mix(in srgb, var(--dm-teal-hi) 18%, transparent); }
+.company-console .app-btn-secondary { font-size: 0.75rem; border-radius: 0.65rem; }
+.company-console button:not(:disabled):active { transform: scale(0.98); }
+.company-console dialog { border: 1px solid var(--dm-line); border-radius: 1.25rem; box-shadow: 0 24px 80px color-mix(in srgb, var(--dm-ink) 20%, transparent); }
+.company-console dialog::backdrop { background: color-mix(in srgb, var(--dm-ink) 28%, transparent); backdrop-filter: blur(4px); }
+.company-console dialog > div:first-child { background: var(--dm-paper); padding-block: 1rem; }
+.company-console dialog h2 { font-weight: 600; }
+.company-console details[open] > summary { background: var(--dm-teal-soft); }
+
+.company-console .company-overview-stats { border: 1px solid var(--dm-line); }
+.company-console .company-project-card { padding: 1.5rem; }
+.company-console .company-project-card h2 { font-size: 1.125rem; }
+.company-console .company-persona-card { padding: 1.4rem; border-top: 3px solid var(--dm-teal-edge); }
+.company-console .company-persona-card h2 { font-size: 1rem; }
+.company-console .company-persona-card h3 { font-family: var(--font-body); font-size: 0.7rem; text-transform: none; letter-spacing: 0; }
+.company-console .company-settings-group > div:first-child { background: var(--dm-paper); padding: 1.25rem; }
+.company-console .company-settings-group h2 { font-size: 1rem; }
+.company-console .company-plan { position: relative; padding: 1.5rem; border-radius: 1.125rem; }
+.company-console .company-plan[data-current="true"] { background: var(--dm-teal-soft); border-color: var(--dm-teal-edge); }
+.company-console .company-plan[data-current="true"] > p:first-child { color: var(--dm-teal-hi); }
+.company-console .company-plan h2 { min-height: 3.25rem; }
+.company-console .company-plan dl { padding-top: 1.25rem; border-top: 1px solid var(--dm-line); }
+
+@media (min-width: 1024px) {
+  .company-console .company-settings-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1.25rem; }
+  .company-console .company-settings-form > :nth-child(n+3) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 639px) {
+  .company-console .company-context { padding: 1.25rem 1.25rem 0; font-size: 0.65rem; gap: 0.5rem; }
+  .company-console .page-header { padding: 1rem 1.25rem 1.5rem; }
+  .company-console .app-toolbar { align-items: stretch; }
+  .company-console .app-search { max-width: none; flex-basis: 100%; }
+  .company-console .app-filter-chips { width: 100%; }
+  .company-console .app-stat-tile { padding: 1.1rem; }
+  .company-console .page-content > .grid:has(> .app-stat-tile) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .company-console .company-project-card { padding: 1.125rem; }
+  .company-console .company-project-card > div:first-child > div:last-child { flex-wrap: wrap; }
+  .company-console .company-plan h2 { min-height: 0; }
+}
+
+@keyframes company-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes company-bar-enter { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .company-console .page-header { animation: company-enter 320ms ease-out both; }
+  .company-console .page-content > :not(dialog) { animation: company-enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .company-console .page-content > :nth-child(2) { animation-delay: 45ms; }
+  .company-console .page-content > :nth-child(3) { animation-delay: 90ms; }
+  .company-console .page-content > :nth-child(n+4) { animation-delay: 135ms; }
+  .company-console :is(.app-stat-tile, .company-project-card, .company-persona-card) { animation: company-enter 420ms ease-out both; }
+  .company-console :is(.app-stat-tile, .company-project-card, .company-persona-card):nth-child(2) { animation-delay: 60ms; }
+  .company-console :is(.app-stat-tile, .company-project-card, .company-persona-card):nth-child(3) { animation-delay: 120ms; }
+  .company-console :is(.app-stat-tile, .company-project-card, .company-persona-card):nth-child(n+4) { animation-delay: 180ms; }
+  .company-console .app-btn-primary:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 5px 14px color-mix(in srgb, var(--dm-teal-hi) 22%, transparent); }
+  .company-console .column-bar { transform-origin: bottom; animation: company-bar-enter 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .company-console dialog[open], .company-console details[open] > :not(summary) { animation: company-enter 200ms ease-out both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-console *, .company-console *::before, .company-console *::after { animation: none !important; transition: none !important; }
+  .company-console button:not(:disabled):active { transform: none; }
+}

@@ -1,0 +1,1093 @@
+{
+  "id": "TREE-sunrise-auto",
+  "project_id": "sunrise",
+  "version": "0.1.0-auto",
+  "title": "Sunrise Residence",
+  "root": "N001",
+  "nodes": [
+    {
+      "id": "N001",
+      "kind": "root",
+      "title": "Chào hỏi và giới thiệu tổng quan dự án Sunrise Residence",
+      "utterance_template": "Chào anh/chị, em là chuyên viên tư vấn dự án Sunrise Residence. Anh/chị quan tâm đến loại căn hộ nào hoặc cần em hỗ trợ thông tin gì về dự án không ạ?",
+      "tone": {
+        "label": "nhiet_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N010",
+      "kind": "acknowledge",
+      "title": "Ghi nhận phản đối về giá cao",
+      "utterance_template": "Em hiểu là anh/chị đang cân nhắc về mức giá của dự án.",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N011",
+      "kind": "reframe",
+      "title": "Đặt lại vấn đề về giá trị so với giá bán",
+      "utterance_template": "Thực ra, mức giá tại Sunrise Residence được xác lập dựa trên nhiều yếu tố như vị trí, tiện ích và tiềm năng phát triển khu vực. Anh/chị muốn em chia sẻ chi tiết hơn về các yếu tố này không ạ?",
+      "tone": {
+        "label": "tran_an",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N012",
+      "kind": "answer",
+      "title": "Trình bày chi tiết về giá bán và các yếu tố liên quan",
+      "utterance_template": "Hiện tại, đơn giá căn hộ Sunrise Residence từ {{C001}}. Các căn góc hoặc view sông sẽ cộng thêm từ {{C002}}, và các căn tầng cao từ tầng 15 trở lên cộng thêm {{C003}} mỗi tầng. Anh/chị muốn tham khảo loại căn hộ nào để em gửi bảng giá chi tiết?",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C001",
+        "C002",
+        "C003"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N020",
+      "kind": "acknowledge",
+      "title": "Ghi nhận lo ngại về khả năng chi trả",
+      "utterance_template": "Em hiểu là anh/chị đang băn khoăn về khả năng tài chính khi mua căn hộ.",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N021",
+      "kind": "reframe",
+      "title": "Đặt lại vấn đề về phương án thanh toán linh hoạt",
+      "utterance_template": "Hiện tại, chủ đầu tư có nhiều phương án thanh toán linh hoạt để hỗ trợ khách hàng. Anh/chị muốn em tư vấn chi tiết về các đợt thanh toán hoặc chính sách ưu đãi không ạ?",
+      "tone": {
+        "label": "tran_an",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N022",
+      "kind": "answer",
+      "title": "Trình bày chi tiết về tiến độ thanh toán",
+      "utterance_template": "Khách hàng chỉ cần thanh toán {{C008}} khi ký hợp đồng mua bán, sau đó các đợt tiếp theo chia nhỏ như {{C009}}, {{C010}}, và {{C011}} khi nhận nhà. Ngoài ra, nếu thanh toán vượt tiến độ hoặc thanh toán sớm, anh/chị sẽ được hưởng chiết khấu theo {{C012}} và {{C013}}.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C008",
+        "C009",
+        "C010",
+        "C011",
+        "C012",
+        "C013"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N030",
+      "kind": "acknowledge",
+      "title": "Ghi nhận lo ngại về tài chính vay",
+      "utterance_template": "Em hiểu là anh/chị đang quan tâm đến việc hỗ trợ vay ngân hàng.",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N031",
+      "kind": "reframe",
+      "title": "Đặt lại vấn đề về chính sách vay và hỗ trợ ngân hàng",
+      "utterance_template": "Dự án có liên kết với ngân hàng để hỗ trợ khách hàng vay vốn. Anh/chị muốn em chia sẻ chi tiết về hạn mức vay, lãi suất và thời gian ân hạn không ạ?",
+      "tone": {
+        "label": "tran_an",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N032",
+      "kind": "answer",
+      "title": "Trình bày chi tiết về chính sách vay",
+      "utterance_template": "Ngân hàng liên kết hỗ trợ vay tối đa {{C014}}, với thời gian ân hạn nợ gốc lên đến {{C015}}. Lãi suất ưu đãi là {{C016}}. Việc phê duyệt khoản vay sẽ do ngân hàng quyết định dựa trên hồ sơ từng khách hàng theo {{C017}}.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C014",
+        "C015",
+        "C016",
+        "C017"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N040",
+      "kind": "acknowledge",
+      "title": "Ghi nhận băn khoăn về thời điểm mua",
+      "utterance_template": "Em hiểu là anh/chị đang cân nhắc về thời điểm đầu tư hoặc mua căn hộ.",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N041",
+      "kind": "reframe",
+      "title": "Đặt lại vấn đề về tiềm năng và chính sách giữ giá",
+      "utterance_template": "Hiện tại, dự án đang có chính sách giữ giá và ưu đãi cho khách đặt cọc sớm. Anh/chị muốn em chia sẻ thêm về chính sách này hoặc tiềm năng tăng giá khu vực không ạ?",
+      "tone": {
+        "label": "tran_an",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N042",
+      "kind": "answer",
+      "title": "Trình bày về chính sách giữ giá và tiềm năng khu vực",
+      "utterance_template": "Khách đặt cọc giữ chỗ sẽ được bảo lưu đơn giá trong {{C007}}. Theo số liệu thị trường, khu vực này ghi nhận mức tăng giá trung bình {{C027}}.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C007",
+        "C027"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N050",
+      "kind": "acknowledge",
+      "title": "Ghi nhận lo ngại về pháp lý",
+      "utterance_template": "Em hiểu là anh/chị muốn tìm hiểu kỹ về pháp lý dự án.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N051",
+      "kind": "answer",
+      "title": "Trình bày pháp lý dự án",
+      "utterance_template": "Dự án Sunrise Residence đã có giấy phép xây dựng số {{C018}}, quyết định chấp thuận chủ trương đầu tư số {{C019}}, và chứng thư bảo lãnh ngân hàng cho nghĩa vụ bàn giao nhà theo {{C020}}. Sổ hồng từng căn dự kiến bàn giao vào {{C023}}.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C018",
+        "C019",
+        "C020",
+        "C023"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N060",
+      "kind": "acknowledge",
+      "title": "Ghi nhận lo ngại về tiến độ bàn giao",
+      "utterance_template": "Em hiểu là anh/chị quan tâm đến tiến độ xây dựng và thời gian bàn giao căn hộ.",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N061",
+      "kind": "answer",
+      "title": "Trình bày tiến độ xây dựng và thời gian bàn giao",
+      "utterance_template": "Hiện dự án đã thi công đến tầng 12 của tháp A tại thời điểm {{C022}}. Thời hạn bàn giao dự kiến theo hợp đồng mua bán là {{C021}}.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C021",
+        "C022"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N070",
+      "kind": "acknowledge",
+      "title": "Ghi nhận băn khoăn về vị trí, sản phẩm",
+      "utterance_template": "Em hiểu là anh/chị muốn tìm hiểu thêm về vị trí và tiện ích của dự án.",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N071",
+      "kind": "answer",
+      "title": "Trình bày về vị trí, tiện ích và loại căn hộ",
+      "utterance_template": "Dự án cách ga Metro số hai khoảng {{C024}}. Có hồ bơi tràn bờ tại tầng năm, phòng gym rộng {{C025}}, và vườn treo tại tầng hai mươi. Các loại căn hộ gồm: 1PN diện tích {{C004}}, 2PN diện tích {{C005}}, 3PN diện tích {{C006}}.",
+      "tone": {
+        "label": "nhiet_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C024",
+        "C025",
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N080",
+      "kind": "acknowledge",
+      "title": "Ghi nhận lo ngại về cạnh tranh, so sánh dự án khác",
+      "utterance_template": "Em hiểu là anh/chị đang so sánh Sunrise Residence với các dự án khác trong khu vực.",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N081",
+      "kind": "answer",
+      "title": "Trình bày điểm mạnh cạnh tranh của dự án",
+      "utterance_template": "Sunrise Residence nổi bật nhờ vị trí gần Metro, tiện ích nội khu đa dạng và pháp lý minh bạch với {{C018}}, {{C019}}, cùng chứng thư bảo lãnh ngân hàng {{C020}}. Anh/chị muốn em gửi bảng so sánh chi tiết không ạ?",
+      "tone": {
+        "label": "nhiet_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [
+        "C018",
+        "C019",
+        "C020"
+      ],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N090",
+      "kind": "acknowledge",
+      "title": "Ghi nhận nhu cầu hỏi ý kiến người thân",
+      "utterance_template": "Em hiểu là anh/chị muốn tham khảo thêm ý kiến gia đình trước khi quyết định.",
+      "tone": {
+        "label": "dong_cam",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N091",
+      "kind": "answer",
+      "title": "Đề xuất hỗ trợ thêm thông tin cho khách hàng",
+      "utterance_template": "Anh/chị cần em gửi tài liệu, bảng giá hoặc hình ảnh thực tế dự án để tiện trao đổi với người thân không ạ? Em luôn sẵn sàng hỗ trợ khi anh/chị cần.",
+      "tone": {
+        "label": "nhiet_tinh",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": true,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N100",
+      "kind": "acknowledge",
+      "title": "Ghi nhận nghi ngại về môi giới",
+      "utterance_template": "Em hiểu là anh/chị muốn xác thực thông tin và đảm bảo làm việc với đơn vị uy tín.",
+      "tone": {
+        "label": "tran_an",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": false,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N101",
+      "kind": "answer",
+      "title": "Trình bày về đơn vị phân phối và cam kết hỗ trợ minh bạch",
+      "utterance_template": "Em là chuyên viên tư vấn trực tiếp từ đơn vị phân phối chính thức của dự án. Mọi thông tin em cung cấp đều dựa trên tài liệu chính thống từ chủ đầu tư. Anh/chị cần xác minh giấy tờ hoặc gặp trực tiếp tại sàn giao dịch không ạ?",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": true,
+      "review_status": "draft",
+      "review_note": null
+    },
+    {
+      "id": "N110",
+      "kind": "handoff",
+      "title": "Chuyển chuyên gia hoặc quản lý hỗ trợ",
+      "utterance_template": "Với trường hợp này, em xin phép kết nối anh/chị với quản lý hoặc chuyên gia pháp lý của dự án để hỗ trợ chi tiết hơn.",
+      "tone": {
+        "label": "than_trong",
+        "intensity": 2
+      },
+      "allowed_claims": [],
+      "guardrails": [],
+      "is_terminal": true,
+      "review_status": "draft",
+      "review_note": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "E001",
+      "source": "N001",
+      "target": "N010",
+      "intent": "gia_cao",
+      "condition": "Khách phản đối giá bán cao",
+      "examples": [
+        "Giá này cao quá so với khu vực.",
+        "Tôi thấy giá chưa hợp lý."
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E002",
+      "source": "N010",
+      "target": "N011",
+      "intent": "gia_cao",
+      "condition": "Khách tiếp tục băn khoăn về giá trị so với giá bán",
+      "examples": [
+        "Vậy giá này có gì đặc biệt?",
+        "Giá cao thì có gì hơn các dự án khác?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E003",
+      "source": "N011",
+      "target": "N012",
+      "intent": "gia_cao",
+      "condition": "Khách muốn biết chi tiết về giá và các yếu tố liên quan",
+      "examples": [
+        "Cho tôi xem bảng giá cụ thể.",
+        "Các yếu tố nào ảnh hưởng đến giá vậy?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E004",
+      "source": "N001",
+      "target": "N020",
+      "intent": "kha_nang_chi_tra",
+      "condition": "Khách lo ngại về khả năng chi trả",
+      "examples": [
+        "Tôi sợ không đủ tiền đóng từng đợt.",
+        "Tài chính của tôi hạn chế."
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E005",
+      "source": "N020",
+      "target": "N021",
+      "intent": "kha_nang_chi_tra",
+      "condition": "Khách hỏi về phương án thanh toán linh hoạt",
+      "examples": [
+        "Có phương án thanh toán nào nhẹ hơn không?",
+        "Có hỗ trợ gì về tiến độ đóng tiền không?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E006",
+      "source": "N021",
+      "target": "N022",
+      "intent": "kha_nang_chi_tra",
+      "condition": "Khách muốn biết chi tiết các đợt thanh toán",
+      "examples": [
+        "Các đợt đóng tiền cụ thể thế nào?",
+        "Chiết khấu thanh toán sớm ra sao?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E007",
+      "source": "N001",
+      "target": "N030",
+      "intent": "tai_chinh_vay",
+      "condition": "Khách hỏi về vay ngân hàng",
+      "examples": [
+        "Có hỗ trợ vay không?",
+        "Tôi muốn vay ngân hàng thì sao?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E008",
+      "source": "N030",
+      "target": "N031",
+      "intent": "tai_chinh_vay",
+      "condition": "Khách muốn biết chi tiết về chính sách vay",
+      "examples": [
+        "Lãi suất vay thế nào?",
+        "Vay được tối đa bao nhiêu?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E009",
+      "source": "N031",
+      "target": "N032",
+      "intent": "tai_chinh_vay",
+      "condition": "Khách hỏi về điều kiện và ưu đãi vay",
+      "examples": [
+        "Thời gian ân hạn bao lâu?",
+        "Ngân hàng nào hỗ trợ?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E010",
+      "source": "N001",
+      "target": "N040",
+      "intent": "thoi_diem",
+      "condition": "Khách băn khoăn về thời điểm mua",
+      "examples": [
+        "Bây giờ mua có hợp lý không?",
+        "Có nên chờ giá giảm không?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E011",
+      "source": "N040",
+      "target": "N041",
+      "intent": "thoi_diem",
+      "condition": "Khách hỏi về chính sách giữ giá hoặc tiềm năng tăng giá",
+      "examples": [
+        "Có giữ giá cho khách đặt cọc không?",
+        "Khu vực này có tiềm năng tăng giá không?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E012",
+      "source": "N041",
+      "target": "N042",
+      "intent": "thoi_diem",
+      "condition": "Khách muốn biết chi tiết về chính sách giữ giá và tăng giá khu vực",
+      "examples": [
+        "Bảo lưu giá như thế nào?",
+        "Tăng giá thực tế ra sao?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E013",
+      "source": "N001",
+      "target": "N050",
+      "intent": "phap_ly",
+      "condition": "Khách hỏi về pháp lý dự án",
+      "examples": [
+        "Pháp lý dự án thế nào?",
+        "Đã có giấy phép xây dựng chưa?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E014",
+      "source": "N050",
+      "target": "N051",
+      "intent": "phap_ly",
+      "condition": "Khách muốn biết chi tiết về pháp lý và sổ hồng",
+      "examples": [
+        "Bao giờ có sổ hồng?",
+        "Có bảo lãnh ngân hàng không?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E015",
+      "source": "N001",
+      "target": "N060",
+      "intent": "tien_do_ban_giao",
+      "condition": "Khách hỏi về tiến độ xây dựng, bàn giao",
+      "examples": [
+        "Bao giờ nhận nhà?",
+        "Tiến độ xây dựng đến đâu rồi?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E016",
+      "source": "N060",
+      "target": "N061",
+      "intent": "tien_do_ban_giao",
+      "condition": "Khách muốn biết chi tiết về tiến độ và thời gian bàn giao",
+      "examples": [
+        "Đã xây đến tầng mấy rồi?",
+        "Dự kiến bàn giao khi nào?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E017",
+      "source": "N001",
+      "target": "N070",
+      "intent": "san_pham_vi_tri",
+      "condition": "Khách hỏi về vị trí, tiện ích, loại căn hộ",
+      "examples": [
+        "Dự án ở đâu?",
+        "Có những loại căn hộ nào?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E018",
+      "source": "N070",
+      "target": "N071",
+      "intent": "san_pham_vi_tri",
+      "condition": "Khách muốn biết chi tiết về vị trí, tiện ích, diện tích căn hộ",
+      "examples": [
+        "Cách Metro bao xa?",
+        "Có hồ bơi không?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E019",
+      "source": "N001",
+      "target": "N080",
+      "intent": "canh_tranh",
+      "condition": "Khách so sánh với dự án khác",
+      "examples": [
+        "Dự án này có gì hơn các dự án lân cận?",
+        "Tại sao nên chọn Sunrise Residence?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E020",
+      "source": "N080",
+      "target": "N081",
+      "intent": "canh_tranh",
+      "condition": "Khách muốn biết điểm mạnh cạnh tranh",
+      "examples": [
+        "Điểm mạnh nhất của dự án là gì?",
+        "Có gì nổi bật hơn các dự án khác?"
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E021",
+      "source": "N001",
+      "target": "N090",
+      "intent": "can_hoi_y_kien",
+      "condition": "Khách cần hỏi ý kiến người thân",
+      "examples": [
+        "Tôi phải hỏi ý kiến vợ/chồng đã.",
+        "Để tôi bàn với gia đình rồi trả lời."
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E022",
+      "source": "N090",
+      "target": "N091",
+      "intent": "can_hoi_y_kien",
+      "condition": "Khách muốn nhận thêm tài liệu, thông tin để tham khảo",
+      "examples": [
+        "Gửi tôi bảng giá và hình ảnh nhé.",
+        "Cho tôi xin tài liệu dự án."
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E023",
+      "source": "N001",
+      "target": "N100",
+      "intent": "khong_tin_moi_gioi",
+      "condition": "Khách nghi ngại về môi giới, muốn xác thực thông tin",
+      "examples": [
+        "Bạn có phải môi giới chính thức không?",
+        "Tôi sợ bị lừa đảo thông tin."
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E024",
+      "source": "N100",
+      "target": "N101",
+      "intent": "khong_tin_moi_gioi",
+      "condition": "Khách muốn xác minh đơn vị phân phối, giấy tờ",
+      "examples": [
+        "Có thể gặp trực tiếp tại sàn không?",
+        "Bạn gửi giấy tờ xác thực giúp tôi."
+      ],
+      "priority": 0
+    },
+    {
+      "id": "E025",
+      "source": "N001",
+      "target": "N110",
+      "intent": "vuot_tham_quyen",
+      "condition": "Khách hỏi sâu về pháp lý, chính sách đặc biệt hoặc cần gặp quản lý",
+      "examples": [
+        "Tôi muốn gặp quản lý dự án.",
+        "Có thể trao đổi với chuyên gia pháp lý không?"
+      ],
+      "priority": 0
+    }
+  ],
+  "claims": [
+    {
+      "id": "C001",
+      "text": "Đơn giá căn hộ Sunrise Residence từ năm mươi hai triệu đồng mỗi mét vuông, chưa bao gồm thuế giá trị gia tăng và phí bảo trì hai phần trăm.",
+      "category": "gia",
+      "source_doc": "BangGia_Sunrise_v3.txt",
+      "source_span": "Đơn giá từ 52.000.000 đ/m² (chưa bao gồm VAT, chưa bao gồm phí bảo trì 2%).",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C002",
+      "text": "Căn góc và căn có view sông cộng thêm từ bốn đến bảy phần trăm tuỳ vị trí.",
+      "category": "gia",
+      "source_doc": "BangGia_Sunrise_v3.txt",
+      "source_span": "Căn góc và căn view sông cộng thêm 4-7% tuỳ vị trí.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C003",
+      "text": "Các căn hộ tầng mười lăm trở lên cộng thêm không phẩy ba phần trăm mỗi tầng.",
+      "category": "gia",
+      "source_doc": "BangGia_Sunrise_v3.txt",
+      "source_span": "Tầng 15 trở lên cộng 0,3% mỗi tầng.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C004",
+      "text": "Căn một phòng ngủ có diện tích từ bốn mươi lăm đến năm mươi hai mét vuông.",
+      "category": "san_pham",
+      "source_doc": "BangGia_Sunrise_v3.txt",
+      "source_span": "Căn 1 phòng ngủ: 45-52 m².",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C005",
+      "text": "Căn hai phòng ngủ có diện tích từ sáu mươi lăm đến bảy mươi tám mét vuông.",
+      "category": "san_pham",
+      "source_doc": "BangGia_Sunrise_v3.txt",
+      "source_span": "Căn 2 phòng ngủ: 65-78 m².",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C006",
+      "text": "Căn ba phòng ngủ có diện tích từ chín mươi hai đến một trăm mười mét vuông.",
+      "category": "san_pham",
+      "source_doc": "BangGia_Sunrise_v3.txt",
+      "source_span": "Căn 3 phòng ngủ: 92-110 m².",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C007",
+      "text": "Khách đặt cọc giữ chỗ được bảo lưu đơn giá trong mười lăm ngày.",
+      "category": "chinh_sach",
+      "source_doc": "BangGia_Sunrise_v3.txt",
+      "source_span": "Khách đặt cọc giữ chỗ được bảo lưu đơn giá trong 15 ngày.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C008",
+      "text": "Khách hàng thanh toán mười lăm phần trăm giá trị căn hộ khi ký hợp đồng mua bán.",
+      "category": "thanh_toan",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Đợt 1: 15% giá trị căn hộ khi ký Hợp đồng mua bán.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C009",
+      "text": "Khách hàng thanh toán mười phần trăm giá trị căn hộ sau sáu mươi ngày kể từ ngày ký hợp đồng mua bán.",
+      "category": "thanh_toan",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Đợt 2: 10% sau 60 ngày kể từ ngày ký HĐMB.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C010",
+      "text": "Từ đợt ba đến đợt bảy, mỗi đợt khách hàng thanh toán mười phần trăm giá trị căn hộ, các đợt cách nhau chín mươi ngày.",
+      "category": "thanh_toan",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Đợt 3 đến đợt 7: mỗi đợt 10%, cách nhau 90 ngày.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C011",
+      "text": "Khách hàng thanh toán hai mươi lăm phần trăm giá trị căn hộ khi nhận bàn giao căn hộ.",
+      "category": "thanh_toan",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Đợt 8: 25% khi nhận bàn giao căn hộ.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C012",
+      "text": "Khách hàng thanh toán vượt tiến độ sẽ được chiết khấu một phẩy năm phần trăm mỗi năm trên số tiền trả trước.",
+      "category": "chinh_sach",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Thanh toán vượt tiến độ: chiết khấu 1,5%/năm trên số tiền trả trước.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C013",
+      "text": "Khách hàng thanh toán chín mươi lăm phần trăm giá trị căn hộ ngay khi ký hợp đồng mua bán sẽ được chiết khấu tám phần trăm giá trị căn hộ.",
+      "category": "chinh_sach",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Thanh toán 95% ngay khi ký HĐMB: chiết khấu 8% giá trị căn hộ.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C014",
+      "text": "Ngân hàng liên kết hỗ trợ vay tối đa bảy mươi phần trăm giá trị căn hộ.",
+      "category": "vay",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Ngân hàng liên kết hỗ trợ vay tối đa 70% giá trị căn hộ.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C015",
+      "text": "Khách hàng được ân hạn nợ gốc hai mươi bốn tháng kể từ ngày giải ngân đầu tiên.",
+      "category": "vay",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Ân hạn nợ gốc 24 tháng kể từ ngày giải ngân đầu tiên.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C016",
+      "text": "Lãi suất ưu đãi bảy phẩy năm phần trăm mỗi năm trong mười tám tháng đầu, sau đó thả nổi theo biên độ ngân hàng.",
+      "category": "vay",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Lãi suất ưu đãi 7,5%/năm trong 18 tháng đầu, sau đó thả nổi theo biên độ ngân hàng.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C017",
+      "text": "Việc phê duyệt khoản vay do ngân hàng quyết định trên hồ sơ từng khách hàng.",
+      "category": "vay",
+      "source_doc": "ChinhSachBanHang_Q3-2026.txt",
+      "source_span": "Việc phê duyệt khoản vay do ngân hàng quyết định trên hồ sơ từng khách hàng.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C018",
+      "text": "Dự án Sunrise Residence có giấy phép xây dựng số một nghìn tám trăm bốn mươi hai cấp ngày mười hai tháng ba năm hai nghìn không trăm hai mươi lăm.",
+      "category": "phap_ly",
+      "source_doc": "HoSoPhapLy_Sunrise.txt",
+      "source_span": "Giấy phép xây dựng số 1842/GPXD cấp ngày 12/03/2025.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C019",
+      "text": "Dự án Sunrise Residence đã có quyết định chấp thuận chủ trương đầu tư số bảy trăm bảy mươi bốn ngày tám tháng mười một năm hai nghìn không trăm hai mươi bốn.",
+      "category": "phap_ly",
+      "source_doc": "HoSoPhapLy_Sunrise.txt",
+      "source_span": "Quyết định chấp thuận chủ trương đầu tư số 774/QĐ-UBND ngày 08/11/2024.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C020",
+      "text": "Dự án đã có chứng thư bảo lãnh của ngân hàng cho nghĩa vụ bàn giao nhà.",
+      "category": "phap_ly",
+      "source_doc": "HoSoPhapLy_Sunrise.txt",
+      "source_span": "Dự án đã có chứng thư bảo lãnh của ngân hàng cho nghĩa vụ bàn giao nhà.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C021",
+      "text": "Thời hạn bàn giao dự kiến theo hợp đồng mua bán là quý hai năm hai nghìn không trăm hai mươi bảy.",
+      "category": "tien_do",
+      "source_doc": "HoSoPhapLy_Sunrise.txt",
+      "source_span": "Thời hạn bàn giao dự kiến theo Hợp đồng mua bán: Quý 2/2027.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C022",
+      "text": "Hiện đã thi công đến tầng mười hai của tháp A tại thời điểm ngày một tháng chín năm hai nghìn không trăm hai mươi sáu.",
+      "category": "tien_do",
+      "source_doc": "HoSoPhapLy_Sunrise.txt",
+      "source_span": "Hiện đã thi công đến tầng 12 của tháp A tại thời điểm 01/09/2026.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C023",
+      "text": "Sổ hồng từng căn dự kiến bàn giao vào quý bốn năm hai nghìn không trăm hai mươi bảy.",
+      "category": "phap_ly",
+      "source_doc": "HoSoPhapLy_Sunrise.txt",
+      "source_span": "Sổ hồng từng căn: dự kiến bàn giao Quý 4/2027.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": true
+    },
+    {
+      "id": "C024",
+      "text": "Dự án cách ga Metro số hai khoảng chín trăm mét, đi bộ khoảng mười hai phút.",
+      "category": "san_pham",
+      "source_doc": "Brochure_Marketing.txt",
+      "source_span": "Cách ga Metro số 2 khoảng 900m, đi bộ chừng 12 phút.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C025",
+      "text": "Dự án có hồ bơi tràn bờ tại tầng năm, phòng gym bốn trăm mét vuông, và vườn treo tại tầng hai mươi.",
+      "category": "san_pham",
+      "source_doc": "Brochure_Marketing.txt",
+      "source_span": "Hồ bơi tràn bờ tầng 5, phòng gym 400m², vườn treo tầng 20.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": false
+    },
+    {
+      "id": "C026",
+      "text": "Chủ đầu tư triển khai chương trình cho thuê lại với lợi suất tham khảo tám phần trăm mỗi năm trong hai năm đầu kể từ khi nhận bàn giao.",
+      "category": "chinh_sach",
+      "source_doc": "Brochure_Marketing.txt",
+      "source_span": "Chủ đầu tư triển khai chương trình cho thuê lại, lợi suất tham khảo 8%/năm trong 2 năm đầu kể từ khi nhận bàn giao.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": true
+    },
+    {
+      "id": "C027",
+      "text": "Khu vực ghi nhận mức tăng giá trung bình mười hai phần trăm mỗi năm trong ba năm gần nhất theo số liệu thị trường.",
+      "category": "gia",
+      "source_doc": "Brochure_Marketing.txt",
+      "source_span": "Khu vực ghi nhận mức tăng giá trung bình 12%/năm trong 3 năm gần nhất theo số liệu thị trường.",
+      "project_id": "sunrise",
+      "approved": true,
+      "approved_by": "demo",
+      "approved_at": null,
+      "valid_until": null,
+      "is_forbidden_to_promise": true
+    }
+  ],
+  "status": "in_review",
+  "created_at": "2026-09-27T21:42:31.515786"
+}

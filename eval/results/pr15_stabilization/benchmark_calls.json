@@ -1,0 +1,58 @@
+[
+  {
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt": 408,
+      "completion": 105
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt": 346,
+      "completion": 138
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt": 653,
+      "completion": 432
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt": 918,
+      "completion": 369
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt": 1639,
+      "completion": 107
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt": 1390,
+      "completion": 75
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+      "prompt": 859,
+      "completion": 101
+    },
+    "finish_reason": "stop"
+  }
+]

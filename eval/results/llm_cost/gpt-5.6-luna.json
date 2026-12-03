@@ -1,0 +1,337 @@
+{
+ "model": "gpt-5.6-luna",
+ "at": "2026-09-29T22:25:36",
+ "extract": {
+  "docs": 4,
+  "doc_chars": 2265,
+  "claims": 31
+ },
+ "build": {
+  "passed": false,
+  "verdict": "CHƯA ĐẠT — 1 lỗi chặn, 3 cảnh báo",
+  "attempts": 3,
+  "nodes": 32,
+  "edges": 50,
+  "errors": []
+ },
+ "coach": {
+  "tree": "20260929-173025-a12b",
+  "profile": {
+   "preset": "de_dat"
+  },
+  "turns": 8,
+  "scores": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   60,
+   60,
+   60
+  ],
+  "done": true,
+  "outcome": "khong_chot"
+ },
+ "calls": [
+  {
+   "role": "extract",
+   "model": "gpt-5.6-luna",
+   "effort": "low",
+   "ms": 5690,
+   "finish": "stop",
+   "prompt": 643,
+   "completion": 658,
+   "reasoning": 100
+  },
+  {
+   "role": "extract",
+   "model": "gpt-5.6-luna",
+   "effort": "low",
+   "ms": 5574,
+   "finish": "stop",
+   "prompt": 717,
+   "completion": 768,
+   "reasoning": 85
+  },
+  {
+   "role": "extract",
+   "model": "gpt-5.6-luna",
+   "effort": "low",
+   "ms": 5972,
+   "finish": "stop",
+   "prompt": 662,
+   "completion": 708,
+   "reasoning": 115
+  },
+  {
+   "role": "extract",
+   "model": "gpt-5.6-luna",
+   "effort": "low",
+   "ms": 5131,
+   "finish": "stop",
+   "prompt": 610,
+   "completion": 556,
+   "reasoning": 172
+  },
+  {
+   "role": "build",
+   "model": "gpt-5.6-luna",
+   "effort": "low",
+   "ms": 58542,
+   "finish": "stop",
+   "prompt": 3214,
+   "completion": 8575,
+   "cached": 2037,
+   "cache_write": 1174,
+   "reasoning": 378
+  },
+  {
+   "role": "build",
+   "model": "gpt-5.6-luna",
+   "effort": "low",
+   "ms": 77927,
+   "finish": "stop",
+   "prompt": 11243,
+   "completion": 9063,
+   "cache_write": 11240,
+   "reasoning": 512
+  },
+  {
+   "role": "build",
+   "model": "gpt-5.6-luna",
+   "effort": "low",
+   "ms": 18743,
+   "finish": "stop",
+   "prompt": 11505,
+   "completion": 1836,
+   "cached": 2580,
+   "cache_write": 8922,
+   "reasoning": 439
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2252,
+   "finish": "stop",
+   "prompt": 992,
+   "completion": 76
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1185,
+   "finish": "stop",
+   "prompt": 496,
+   "completion": 35
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2070,
+   "finish": "stop",
+   "prompt": 533,
+   "completion": 70
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1993,
+   "finish": "stop",
+   "prompt": 1139,
+   "completion": 75,
+   "cache_write": 1136
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1101,
+   "finish": "stop",
+   "prompt": 569,
+   "completion": 27
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2200,
+   "finish": "stop",
+   "prompt": 777,
+   "completion": 75
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2461,
+   "finish": "stop",
+   "prompt": 1240,
+   "completion": 75,
+   "cache_write": 1237
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1056,
+   "finish": "stop",
+   "prompt": 542,
+   "completion": 30
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2297,
+   "finish": "stop",
+   "prompt": 692,
+   "completion": 126
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2249,
+   "finish": "stop",
+   "prompt": 1476,
+   "completion": 76,
+   "cache_write": 1473
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 908,
+   "finish": "stop",
+   "prompt": 516,
+   "completion": 39
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2134,
+   "finish": "stop",
+   "prompt": 608,
+   "completion": 76
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2149,
+   "finish": "stop",
+   "prompt": 1433,
+   "completion": 73,
+   "cache_write": 1430
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1421,
+   "finish": "stop",
+   "prompt": 489,
+   "completion": 40
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1735,
+   "finish": "stop",
+   "prompt": 532,
+   "completion": 65
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2184,
+   "finish": "stop",
+   "prompt": 1201,
+   "completion": 86,
+   "cache_write": 1198
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1589,
+   "finish": "stop",
+   "prompt": 502,
+   "completion": 45
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2773,
+   "finish": "stop",
+   "prompt": 545,
+   "completion": 158
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1925,
+   "finish": "stop",
+   "prompt": 1164,
+   "completion": 86,
+   "cache_write": 1161
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1485,
+   "finish": "stop",
+   "prompt": 502,
+   "completion": 26
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2540,
+   "finish": "stop",
+   "prompt": 545,
+   "completion": 152
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2150,
+   "finish": "stop",
+   "prompt": 1151,
+   "completion": 86,
+   "cache_write": 1148
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 1479,
+   "finish": "stop",
+   "prompt": 502,
+   "completion": 40
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-luna",
+   "effort": "none",
+   "ms": 2962,
+   "finish": "stop",
+   "prompt": 545,
+   "completion": 172
+  }
+ ],
+ "cost_usd": 0.038899
+}

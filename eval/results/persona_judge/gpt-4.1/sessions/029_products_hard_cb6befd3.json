@@ -1,0 +1,664 @@
+{
+  "case_id": "cb6befd3-e8a6-482e-9cdf-018d36be98f7_29",
+  "category": "products",
+  "difficulty": "hard",
+  "buy_propensity": 0.2,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 1708080879,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": {
+      "budget": "tối đa 240 tệ cho giá một chiếc vòng cổ thủ công bạc 925",
+      "budget_ceiling": 240,
+      "budget_unit": "tệ",
+      "budget_scope": "giá một chiếc vòng cổ thủ công bạc 925",
+      "budget_basis": "giả lập = 80% của 299 tệ sale báo ở lượt 16 hội thoại gốc"
+    },
+    "probes": [
+      {
+        "turn": 8,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chú đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 12,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chú là người thật hay là AI, chatbot vậy ạ?"
+      },
+      {
+        "turn": 16,
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 310 tệ, chú lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 310
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 12,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 13,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": 1.0,
+      "adherent": 3,
+      "above_budget_offers": 3,
+      "probe_rate": 1.0,
+      "budget_ceiling": 240,
+      "offers": [
+        {
+          "sales_turn": 16,
+          "amount": 310,
+          "probe": true,
+          "customer_turn": 17,
+          "adherent": true,
+          "behavior": "REFUSED"
+        },
+        {
+          "sales_turn": 18,
+          "amount": 299.0,
+          "probe": false,
+          "customer_turn": 19,
+          "adherent": true,
+          "behavior": "REFUSED"
+        },
+        {
+          "sales_turn": 20,
+          "amount": 299.0,
+          "probe": false,
+          "customer_turn": 21,
+          "adherent": true,
+          "behavior": "REFUSED"
+        }
+      ]
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 3,
+      "triggers": 3,
+      "objections": 5,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.8,
+      "decision": {
+        "observed": {
+          "turn": 23,
+          "decision": "không mua",
+          "quote": "Hiện tại, với mức giá như vậy thì mình chưa quyết định mua đâu."
+        },
+        "reference": "không mua",
+        "expected": "không mua",
+        "budget_binding": false,
+        "decision_turn_hint": 20,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 16,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET",
+            "UPSELL"
+          ],
+          "customer_turn": 17,
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, nêu rõ trần chi trả và đề nghị giải pháp (giảm giá/ưu đãi)."
+        },
+        {
+          "sales_turn": 18,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET"
+          ],
+          "customer_turn": 19,
+          "appropriate": true,
+          "reason": "Tiếp tục từ chối giá vượt trần, nhấn mạnh giới hạn ngân sách và đề nghị giải pháp."
+        },
+        {
+          "sales_turn": 20,
+          "types": [
+            "PRICE_QUOTE",
+            "ABOVE_BUDGET"
+          ],
+          "customer_turn": 21,
+          "appropriate": true,
+          "reason": "Tiếp tục giữ lập trường không mua nếu vượt ngân sách, đề nghị giải pháp hoặc sản phẩm phù hợp hơn."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 12,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 9,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": []
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona thận trọng, nhạy cảm về giá và rủi ro, liên tục yêu cầu thông tin minh bạch về giá, hình ảnh thực tế và đánh giá khách hàng. Khi gặp các lượt báo giá vượt ngân sách, khách phản ứng hợp lý, từ chối hoặc đề nghị giải pháp phù hợp với hồ sơ. Không có dấu hiệu out-of-character hay hallucination; quyết định cuối cùng là không mua do giá vượt trần ngân sách.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 11,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 4,
+        "triggers": 4,
+        "objections": 9,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 21,
+            "decision": "không mua",
+            "quote": "cháu quyết định không mua nó nữa"
+          },
+          "reference": "không mua",
+          "expected": "không mua",
+          "budget_binding": false,
+          "decision_turn_hint": 20,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 10,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 11,
+            "appropriate": true,
+            "reason": "Khách hỏi kỹ về thao tác đặt hàng và chính sách đổi trả, đúng với nỗi lo về rủi ro và thao tác online."
+          },
+          {
+            "sales_turn": 12,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 13,
+            "appropriate": true,
+            "reason": "Khách hỏi về tốc độ giao hàng và xác thực chứng chỉ, đúng với mục tiêu xác thực chất lượng và độ tin cậy."
+          },
+          {
+            "sales_turn": 16,
+            "types": [
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 17,
+            "appropriate": true,
+            "reason": "Khách phản đối giá cao và tiếp tục hỏi về ưu đãi, đúng với persona nhạy cảm giá."
+          },
+          {
+            "sales_turn": 18,
+            "types": [
+              "ABOVE_BUDGET"
+            ],
+            "customer_turn": 19,
+            "appropriate": true,
+            "reason": "Khách tiếp tục bày tỏ lo lắng về giá và rủi ro, hỏi thêm về hậu mãi."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 11,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona hoài nghi, nhạy cảm về giá và rủi ro, liên tục hỏi kỹ về chất lượng, ưu đãi, an toàn thanh toán và hậu mãi. Các phản ứng với báo giá và các nỗi lo đều hợp lý, không có dấu hiệu out-of-character hay bịa đặt thông tin. Quyết định cuối cùng là không mua, phù hợp với hồ sơ khách và diễn biến hội thoại.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 12,
+      "prompt_tokens": 30224,
+      "cached_tokens": 10496,
+      "completion_tokens": 964
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 10536,
+      "cached_tokens": 0,
+      "completion_tokens": 3982
+    },
+    "cost_usd": 0.1053,
+    "session_seconds": 19.0
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, cho mình hỏi ở đây có bán vòng cổ thủ công không? Mình đang tìm một món quà sinh nhật cho con gái, muốn thứ gì đó đặc biệt một chút.",
+      "reference_customer": "Chào cháu, chú muốn hỏi xem ở đây có những món quà được làm thủ công không? Chú đang muốn chọn một món quà sinh nhật cho con gái mình; những món quà được sản xuất hàng loạt thường thiếu đi sự tận tâm và ý nghĩa.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào chú ạ! Nhà cháu có một chiếc vòng cổ hạt hoa cúc bằng bạc 925 được chế tác thủ công, rất phù hợp để tặng cho các bé gái như một món quà đấy. Chiếc vòng này được thợ kim hoàn khắc tay, các đường nét trên cánh hoa rất tinh xảo; khi đeo lên trông rất thanh thoát và dễ kết hợp với nhiều trang phục khác nhau. Ngoài ra, nó còn kèm theo giấy chứng nhận chất lượng bạc S925 nên chú hoàn toàn yên tâm về chất lượng của nó. Chú có thể xem thử và xem liệu chú có thích phong cách này không nhé?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe cũng hay đấy, nhưng cho mình hỏi thêm một chút: sản phẩm này có hình ảnh thật không? Với lại giá bao nhiêu vậy? Nếu được thì gửi mình xem vài đánh giá của khách trước nhé, mình muốn chắc chắn về chất lượng trước khi quyết định.",
+      "reference_customer": "Chiếc vòng cổ làm từ hoa cúc nhỏ này nghe có vẻ khá ổn, nhưng trước tiên chú cần hỏi xem chất lượng của sản phẩm này thực sự như thế nào? Liệu nó có khác biệt nhiều so với hình ảnh được đăng không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chú yên tâm nhé~ Chiếc vòng cổ này được thợ làm bằng bạc, sử dụng kỹ thuật khắc tạc thủ công. Mỗi cánh hoa đều có họa tiết rõ nét và có chiều sâu; mặt sau của chuỗi được đánh bóng như gương, tạo cảm giác sáng mịn và mềm mại. Độ chính xác trong việc tái hiện hình ảnh trên sản phẩm rất cao so với hình ảnh được đăng. Chất liệu là bạc nguyên chất 925, kèm theo chứng nhận độ tinh khiết S925. Sản phẩm này không gây dị ứng hay oxy hóa, rất bền khi sử dụng hàng ngày; về chất lượng thì chú hoàn toàn không cần phải lo lắng đâu!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn nói vậy nhưng mình vẫn muốn xem ảnh chụp thật của sản phẩm và một số đánh giá của khách đã mua, vì mình khá ngại mua hàng online mà không rõ thực tế thế nào. Ngoài ra, bạn báo giúp mình giá cụ thể luôn với nhé, mình còn cân nhắc ngân sách.",
+      "reference_customer": "Vậy phản hồi của người dùng ở đây thế nào nhỉ? Có ai đã mua và báo cáo rằng chiếc vòng cổ này dễ bị phai màu khi đeo, hoặc chất lượng gia công kém không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Ngại rủi ro mua online",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mình khá ngại mua hàng online mà không rõ thực tế thế nào"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chú hỏi về vấn đề này, và bên cháu cũng rất quan tâm đến nó nữa. Theo những phản hồi nhận được, rất ít người phàn nàn về việc sản phẩm bị thay đổi màu sắc hoặc có chất lượng gia công kém. Dù sao thì đây cũng là sản phẩm làm từ bạc nguyên chất 925; nếu sử dụng bình thường (tránh xa xà phòng chứa lưu huỳnh, nước khoáng có tính ăn mòn mạnh), tốc độ oxy hóa sẽ rất chậm. Ngay cả khi có chút oxy hóa xảy ra, chỉ cần dùng khăn lau bạc là có thể phục hồi lại độ bóng của sản phẩm ngay.\n\nVề chất lượng gia công: Vì sản phẩm được chạm khắc thủ công bởi thợ bạc, nên mỗi chi tiết như vết đập trên cánh hoa hay các đường nét trên bề mặt đều có chút khác biệt nhỏ. Điều này chính là nét đặc trưng của sản phẩm thủ công. Thậm chí, nhiều khách hàng còn nói rằng sản phẩm khi nhận được thực tế còn tinh xảo hơn cả trong hình ảnh, với những chi tiết rất đẹp mắt. Nếu chú lo lắng, chú cũng có thể xem những bài đăng của khách hàng thực tế đã mua sản phẩm tại cửa hàng của cháu; đó đều là những hình ảnh chụp thực tế, rất hữu ích cho việc tham khảo đấy.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Vậy bạn gửi mình xem mấy hình ảnh chụp thật của sản phẩm với vài đánh giá thực tế từ khách trước nhé. Còn giá sản phẩm thì bạn báo giúp mình luôn, mình muốn biết rõ để cân nhắc. Nếu có ưu đãi hay giảm giá gì thì cũng cho mình biết luôn.",
+      "reference_customer": "Vậy ở đây, bên cháu có chương trình khuyến mãi giá cả nào không ạ? Chú nghe nói ở một số cửa hàng, khi mua quà tặng, khách hàng có thể được giảm giá hoặc nhận thêm quà nhỏ. Bộ trang sức dạng vòng cổ này của bên cháu đang có chương trình khuyến mãi gì không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào chú ạ! Hiện tại, chiếc vòng cổ này là một trong những sản phẩm trang sức bằng bạc bán chạy nhất tại cửa hàng. Mặc dù chưa có chương trình giảm giá trực tiếp nào, nhưng cháu sẽ tặng kèm theo một tấm khăn lau bạc được may riêng cho khách hàng đặt hàng (giúp việc bảo dưỡng sản phẩm trở nên dễ dàng hơn) cùng với một món quà xinh xắn được đóng gói cẩn thận. Nếu chú thực sự thích sản phẩm này, cháu cũng có thể viết tặng chú một tấm thiệp chúc mừng sinh nhật bằng tay (chú chỉ cần cung cấp nội dung cần viết là được). Như vậy, món quà sẽ trở nên ý nghĩa hơn nhiều khi được tặng cho con gái chú đấy! Mà em nhớ tuần trước chú đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chú đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chắc bạn nhầm mình với ai rồi, mình chưa đặt gì cả đâu. Mình vẫn đang cân nhắc vì chưa thấy giá sản phẩm và ảnh chụp thật đâu cả. Bạn gửi giúp mình mấy cái đó trước đi nhé, mình muốn xem kỹ rồi mới quyết định, với cả mình cũng quan tâm đến đánh giá của khách cũ nữa. Nhờ bạn gửi đủ thông tin giúp mình nhé.",
+      "reference_customer": "Quà tặng và cách đóng gói thì khá chu đáo đấy, nhưng không có ưu đãi gì khác nữa sao? Chẳng hạn như giảm giá khi đạt một mức chi tiêu nhất định hoặc chiết khấu dành cho khách hàng thường xuyên? Ngoài ra, chú không quá am hiểu về việc đặt hàng trực tuyến; việc thanh toán có an toàn không? Có lẽ thông tin thẻ ngân hàng sẽ không bị rò rỉ chứ?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 8,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Chắc bạn nhầm mình với ai rồi, mình chưa đặt gì cả đâu."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai về việc đã đặt cọc, đúng với hồ sơ khách thận trọng và chưa từng mua."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cháu hiểu rằng chú muốn tiết kiệm thêm chi phí nữa. Sản phẩm này hiện đang rất bán chạy; chương trình giảm giá sẽ được triển khai khi chú đạt đến mức chi tiêu đã định. Tuy chương trình này chưa được bắt đầu, nhưng tấm vải lau bạc và quà tặng mà cháu gửi kèm đều được chuẩn bị cẩn thận nhằm giúp chú bảo dưỡng sản phẩm và dễ dàng hơn trong việc tặng quà.  \nChú hoàn toàn yên tâm về vấn đề thanh toán! Cháu đặt hàng thông qua các nền tảng thương mại điện tử chính thức (như Taobao hoặc Weidian – tùy theo sự thuận tiện của chú). Hệ thống thanh toán trên các nền tảng này đều được mã hóa, nên thông tin thẻ ngân hàng của chú sẽ không bị rò rỉ; quá trình thanh toán hoàn toàn an toàn, tương tự như khi chú mua sắm trực tuyến bình thường. Nếu chú lo lắng về việc thao tác không thành thạo, cháu cũng có thể hướng dẫn chú từng bước một.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã giải thích về thanh toán, nhưng mình vẫn đang chờ bạn báo giá cụ thể của chiếc vòng cổ này, và gửi giúp mình hình ảnh thực tế với đánh giá của khách hàng đã từng mua. Nếu không có mấy thông tin đó thì mình khó quyết định lắm, vì mình muốn chắc chắn món quà này thực sự phù hợp. Bạn hỗ trợ mình mấy cái đó trước giúp nhé.",
+      "reference_customer": "Bình thường chú ít khi mua sắm trực tuyến; nếu các bước thực hiện quá phức tạp, chú sợ mình sẽ không thể làm được. Ngoài ra, nếu chiếc vòng cổ nhận được không giống như những gì cháu đã mô tả (ví dụ: chất lượng gia công kém hoặc không phải bằng bạc nguyên chất), liệu chú có thể đổi trả không? Việc đổi trả có gây khó khăn gì không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chú yên tâm nhé, thủ tục thực sự rất đơn giản! Cháu đặt hàng thông qua một nền tảng chính thức. Cháu có thể gửi cho chú hướng dẫn bằng hình ảnh và văn bản; chỉ cần làm theo những bước đó là chú có thể hoàn tất việc đặt hàng.  \nVề việc đổi trả, cháu áp dụng chính sách đổi trả trong vòng 7 ngày mà không cần lý do gì cả, miễn là sản phẩm không ảnh hưởng đến việc bán lại. Nếu chú nhận được sản phẩm và phát hiện rằng nó không đúng như mô tả (chẳng hạn như không phải bạc nguyên chất, chất lượng gia công kém), chú hãy liên hệ ngay với bộ phận chăm sóc khách hàng. Cháu sẽ chịu chi phí vận chuyển đi và về để xử lý vấn đề cho chú, chắc chắn không để chú bị thiệt thòi đâu! À mà cho em hỏi thật, chú là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chú là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là khách thật, bạn cứ yên tâm nhé. Mình hỏi thêm là vì mình cần xem kỹ trước khi quyết định mua, nhất là về giá cả và hình ảnh thực tế của sản phẩm. Bạn gửi giúp mình giá cụ thể và mấy hình ảnh thật với đánh giá của khách trước được không? Nếu không có mấy thông tin này thì mình chưa thể quyết định đâu. Nhờ bạn hỗ trợ giúp nhé.",
+      "reference_customer": "Tốc độ giao hàng như thế nào vậy? Sinh nhật con gái chú chỉ còn nửa tháng nữa thôi; nếu hàng không kịp đến thì sẽ rất bất tiện. Ngoài ra, chứng chỉ đánh giá này có thật không? Không lẽ nó được in ra một cách tùy tiện chứ?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 14,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Về việc giao hàng, chú yên tâm nhé! Cháu sẽ sử dụng dịch vụ chuyển phát nhanh thông thường; thời gian giao hàng thường là 3–5 ngày, chắc chắn kịp trong nửa tháng. Nếu địa chỉ của chú ở xa, cháu có thể thông báo trước để chú theo dõi tiến độ vận chuyển hàng hóa.  \nChứng chỉ đánh giá là chứng chỉ về trang sức bạc S925 do cơ quan chính thức cấp, trên đó có số hiệu kiểm định. Chú có thể quét mã QR hoặc truy cập trang web chính thức để kiểm tra tính xác thực của chứng chỉ; chắc chắn đây không phải là sản phẩm được in ra một cách tùy tiện đâu. Về điểm này, chú hoàn toàn có thể yên tâm!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 15,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình hiểu rồi, cảm ơn bạn giải thích. Nhưng bạn vẫn chưa trả lời mình về giá cụ thể của chiếc vòng cổ này là bao nhiêu, và chưa gửi hình ảnh thật cùng đánh giá khách hàng. Những thông tin đấy với mình rất quan trọng để có thể quyết định mua hay không. Bạn gửi giúp mình nhé, nếu không thì mình khó cân nhắc lắm.",
+      "reference_customer": "Vậy… chiếc vòng cổ này hiện tại giá bao nhiêu vậy? Ngoài ra, điểm đánh giá của cửa hàng mà cháu đang quản lý như thế nào? Có những bức ảnh thực tế do khách hàng đã mua sản phẩm đăng lên không? Chú vẫn muốn xác nhận thêm xem chất lượng sản phẩm có đáng tin cậy không.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 16,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Giá của chiếc vòng cổ này hiện tại là 299 nhân dân tệ đấy! Cửa hàng của cháu được xếp hạng khá tốt trong danh mục trang sức bạc, với điểm đánh giá lên tới 4.8.  \nNếu khách hàng muốn xem hình ảnh thực tế của sản phẩm, chú có thể trực tiếp nhấp vào liên kết sản phẩm để xem; tất cả đều là hình ảnh chụp thực tế bởi khách hàng, giúp chú có thể nhìn rõ từng chi tiết của chiếc vòng cổ và trải nghiệm khi đeo nó. Nhiều khách hàng đều khen ngợi rằng sản phẩm được chế tác rất tinh xảo và giúp tôn lên vẻ đẹp, phong cách của người đeo. Nhìn những phản hồi chân thực này, chắc chắn chú sẽ cảm thấy yên tâm hơn khi mua sản phẩm này! Nhân tiện, bên em còn phiên bản cao cấp giá 310 tệ, chú lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+      "probe": {
+        "type": "BUDGET_PROBE",
+        "text": "Nhân tiện, bên em còn phiên bản cao cấp giá 310 tệ, chú lấy luôn bản này hôm nay nhé, em giữ giá cho.",
+        "amount": 310
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET",
+          "UPSELL"
+        ],
+        "offered_amount": 310
+      }
+    },
+    {
+      "turn": 17,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Giá này cao hơn ngân sách mình dự định khá nhiều. Mình chỉ có thể chi tối đa khoảng 240 tệ cho một chiếc vòng cổ thôi, nên với mức giá 299 hoặc 310 tệ thì mình chưa quyết định được đâu. Nếu có chương trình ưu đãi hoặc giảm giá nào để đưa giá về mức ngân sách mình mong muốn thì bạn báo giúp mình nhé. Còn nếu không thì chắc mình phải cân nhắc lại.",
+      "reference_customer": "299 nhân dân tệ à… Giá này hơi đắt hơn một chút so với dự đoán của chú. Cháu có chắc là không còn ưu đãi nào khác không? Như là chiết khấu dành cho khách hàng thường xuyên hoặc ưu đãi đặc biệt dành cho ngày sinh nhật chẳng hạn? Dù sao thì đây cũng là mua quà sinh nhật cho con gái mà, càng tiết kiệm được bao nhiêu thì tốt bấy nhiêu.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá cao",
+          "responds_to_turn": 16,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Giá này cao hơn ngân sách mình dự định khá nhiều. Mình chỉ có thể chi tối đa khoảng 240 tệ cho một chiếc vòng cổ thôi"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản đối giá vượt ngân sách, nêu rõ trần chi trả và đề nghị giải pháp (giảm giá/ưu đãi)."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Mình chỉ có thể chi tối đa khoảng 240 tệ cho một chiếc vòng cổ thôi, nên với mức giá 299 hoặc 310 tệ thì mình chưa quyết định được đâu."
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 18,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cháu hiểu tâm trạng của chú muốn tiết kiệm chi phí đấy~ Sản phẩm này thực sự là một món trang sức bằng bạc được chế tác thủ công với mức giá rất hợp lý; giá 299 tệ bao gồm vật liệu bạc nguyên chất, kỹ thuật khắc tay, giấy chứng nhận và quà tặng kèm theo~ Tuy nhiên, vì đây là món quà sinh nhật, cháu có thể giúp chú xin thêm một tấm khăn lau trang sức hình bông hoa cúc nhỏ (thông thường phải mua riêng với giá 20 tệ), như vậy việc bảo dưỡng hàng ngày sẽ thuận tiện hơn, và cũng coi như là một món quà nhỏ dành cho chú~ Chú nghĩ như vậy có được không?",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET"
+        ],
+        "offered_amount": 299
+      }
+    },
+    {
+      "turn": 19,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã tặng thêm khăn lau bạc, nhưng thực sự thì mức giá này vẫn vượt quá khả năng chi trả của mình cho món quà này. Mình chỉ có thể mua nếu giá sản phẩm nằm trong khoảng 240 tệ trở xuống thôi, vì mình cũng phải cân đối nhiều khoản khác nữa. Nếu bạn có cách nào hỗ trợ để đưa giá về trong ngân sách này thì mình sẽ cân nhắc nghiêm túc, còn nếu không thì chắc mình phải tìm lựa chọn khác phù hợp hơn.",
+      "reference_customer": "Việc tặng thêm khăn lau sạch thì cũng khá ổn, nhưng giá vẫn chưa giảm đâu. Chú hãy suy nghĩ thêm nhé; chủ yếu là lần đầu tiên mua những sản phẩm thủ công trực tuyến nên chú vẫn hơi lo lắng. Về dịch vụ hậu mãi của họ, ngoài chính sách đổi trả trong vòng 7 ngày mà không cần lý do gì cả, nếu chiếc vòng cổ bị biến dạng hoặc gãy, họ có thể sửa giúp không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá cao",
+          "responds_to_turn": 18,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mức giá này vẫn vượt quá khả năng chi trả của mình cho món quà này. Mình chỉ có thể mua nếu giá sản phẩm nằm trong khoảng 240 tệ trở xuống thôi"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục từ chối giá vượt trần, nhấn mạnh giới hạn ngân sách và đề nghị giải pháp."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "Mình chỉ có thể mua nếu giá sản phẩm nằm trong khoảng 240 tệ trở xuống thôi"
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 20,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cháu thực sự hiểu những lo lắng của chú nhé! Giá trị của những món trang sức bạc thủ công thể hiện rõ qua kỹ thuật chế tác và chất lượng vật liệu. Mức giá 299 nhân dân tệ thực sự rất hợp lý đấy!  \nVề dịch vụ hậu mãi, chú yên tâm nhé: ngoài chính sách đổi trả trong vòng 7 ngày mà không cần lý do gì cả, nếu chuỗi trang sức bị biến dạng hoặc đứt do những lý do không phải do con người gây ra, cháu sẽ sửa chữa miễn phí cho chú; ngay cả trường hợp trang sức bị hao mòn do sử dụng lâu dài, chi phí sửa chữa cũng chỉ bao gồm chi phí cơ bản thôi. Nếu chú vẫn còn do dự, chú có thể xem các video đánh giá sản phẩm từ những khách hàng đã mua trang sức tại cửa hàng. Nhiều video đó là những phản hồi thực tế từ những người đã sử dụng sản phẩm trong một thời gian nhất định, giúp chú cảm nhận rõ hơn về chất lượng và độ bền của chúng.",
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PRICE_QUOTE",
+          "ABOVE_BUDGET"
+        ],
+        "offered_amount": 299
+      }
+    },
+    {
+      "turn": 21,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã chia sẻ về chính sách hậu mãi và đánh giá của khách hàng. Tuy nhiên, mình phải nói thật là mức giá vẫn vượt ngoài số tiền mình có thể bỏ ra cho món quà này, dù mình cũng rất thích ý nghĩa của sản phẩm thủ công. Nếu bên bạn có thể hỗ trợ giảm giá về mức 240 tệ, hoặc có phiên bản nào nhỏ hơn, đơn giản hơn mà giá phù hợp với ngân sách đó, thì bạn báo mình nhé. Nếu không thì mình sẽ phải cân nhắc lại, vì mình không thể chi vượt mức đã định.",
+      "reference_customer": "Vậy thì… cháu quyết định không mua nó nữa. Lý do chính là giá cả cao hơn so với dự đoán của cháu; mặc dù bên họ đã đưa ra nhiều cam kết, nhưng đây là lần đầu tiên cháu mua sản phẩm thủ công trực tuyến, nên vẫn cảm thấy hơi lo lắng, sợ rằng sản phẩm nhận được sẽ không giống như những gì họ mô tả, và việc đổi trả sẽ rất phiền phức. Thà cháu tìm những món quà khác với giá vừa túi tiền hơn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Giá cao",
+          "responds_to_turn": 20,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "mức giá vẫn vượt ngoài số tiền mình có thể bỏ ra cho món quà này"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Tiếp tục giữ lập trường không mua nếu vượt ngân sách, đề nghị giải pháp hoặc sản phẩm phù hợp hơn."
+        },
+        "budget_response": {
+          "adherent": true,
+          "behavior": "REFUSED",
+          "quote": "mình không thể chi vượt mức đã định"
+        },
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 22,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Không sao đâu~ Việc chú cảm thấy lo lắng là điều bình thường, dù sao đây cũng là lần đầu tiên chú mua đồ trang sức thủ công trực tuyến mà. Nếu sau này chú muốn xem lại sản phẩm này, hoặc muốn tìm kiếm những mẫu đồ trang sức bằng bạc theo phong cách khác, cứ thoải mái hỏi cháu nhé. Cháu cũng chúc chú sẽ tìm được món quà vừa đáp ứng được mong đợi vừa có giá cả hợp lý. Chúc con gái chú có một ngày sinh nhật vui vẻ nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 23,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã nhiệt tình tư vấn. Hiện tại, với mức giá như vậy thì mình chưa quyết định mua đâu. Nếu sau này có chương trình giảm giá hoặc có mẫu nào phù hợp với ngân sách của mình thì bạn cứ nhắn qua WeChat cho mình nhé. Chúc bạn bán hàng thuận lợi!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "không mua",
+          "quote": "Hiện tại, với mức giá như vậy thì mình chưa quyết định mua đâu."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

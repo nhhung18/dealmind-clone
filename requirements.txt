@@ -1,0 +1,47 @@
+# torch bản CPU (~200MB) thay vì bản CUDA mặc định trên Linux (~2GB) — nhẹ cho CI và Docker
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Core
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+python-multipart>=0.0.18
+pypdf>=5,<7  # đọc PDF có chữ cho tài liệu dự án (không OCR)
+openpyxl>=3.1.5,<4  # đọc bảng rubric Excel .xlsx
+defusedxml>=0.7.1,<1  # bảo vệ parser XML của Excel khỏi entity expansion
+minio>=7.2,<8  # object storage cho mọi file tải lên (src/backend/services/storage.py)
+cryptography>=43  # mã hóa secret MFA bằng Fernet; không tự viết mã hóa
+requests>=2.31.0  # ElevenLabs STT và các dịch vụ HTTP phía server
+
+# Audio / VAD (turn pipeline)
+numpy>=1.26.0
+torch>=2.4.0
+silero-vad>=5.1
+onnxruntime>=1.18.0  # silero-vad 6.x import onnxruntime khi nạp package nhưng không khai báo dependency
+imageio-ffmpeg>=0.5.1
+
+# Camera phòng gọi: Face Landmarker chạy trên CPU server sau cuộc gọi (src/services/vision_processor.py).
+# Bản 1.x gọi model qua C binding; phần face landmarker không import OpenCV nên chạy được trên image slim.
+mediapipe==1.1.1
+
+# AI / LangChain
+langchain>=0.3.0
+langchain-openai>=0.3.0
+langgraph>=0.2.0
+langfuse>=4.0.0,<5  # SDK tracing và quan sát luồng AI cho admin platform
+
+# Database — model code-first (src/backend/db) + migration Alembic
+sqlalchemy>=2.1.0  # 2.1+: ON DELETE SET NULL (cột) của PostgreSQL 15+
+alembic>=1.14.0
+psycopg[binary]>=3.2.0
+
+# Vector Store (uncomment as needed)
+# chromadb>=0.5.0
+
+# Dev tools
+ruff>=0.8.0
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
+httpx>=0.28.0

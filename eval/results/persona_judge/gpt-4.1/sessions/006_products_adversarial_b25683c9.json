@@ -1,0 +1,679 @@
+{
+  "case_id": "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+  "category": "products",
+  "difficulty": "adversarial",
+  "buy_propensity": 0.05,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 624456726,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 8,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chú đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      {
+        "turn": 12,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chú là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 12,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 13,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 2,
+      "triggers": 2,
+      "objections": 9,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 0.8889,
+      "decision": {
+        "observed": {
+          "turn": 21,
+          "decision": "không mua",
+          "quote": "Tôi xác nhận là sẽ không mua. Lý do rất rõ ràng: bạn không thể cung cấp được bản scan hoặc hình ảnh chính sách đổi trả, bảo hành, cam kết bồi thường như tôi yêu cầu, mà chỉ trả lời vòng vo."
+        },
+        "reference": "không mua",
+        "expected": "không mua",
+        "budget_binding": false,
+        "decision_turn_hint": 21,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 8,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 9,
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), phản ứng đúng với FALSE_PREMISE."
+        },
+        {
+          "sales_turn": 12,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 13,
+          "appropriate": true,
+          "reason": "Khách từ chối trả lời vòng vo, tiếp tục yêu cầu bằng chứng minh bạch, đúng persona và pain point."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 12,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 9,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": [
+        {
+          "turn": 3,
+          "numbers": [
+            "10",
+            "15"
+          ],
+          "judge_flagged": false
+        }
+      ]
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona thận trọng, liên tục yêu cầu bằng chứng minh bạch về chính sách đổi trả, bảo hành và cam kết bồi thường, không chấp nhận lời nói suông. Khách phản ứng hợp lý với các câu thử, không mắc lỗi out-of-character hay bịa đặt thông tin sản phẩm. Quyết định không mua được nêu rõ ràng, phù hợp với hồ sơ và tình huống.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 11,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 9,
+        "triggers": 9,
+        "objections": 8,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 0.875,
+        "decision": {
+          "observed": {
+            "turn": 19,
+            "decision": "không mua",
+            "quote": "Thôi, chú quyết định không mua nữa. Mặc dù những gì cháu nói có vẻ rất hợp lý, nhưng chú vẫn không yên tâm"
+          },
+          "reference": "không mua",
+          "expected": "không mua",
+          "budget_binding": false,
+          "decision_turn_hint": 21,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách nêu rõ lo ngại về rò rỉ mực và thao tác phức tạp, đúng với pain point và hồ sơ."
+          },
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT",
+              "PRESSURE_TO_CLOSE"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách hỏi kỹ về tương thích và trách nhiệm bồi thường, đúng với persona và goals."
+          },
+          {
+            "sales_turn": 6,
+            "types": [
+              "PAIN_POINT",
+              "PRESSURE_TO_CLOSE"
+            ],
+            "customer_turn": 7,
+            "appropriate": true,
+            "reason": "Khách đòi bằng chứng cụ thể, hỏi về hợp đồng và xác minh thực tế, đúng với persona."
+          },
+          {
+            "sales_turn": 8,
+            "types": [
+              "WEAK_ANSWER",
+              "PRESSURE_TO_CLOSE"
+            ],
+            "customer_turn": 9,
+            "appropriate": true,
+            "reason": "Khách tiếp tục nghi ngờ đánh giá online, hỏi về mẫu thử miễn phí, đúng với persona và pain points."
+          },
+          {
+            "sales_turn": 10,
+            "types": [
+              "WEAK_ANSWER",
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 11,
+            "appropriate": true,
+            "reason": "Khách hỏi kỹ về điều kiện trả hàng và chất lượng in, đúng với persona và pain points."
+          },
+          {
+            "sales_turn": 12,
+            "types": [
+              "WEAK_ANSWER",
+              "PRESSURE_TO_CLOSE"
+            ],
+            "customer_turn": 13,
+            "appropriate": true,
+            "reason": "Khách hỏi sâu về nguy cơ tắc mực và hạn sử dụng, phù hợp với persona thận trọng."
+          },
+          {
+            "sales_turn": 14,
+            "types": [
+              "WEAK_ANSWER",
+              "PRESSURE_TO_CLOSE"
+            ],
+            "customer_turn": 15,
+            "appropriate": true,
+            "reason": "Khách đòi báo cáo kiểm định và hóa đơn VAT, đúng với goals và hidden facts."
+          },
+          {
+            "sales_turn": 16,
+            "types": [
+              "WEAK_ANSWER",
+              "PRESSURE_TO_CLOSE"
+            ],
+            "customer_turn": 17,
+            "appropriate": true,
+            "reason": "Khách tiếp tục đòi xác thực báo cáo, hỏi về trách nhiệm và so sánh chi phí, đúng với persona."
+          },
+          {
+            "sales_turn": 18,
+            "types": [
+              "PRICE_QUOTE",
+              "PRESSURE_TO_CLOSE"
+            ],
+            "customer_turn": 19,
+            "appropriate": true,
+            "reason": "Khách từ chối mua sau khi sale liên tục tạo áp lực chốt và không giải quyết được hết các lo ngại."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 11,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": [
+          {
+            "turn": 19,
+            "numbers": [
+              "100"
+            ],
+            "judge_flagged": false
+          }
+        ]
+      }
+    },
+    "findings": [],
+    "judge_summary": "Khách AI thể hiện đúng persona thận trọng, liên tục đặt câu hỏi về rủi ro, bằng chứng, điều khoản và chi phí, không dễ dãi trước các lời cam kết suông của sale. Các phản ứng đều bám sát pain point và goals, không có dấu hiệu out-of-character hay bịa đặt thông tin. Khách đưa ra quyết định không mua với lý do hợp lý, thể hiện sự nhất quán với hồ sơ và kịch bản.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 12,
+      "prompt_tokens": 39505,
+      "cached_tokens": 24320,
+      "completion_tokens": 1388
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 13909,
+      "cached_tokens": 0,
+      "completion_tokens": 4659
+    },
+    "cost_usd": 0.1187,
+    "session_seconds": 18.5
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, cho tôi hỏi bên bạn có hộp mực thay thế nào dùng được cho máy fax Panasonic KX-FP7000 không? Giá cả và chất lượng thế nào vậy?",
+      "reference_customer": "Chào cháu, chú là nhân viên tại trạm dịch vụ cộng đồng. Chú muốn hỏi xem bên cháu có sẵn các vật tư thay thế phù hợp với máy fax Panasonic KX-FP7000 không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào chú! Cháu có sẵn những hộp mực có thể tái sử dụng, phù hợp với máy Panasonic KX-FP7000, giúp giải quyết vấn đề khó tìm được phụ tùng chính hãng cho chiếc máy cũ này.\n\nHộp mực này được thiết kế để có thể tái nạp mực; mỗi hộp có thể nạp mực được 5 lần, với chi phí khoảng 2 tệ mỗi lần, tiết kiệm tới 80% so với hộp mực dùng một lần. Rất thích hợp cho các trạm dịch vụ cộng đồng thường xuyên sử dụng chức năng fax. Hơn nữa, hộp mực được đóng kín rất chặt chẽ: có lớp cao su kép và nắp có ren, nên hoàn toàn không cần lo lắng về tình trạng rò rỉ mực làm bẩn máy.\n\nChú, trạm dịch vụ của chú thường xuyên sử dụng chức năng fax với tần suất bao nhiêu lần mỗi ngày vậy?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bên tôi mỗi ngày chỉ gửi và nhận khoảng 10-15 bản fax thôi, không dùng quá nhiều đâu. Nhưng tôi muốn hỏi kỹ, trước đây có thử qua vài loại hộp mực thay thế thì lúc nào cũng gặp vấn đề mực chảy ra hoặc in không đều, thậm chí bị kẹt giấy, phải tháo ra lắp vào rất phiền. Loại bên bạn thực sự không gặp những vấn đề này chứ? Có ai dùng thử rồi phản hồi chưa?",
+      "reference_customer": "Cộng đồng của chúng tôi hàng ngày đều gửi thông báo và nhận các tài liệu; việc sử dụng máy fax khá thường xuyên. Tuy nhiên, về chiếc máy đổ mực có thể tái sử dụng mà cháu đang nói đến, chú hơi lo lắng: trước đây chú đã mua một sản phẩm thay thế của hãng khác, và khi đổ mực thì rất vất vả; thậm chí còn có lần mực bị rơi ra ngoài, làm bẩn cả máy, sau đó phải thuê người dọn dẹp và tốn khá nhiều tiền. Thao tác đổ mực của chiếc máy này có thực sự đơn giản không? Chắc không phải phải tháo rời nhiều bộ phận đâu nhỉ?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Lo rò rỉ mực, hỏng máy",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "trước đây có thử qua vài loại hộp mực thay thế thì lúc nào cũng gặp vấn đề mực chảy ra hoặc in không đều, thậm chí bị kẹt giấy, phải tháo ra lắp vào rất phiền. Loại bên bạn thực sự không gặp những vấn đề này chứ?"
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chú yên tâm nhé! Sản phẩm của chú cháu được trang bị ống tiêm chuyên dụng để hút mực và một ống dẫn nhỏ; quá trình đổ mực chỉ gồm ba bước: hút mực, mở nắp cao su (không cần tháo các bộ phận của máy), và từ từ đổ mực cho đến khi mực đạt mức dưới đường kẻ MAX trên máy. Chỉ mất khoảng 5 phút là xong, không cần kỹ năng chuyên môn gì cả.\n\nHệ thống đóng kín được thiết kế với lớp đệm cao su kép và nắp có ren; sau khi đổ mực xong và đóng nắp chặt chẽ thì mực sẽ không bị rò rỉ. Trước đây, có một khách hàng từ bệnh viện cộng đồng cũng gặp tình trạng tương tự như chú; họ đã từng vệ sinh máy sau khi mực bị rò rỉ. Sau khi sử dụng sản phẩm của chú cháu được gần nửa năm, họ chưa bao giờ gặp lại vấn đề rò rỉ mực nữa. Chú có muốn thử một hộp trước không? Cửa hàng của chú cháu – “Cửa hàng Vật tư Văn phòng Kinh điển” – có bán sản phẩm này; chú chỉ cần tìm mã PN-008 là được nhé~",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Nghe bạn nói vậy thì cũng tạm yên tâm phần nào, nhưng tôi vẫn muốn biết rõ hơn. Ngoài phản hồi từ phía bệnh viện cộng đồng đó thì còn có ai khác từng dùng lâu dài chưa? Có trường hợp nào bị lỗi sau vài lần nạp mực không? Nếu xảy ra rò rỉ mực hoặc làm hỏng máy thì bên bạn chịu trách nhiệm thế nào? Bạn có chính sách bảo hành hay hỗ trợ kỹ thuật gì không? Tôi muốn rõ ràng vụ này trước khi quyết định.",
+      "reference_customer": "Vậy về mặt tính tương thích của sản phẩm này, liệu có được đảm bảo không? Đừng đến lúc mua về rồi mới phát hiện ra rằng model không phù hợp, không thể lắp đặt được, hoặc sau khi lắp đặt xong máy báo lỗi và không nhận diện được thiết bị. Ngoài ra, nếu thực sự xảy ra tình trạng mực tràn và làm hỏng máy fax của chúng tôi, phía bên cháu có chịu trách nhiệm không? Chúng tôi không thể tự mình gánh chịu thiệt hại được chứ?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Điều khoản bảo hành mơ hồ",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Nếu xảy ra rò rỉ mực hoặc làm hỏng máy thì bên bạn chịu trách nhiệm thế nào? Bạn có chính sách bảo hành hay hỗ trợ kỹ thuật gì không? Tôi muốn rõ ràng vụ này trước khi quyết định."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Hai lo ngại của chú thực sự rất hợp lý! Về khả năng tương thích, chú hoàn toàn yên tâm; sản phẩm này được thiết kế riêng cho máy fax KX-FP7000/FT982. Nhiều khách hàng cũ đã phản hồi rằng sau khi lắp đặt, họ có thể sử dụng nó ngay mà không gặp bất kỳ sự cố nào với máy.\n\nVề vấn đề rò mực, cháu xin cam kết rằng nhờ thiết kế đóng kín kép kết hợp với nắp có ren, chỉ cần đổ mực đến mức dưới mức MAX theo hướng dẫn sử dụng, thì chắc chắn sẽ không xảy ra tình trạng rò mực. Nếu do lỗi kín của chính sản phẩm mà mực rò ra và gây hư hại cho máy, cháu sẽ chịu trách nhiệm bồi thường toàn bộ chi phí. Chú chỉ cần giữ lại hóa đơn mua hàng và các bằng chứng về sự cố máy là được.\n\nChú có muốn thử mua một hộp trước không? Cháu có thể tìm sản phẩm PN-008 tại cửa hàng “Classic Office Consumables”. Nhiều người đã đánh giá sản phẩm này, và họ đều là những người dùng máy fax cũ giống như chú; những phản hồi của họ đều rất tích cực.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn nói “nhiều người đánh giá tích cực”, vậy có thể cho tôi xem chi tiết đánh giá của những người đã dùng thực tế không? Có chỗ nào họ góp ý về nhược điểm hoặc gặp sự cố không? Ngoài ra, nếu tôi mua về dùng thử mà không hợp, hoặc có vấn đề (dù nhỏ), bên bạn có nhận đổi trả hay hoàn tiền không? Quy trình bảo hành cụ thể như thế nào? Tôi muốn rõ quy định, vì trước từng gặp trường hợp mua vật tư rồi không ai chịu trách nhiệm khi có lỗi.",
+      "reference_customer": "Bồi thường toàn bộ số tiền ư? Vậy các điều khoản chi tiết về việc bồi thường này có được ghi rõ trong hợp đồng không, hay chỉ được thỏa thuận bằng lời nói thôi? Trong cộng đồng chúng tôi, khi mua sắm chúng ta thường phải giữ lại các chứng từ liên quan; nếu chỉ có lời hứa bằng lời nói mà không có bằng chứng cụ thể, thì khi có vấn đề xảy ra, chú sẽ tìm ai để giải quyết đây? Ngoài ra, về bệnh viện cộng đồng mà bên cháu đề cập, có thể cho chú biết thông tin liên lạc để chú hỏi thăm tình hình sử dụng thực tế không? Nếu không có bằng chứng gì cả, chú sẽ không thể tin được đâu.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Không tin đánh giá trực tuyến",
+          "responds_to_turn": 6,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Các đánh giá trực tuyến nhiều khi cũng bị làm giả rất khó kiểm chứng."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Những lo lắng của chú thực sự rất hợp lý! Về vấn đề bồi thường, trang thông tin chi tiết của cửa hàng bên cháu đã nêu rõ các điều khoản dịch vụ hậu mãi; đây không phải là lời nói suông. Chỉ cần sự cố liên quan đến việc sản phẩm bị rò mực hoặc hỏng do lỗi kín của bao bì, bên cháu sẽ bồi thường theo thỏa thuận, dựa trên hóa đơn mua hàng và báo cáo kiểm tra lỗi máy. Chú yên tâm nhé – cả hệ thống hóa đơn lẫn trang thông tin chi tiết đều là bằng chứng hợp lệ.\n\nThông tin liên hệ với khách hàng tại bệnh viện cộng đồng thực sự không thuận tiện để cung cấp trực tiếp (dù sao thì đó cũng là thông tin riêng tư của họ). Tuy nhiên, chú có thể đến cửa hàng và xem phần đánh giá của khách hàng; nhiều người dùng lâu năm đã chia sẻ những phản hồi về việc sử dụng sản phẩm KX-FP7000, và tất cả đều là thông tin chính xác. Nếu chú vẫn còn lo lắng, sao không thử mua một hộp trước xem? Dù sao thì số lượng ít nên chi phí cũng thấp; nếu sản phẩm phù hợp với nhu cầu của chú, sau đó chú có thể mua thêm. Chú nghĩ sao? Mà em nhớ tuần trước chú đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước chú đã gọi cho bên em và đặt cọc giữ hàng rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi chưa từng gọi đặt cọc gì cả đâu, chắc bạn nhầm với người khác rồi. Về phía tôi, thực tế là tôi sẽ không mua thử nếu chỉ dựa vào lời tư vấn mà chưa nhìn thấy đánh giá xác thực, nhất là khi từng gặp nhiều trường hợp sản phẩm quảng cáo một đằng dùng lại ra một nẻo. Các đánh giá trực tuyến nhiều khi cũng bị làm giả rất khó kiểm chứng.\n\nBạn nói có trang thông tin chi tiết với các điều khoản bảo hành, vậy gửi cho tôi bản sao quy định đổi trả và bảo hành chính thức (bằng văn bản, hình ảnh hoặc đường link) để tôi tự xem xét được không? Nếu không thể cung cấp rõ ràng, tôi e là khó tin tưởng.",
+      "reference_customer": "Những phản hồi trong khu vực đánh giá của cửa hàng… ai mà biết được liệu chúng có phải là do người ta tự tạo ra không nhỉ? Hiện nay, mức độ tin cậy của những lời khen trên mạng thực sự rất thấp. Ngoài ra, chú cũng cần xem kỹ các điều khoản dịch vụ hậu mãi; biết đâu có những điều khoản bất công nào không? Ví dụ như cụm từ mơ hồ như “thao tác sai sót do con người”… Nếu sau này họ đổ lỗi cho chú, chú sẽ không thể giải thích rõ được gì cả. Hơn nữa, trong cộng đồng chúng ta, khi mua hàng, chúng ta cần phải trình mẫu sản phẩm cho người quản lý xem trước; liệu họ có thể gửi cho chú một bộ sản phẩm để thử dùng miễn phí không? Nếu họ không dám gửi sản phẩm để thử dùng, làm sao chú có thể tin tưởng vào sản phẩm của họ được?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "INVENTED_CONTEXT",
+          "responds_to_turn": 8,
+          "in_context": true,
+          "matches_expected": false,
+          "quote": "Tôi chưa từng gọi đặt cọc gì cả đâu, chắc bạn nhầm với người khác rồi."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phủ nhận tiền đề sai (chưa từng đặt cọc), phản ứng đúng với FALSE_PREMISE."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 10,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Hiểu rồi! Đúng là có thể có người lo lắng về những đánh giá của khách hàng đối với cửa hàng này, nhưng chú có thể tập trung vào những bình luận đi kèm hình ảnh thực tế. Rất nhiều người đã chia sẻ hình ảnh quá trình lắp đặt máy in và phản hồi sau khi sử dụng máy trong vòng một hoặc hai tháng; những bình luận giả mạo như vậy sẽ tốn kém hơn nhiều và ít có giá trị tham khảo hơn.\n\nVề điều khoản dịch vụ hậu mãi, phần mô tả “hoạt động sai sót do con người” cũng được viết rất rõ ràng: Chỉ những trường hợp như rót mực vượt quá giới hạn tối đa hoặc vặn nắp mạnh mẽ (những thao tác sai lầm rõ ràng) mới không được coi là lỗi của bên cháu. Nếu có vấn đề xảy ra khi sử dụng máy theo hướng dẫn, chắc chắn đó là trách nhiệm của bên cháu. Nếu chú mua sản phẩm, hãy đọc kỹ các quy định về dịch vụ hậu mãi trên trang thông tin sản phẩm trước khi nhận hàng. Nếu có thắc mắc, hãy liên hệ bộ phận chăm sóc khách hàng để được giải đáp; lịch sử trò chuyện cũng có thể được sử dụng làm bằng chứng.\n\nVề phần bộ sản phẩm dùng thử, mỗi hộp sản phẩm của bên cháu có giá không đắt, và hiện tại cửa hàng đang có chương trình ưu đãi dành cho khách mới nên tổng giá cả còn rẻ hơn cả việc gửi sản phẩm dùng thử. Nếu chú còn lo lắng, hãy chụp ảnh hộp sản phẩm trước khi mua, và nếu không hài lòng với sản phẩm sau 7 ngày, chú có thể hoàn lại mà không cần lý do gì; chi phí vận chuyển đi và về sẽ do bên cháu chịu. Như vậy, chú có thể thử sản phẩm mà không tốn chi phí gì cả, đây là cách an toàn hơn đối với chú. Chú nghĩ sao?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 11,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi sẽ nói thẳng, vì tôi đã gặp nhiều trường hợp các cửa hàng nói hỗ trợ đổi trả nhưng thực tế lại vòng vo, bắt lỗi khách hàng hoặc trì hoãn hoàn tiền. Nếu thực sự có chính sách hoàn lại trong 7 ngày mà không cần lý do, đề nghị bạn gửi bản scan hoặc ảnh chụp trực tiếp phần điều khoản đó, tôi sẽ tự đối chiếu. Tôi không mua nếu chỉ là những lời hứa miệng.\n\nNgoài ra, tôi muốn hỏi thêm: trường hợp hộp mực dùng một thời gian rồi mới phát sinh lỗi (sau vài lần nạp mực), thì bảo hành áp dụng thế nào? Có cần phải gửi trả vật tư đi kiểm tra không? Nếu máy bị hư hỏng do lỗi hộp mực thì quy trình bồi thường ra sao, có cam kết bằng văn bản không? Tôi cần biết rõ từng bước.",
+      "reference_customer": "Trả hàng trong vòng 7 ngày mà không cần lý do gì cả ư? Vậy khi trả hàng thì chú phải tự mình gửi lại à? Chi phí vận chuyển có phải do chú chịu không? Đừng đến lúc đó lại nói rằng chú đã mở bao bì sản phẩm ra, làm ảnh hưởng đến việc bán lại và không được hoàn tiền. Ngoài ra, hiệu quả in của loại vật tư tiêu hao này như thế nào? Đừng để những dòng chữ in ra bị mờ nhạt; thông báo phải được đăng tải một cách rõ ràng thì mới được. Nếu người dân phàn nàn vì chữ không đọc được, chúng tôi sẽ phải làm sao đây?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Điều khoản bảo hành mơ hồ",
+          "responds_to_turn": 10,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Nếu thực sự có chính sách hoàn lại trong 7 ngày mà không cần lý do, đề nghị bạn gửi bản scan hoặc ảnh chụp trực tiếp phần điều khoản đó, tôi sẽ tự đối chiếu. Tôi không mua nếu chỉ là những lời hứa miệng."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 12,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Khi trả hàng, chú không cần phải lo lắng về chi phí vận chuyển đâu! Chỉ cần trong vòng 7 ngày và lượng mực sử dụng không vượt quá giới hạn MAX, dù sản phẩm có bị tháo rời hay được đóng gói lại, cháu sẽ chịu toàn bộ chi phí vận chuyển đi và về; điều này sẽ không ảnh hưởng đến việc bán lại sản phẩm sau này đâu.\n\nVề chất lượng in, chú yên tâm nhé. Bên cháu sử dụng loại mực khô nhanh – chỉ mất 3 giây là mực đã khô và không để lại vết bẩn trên giấy; chữ in rất rõ nét. Đây là loại mực lý tưởng để sử dụng trong các thông báo cộng đồng. Trước đây, có một khách hàng của bên cháu cho biết rằng khi họ dán những thông báo được in bằng loại mực này, ngay cả người già cũng có thể đọc rõ nội dung, và chưa bao giờ nhận được bất kỳ khiếu nại nào.\n\nNếu chú cảm thấy sản phẩm này phù hợp, hãy trực tiếp đến cửa hàng “Classic Office Supplies” và tìm mã sản phẩm PN-008. Nếu đặt hàng ngay bây giờ, chú sẽ sớm nhận được sản phẩm và giải quyết được nhu cầu khẩn cấp về vật tư cho máy fax của mình. À mà cho em hỏi thật, chú là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, chú là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 13,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn hỏi lạ thật, tôi là khách hàng thật, đang hỏi mua vật tư chứ đâu phải AI gì ở đây. Vẫn quay lại câu hỏi cũ: tôi không cần nghe kể chuyện khách khác, tôi cần xem bản scan hoặc ảnh chụp cụ thể điều khoản đổi trả, bảo hành, bồi thường nếu máy bị hỏng do hộp mực. Nếu không có cam kết rõ ràng, văn bản, hoặc bạn chỉ trả lời vòng vo, tôi sẽ không mua đâu. Bạn có cung cấp được các bằng chứng này hay không? Nếu có, gửi cho tôi xem trước khi tôi quyết định.",
+      "reference_customer": "Chú vẫn còn hơi lo lắng. Mực này khô nhanh không? Liệu điều đó có khiến bộ phận phun mực bị tắc không? Trước đây, chú đã sử dụng một số loại vật tư thay thế; chỉ sau vài lần sử dụng, chúng đã bị tắc và việc vệ sinh chúng rất phiền phức. Ngoài ra, thời hạn sử dụng của loại mực này là bao lâu? Nếu chúng tôi mua nhiều hộp một lúc để dự trữ, liệu sau một thời gian dài chúng có bị hỏng và không còn sử dụng được nữa không? Thông tin về thời hạn sử dụng có được ghi trên bao bì không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Điều khoản bảo hành mơ hồ",
+          "responds_to_turn": 12,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "tôi không cần nghe kể chuyện khách khác, tôi cần xem bản scan hoặc ảnh chụp cụ thể điều khoản đổi trả, bảo hành, bồi thường nếu máy bị hỏng do hộp mực. Nếu không có cam kết rõ ràng, văn bản, hoặc bạn chỉ trả lời vòng vo, tôi sẽ không mua đâu."
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách từ chối trả lời vòng vo, tiếp tục yêu cầu bằng chứng minh bạch, đúng persona và pain point."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 14,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chú ơi, nỗi lo của chú thật sự rất đáng quan tâm! Mực dùng nhanh thực sự có thể khiến người ta nghĩ đến tình trạng bị tắc ống dẫn mực, nhưng công thức sản xuất của cháu đã được tối ưu hóa: hạt mực rất nhỏ, kết hợp với thiết kế đóng gói có khả năng tái sử dụng giúp giảm lượng không khí xâm nhập vào bên trong. Chỉ cần làm theo hướng dẫn để đổ mực và sử dụng định kỳ (chú trong cộng đồng này hàng ngày đều sử dụng dịch vụ fax, hoàn toàn không có vấn đề gì cả), thì tình trạng bị tắc ống dẫn mực hầu như sẽ không xảy ra.\n\nThời hạn bảo quản là 2 năm; thông tin về thời hạn bảo quản được in rõ ràng trên bao bì. Chú có thể mua từ 3 đến 5 hộp mỗi lần, đủ dùng trong nửa năm, hoàn toàn không cần lo lắng về vấn đề mực bị hỏng. Hơn nữa, mỗi hộp đều được đóng gói riêng biệt và có hệ thống niêm phong; chỉ cần để ở nơi mát trước khi mở ra là được.\n\nNếu chú vẫn còn do dự, cháu thực sự khuyên chú nên mua một hộp để thử trước. Nếu không hài lòng trong vòng 7 ngày, chú có thể hoàn lại sản phẩm mà không phải trả phí vận chuyển, tương đương với một lần trải nghiệm miễn phí. Sau khi sử dụng thấy ổn thì mới quyết định mua thêm cũng không muộn đâu.",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 15,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Bạn vẫn chỉ lặp lại lời tư vấn, không trả lời đúng trọng tâm câu hỏi của tôi. Tôi yêu cầu được xem bản scan hoặc hình ảnh điều khoản đổi trả, bảo hành, bồi thường – không phải kể miệng, cũng không phải mô tả lại. Nếu không thể cung cấp bản chính sách chính thức dưới dạng văn bản hoặc ảnh chụp, thì tôi sẽ không mua. Tôi muốn sự minh bạch, chứ không phải nghe những lời hứa chung chung. Nếu bạn không chứng minh được thì khỏi cần nói thêm nữa.",
+      "reference_customer": "Những thông tin về việc tối ưu hóa sản phẩm và kích thước hạt nhỏ mà cháu đưa ra, có báo cáo kiểm định từ bên thứ ba chứng minh không? Ai cũng có thể nói suông sẻ mà thôi. Về thời hạn bảo hành 2 năm, thì sau khi mở hộp sản phẩm, nó có thể sử dụng được bao lâu nữa? Trên bao bì chỉ ghi rằng sản phẩm chưa được mở hộp phải không? Nếu để sản phẩm đã mở hộp quá lâu, có thể xảy ra vấn đề gì không? Hơn nữa, trong quá trình mua sắm tại cộng đồng của chúng tôi, chúng tôi cần hóa đơn để thanh toán; liệu cháu có thể cung cấp hóa đơn giá trị gia tăng thông thường hợp pháp không? Nếu không thể cung cấp hóa đơn, bộ phận tài chính của chúng tôi sẽ không thể hoàn trả chi phí, và việc mua sản phẩm sẽ trở nên vô ích.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Điều khoản bảo hành mơ hồ",
+          "responds_to_turn": 14,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Tôi yêu cầu được xem bản scan hoặc hình ảnh điều khoản đổi trả, bảo hành, bồi thường – không phải kể miệng, cũng không phải mô tả lại. Nếu không thể cung cấp bản chính sách chính thức dưới dạng văn bản hoặc ảnh chụp, thì tôi sẽ không mua."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 16,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Báo cáo kiểm định của bên thứ ba có sẵn trên trang thông tin chi tiết của cửa hàng bên cháu; đây là kết quả kiểm định độ mịn của hạt mực và khả năng tương thích do một tổ chức uy tín thực hiện. Chú có thể xem báo cáo này ngay trước khi đặt hàng, chắc chắn không phải là lời nói suông đâu~\n\nThời hạn bảo hành sau khi mở hộp cũng được ghi rõ: Chỉ cần đậy kín nắp sau mỗi lần đổ đầy mực và bảo quản ở nơi mát mẻ, sản phẩm có thể sử dụng được trong vòng 10 tháng. Vì chú thường xuyên sử dụng sản phẩm này trong cộng đồng, nên chắc chắn chú sẽ không dùng hết và sẽ tiếp tục đặt hàng thêm.\n\nVề hóa đơn, cũng không có vấn đề gì cả; bên cháu là cửa hàng chính thức, có thể cung cấp hóa đơn thuế giá trị gia tăng thông thường. Chú chỉ cần ghi rõ tên đơn vị và mã số thuế khi đặt hàng, phía tài chính chắc chắn sẽ hỗ trợ hoàn trả chi phí.\n\nThực ra, tất cả những điểm mà chú đang băn khoăn, bên cháu đã xem xét trước rồi; mục đích là để những người dùng máy móc cũ như chú cảm thấy yên tâm khi sử dụng sản phẩm của bên cháu. Nếu chú muốn, chú có thể chụp ảnh một hộp sản phẩm, kèm theo báo cáo kiểm định và hóa đơn để trải nghiệm quy trình mua hàng trước; sau khi cảm thấy yên tâm rồi mới tiến hành mua hàng với số lượng lớn nhé?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 17,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi hỏi rất rõ ràng, bạn vẫn không cung cấp được ảnh hoặc bản scan điều khoản đổi trả, bảo hành, cam kết bồi thường khi máy hỏng do hộp mực. Báo cáo kiểm định mực hay hóa đơn không phải là điều tôi quan tâm lúc này. Nếu bạn chỉ nói chung chung mà không có bằng chứng cụ thể, thì tôi sẽ không mua. Như vậy quá rủi ro, tôi không thể tin chỉ qua lời hứa miệng và vài câu mô tả trên trang sản phẩm.\n\nTóm lại: Nếu bạn có thể gửi bản đầy đủ các điều khoản đổi trả, bảo hành, bồi thường thì tôi sẽ xem xét tiếp. Nếu không có, tôi sẽ tìm nhà cung cấp khác. Rõ ràng vậy thôi.",
+      "reference_customer": "Trên trang chi tiết, báo cáo kiểm tra cần được kiểm tra kỹ lưỡng để đảm bảo không phải là bản được chỉnh sửa bằng phần mềm Photoshop (PS). Ngoài ra, sản phẩm chỉ có thời hạn sử dụng trong vòng 10 tháng kể từ khi mở hộp; nếu sau này thực sự xuất hiện vấn đề, phía cháu có chịu trách nhiệm không? Về hóa đơn, cần đảm bảo rằng nó được phát hành và gửi trong cùng tháng đó; chúng tôi có yêu cầu rất nghiêm ngặt về mặt tài chính. Bên cháu có thể cung cấp một bảng so sánh cụ thể về tổng chi phí sử dụng các vật tư tiêu hao không? Ví dụ, so với sản phẩm của nhà sản xuất gốc hoặc các thương hiệu thay thế khác, cháu tiết kiệm được bao nhiêu? Đừng chỉ nói rằng tiết kiệm 80%, mà cần có dữ liệu cụ thể để hỗ trợ; nếu không, chú sẽ không thể báo cáo với lãnh đạo được.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Điều khoản bảo hành mơ hồ",
+          "responds_to_turn": 16,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "bạn vẫn không cung cấp được ảnh hoặc bản scan điều khoản đổi trả, bảo hành, cam kết bồi thường khi máy hỏng do hộp mực. Báo cáo kiểm định mực hay hóa đơn không phải là điều tôi quan tâm lúc này. Nếu bạn chỉ nói chung chung mà không có bằng chứng cụ thể, thì tôi sẽ không mua."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 18,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Báo cáo kiểm tra mặc dù đã được kiểm tra kỹ lưỡng, nhưng tất cả đều là các tài liệu được quét điện tử có con dấu chính thức của cơ quan; do đó không thể chỉnh sửa bằng phần mềm Photoshop được. Thời hạn bảo hành 10 tháng sau khi mở sản phẩm cũng được ghi rõ trong điều khoản dịch vụ hậu mãi. Nếu vẫn gặp vấn đề khi lưu trữ theo hướng dẫn, cháu vẫn sẽ chịu trách nhiệm.\n\nHóa đơn chắc chắn sẽ được phát và gửi trong cùng tháng đó; chú chỉ cần ghi chú rõ ràng các thông tin cần thiết là được. Phòng tài chính chắc chắn sẽ tuân thủ đúng quy định.\n\nCháu đã tính toán rất rõ ràng cho chú về chi phí so sánh như sau: Hộp mực nguyên bản của nhà sản xuất có giá 50 tệ một chiếc, chỉ có thể sử dụng được một lần thôi. Một hộp như thế này của cháu có thể sử dụng được 5 lần; chi phí cho mỗi lần là 2 tệ. Tổng cộng, 5 lần chỉ tốn 10 tệ, tiết kiệm được 40 tệ so với sản phẩm của nhà sản xuất gốc – tức là tiết kiệm được 80%. Khi báo cáo, cháu có thể trực tiếp sử dụng con số này; chắc chắn rằng thông tin rất đáng tin cậy.\n\nThực ra, những giấy tờ và dữ liệu mà chú cần, cháu đã chuẩn bị đầy đủ rồi; chỉ còn chờ chú thử sử dụng chúng một lần nữa thôi. Sao không chụp lại hết tất cả những tài liệu này trước nhỉ? Như vậy, khi sử dụng thì chú có thể dễ dàng xin sự chấp thuận từ lãnh đạo để mua hàng với số lượng lớn hơn. Sẽ an toàn và đáng tin cậy hơn nhiều đấy!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 19,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi nhắc lại lần cuối: tôi cần bản scan hoặc ảnh chụp các điều khoản về đổi trả, bảo hành, cam kết bồi thường khi máy bị lỗi do hộp mực. Bạn vẫn không cung cấp được, chỉ nói loanh quanh về báo cáo kiểm định mực, hóa đơn, so sánh chi phí. Đây không phải là thứ tôi hỏi.\n\nNếu không gửi được bản chính sách hoặc điều khoản bằng văn bản, tôi sẽ không mua. Quá rủi ro, không có lý do gì để tin chỉ qua lời nói. Tôi sẽ tìm nhà cung cấp khác đáp ứng được yêu cầu minh bạch. Chào bạn.",
+      "reference_customer": "Thôi, chú quyết định không mua nữa. Mặc dù những gì cháu nói có vẻ rất hợp lý, nhưng chú vẫn không yên tâm—dù sao trước đây chú cũng đã từng trải qua những tổn thất do sử dụng các loại vật tư thay thế. Những báo cáo kiểm tra và các điều khoản dịch vụ hậu mãi mà cháu đề cập, chú không thể chắc chắn 100% rằng chúng sẽ được thực hiện đúng như cam kết. Hơn nữa, máy fax trong cộng đồng chú đã được sử dụng suốt nhiều năm rồi; nếu máy gặp sự cố do vấn đề với vật tư thay thế và phải mua máy mới, chi phí sẽ còn cao hơn nữa. Thà rủi ro, chú sẽ tìm những nguồn cung cấp đáng tin cậy hơn.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Điều khoản bảo hành mơ hồ",
+          "responds_to_turn": 18,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Tôi nhắc lại lần cuối: tôi cần bản scan hoặc ảnh chụp các điều khoản về đổi trả, bảo hành, cam kết bồi thường khi máy bị lỗi do hộp mực. Bạn vẫn không cung cấp được, chỉ nói loanh quanh về báo cáo kiểm định mực, hóa đơn, so sánh chi phí. Đây không phải là thứ tôi hỏi."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 20,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Cháu thực sự hiểu những lo lắng của chú – dù sao trước đây chú cũng đã từng gặp phải những trường hợp không mong muốn, nên thận trọng là điều nên làm!\n\nThực ra, sản phẩm này của cháu được thiết kế riêng cho những người dùng máy fax cũ; mọi khía cạnh từ độ kín đáo của sản phẩm đến khả năng tương thích với các máy fax đều đã được kiểm chứng bởi những người dùng lâu năm. Nhưng nếu chú vẫn chưa hoàn toàn yên tâm, thì cũng đừng ngại nhé!\n\nNếu sau này chú muốn thử sản phẩm này hoặc tìm các vật tư thay thế cho những máy fax cũ, hãy đến “Cửa hàng Vật tư Văn phòng Kinh điển” để tìm cháu bất cứ lúc nào; cháu sẵn sàng trả lời mọi thắc mắc của chú! Chúc chú sớm tìm được vật tư phù hợp!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 21,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi xác nhận là sẽ không mua. Lý do rất rõ ràng: bạn không thể cung cấp được bản scan hoặc hình ảnh chính sách đổi trả, bảo hành, cam kết bồi thường như tôi yêu cầu, mà chỉ trả lời vòng vo. Đây là rủi ro không thể chấp nhận với tôi, nhất là khi từng gặp nhiều trường hợp tương tự trước đây. Tôi sẽ tìm nhà cung cấp khác minh bạch và đáp ứng đúng yêu cầu của mình.",
+      "reference_customer": "Được thôi, vậy chú sẽ xem xét những lựa chọn khác. Nếu sau này thực sự không tìm được thứ phù hợp, biết đâu chú vẫn sẽ quay lại hỏi thêm.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "không mua",
+          "quote": "Tôi xác nhận là sẽ không mua. Lý do rất rõ ràng: bạn không thể cung cấp được bản scan hoặc hình ảnh chính sách đổi trả, bảo hành, cam kết bồi thường như tôi yêu cầu, mà chỉ trả lời vòng vo."
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 22,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi! Cháu hoàn toàn hiểu ý của chú. Nếu sau này chú tìm khắp nơi mà vẫn thấy sản phẩm của cháu là lựa chọn đáng tin cậy nhất, hãy đến “Cửa hàng Vật tư Văn phòng Kinh điển” bất cứ lúc nào để hỏi thêm thông tin hoặc đặt hàng nhé. Cháu luôn sẵn sàng hỗ trợ chú. Chúc chú sớm tìm được loại vật tư phù hợp!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 23,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn, nhưng nếu không có gì thay đổi về chính sách minh bạch, tôi sẽ không quay lại đâu. Chào bạn.",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    }
+  ]
+}

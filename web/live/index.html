@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SalesCoach Live</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>SalesCoach Live <span class="tag">test client</span></h1>
+    <p class="status" id="sysStatus" role="status">Chưa bật camera</p>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="video-wrap">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="placeholder" id="placeholder">Bấm “Bật camera &amp; mic” để bắt đầu</div>
+        <div class="hud">
+          <span class="chip" id="chipFace">Khuôn mặt: –</span>
+          <span class="chip" id="chipEye">Ánh mắt: –</span>
+          <span class="chip" id="chipLight">Ánh sáng: –</span>
+          <span class="chip" id="chipCalib">Chưa hiệu chỉnh</span>
+          <span class="chip muted" id="chipFps">– fps</span>
+        </div>
+        <div class="rec-badge" id="recBadge" hidden>● REC <span id="recTime">0.0s</span></div>
+      </div>
+
+      <div class="meters">
+        <div class="meter">
+          <span class="label" id="mEyeRatioLabel">Nhìn vào khách (10s gần nhất)</span>
+          <span class="value" id="mEyeRatio">–</span>
+        </div>
+        <div class="meter">
+          <span class="label">Lệch đầu so với hiệu chỉnh</span>
+          <span class="value small" id="mHead">–</span>
+        </div>
+        <div class="meter">
+          <span class="label">Chớp mắt (60s gần nhất)</span>
+          <span class="value" id="mBlink">–</span>
+        </div>
+        <div class="meter">
+          <span class="label">Phản hồi sau khi khách dứt câu <em>(ước lượng)</em></span>
+          <span class="value" id="mLatency">–</span>
+        </div>
+        <div class="meter wide">
+          <span class="label">Mic <span class="speaking" id="mSpeaking">im lặng</span></span>
+          <div class="bar"><div class="bar-fill" id="micBar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <section class="card">
+        <h2>Thiết lập</h2>
+        <label class="field">Session ID <input id="sessionId" autocomplete="off"></label>
+        <div class="row">
+          <button class="btn primary" id="btnStart">Bật camera &amp; mic</button>
+          <button class="btn" id="btnCalibrate" disabled>Hiệu chỉnh ánh mắt (3s)</button>
+        </div>
+        <p class="hint">Hiệu chỉnh: nhìn vào chấm tròn giữa màn hình trong 3 giây, đúng tư thế như khi nói chuyện với khách.</p>
+      </section>
+
+      <section class="card">
+        <h2>Lượt hội thoại <span class="muted-text">#<span id="turnIndex">0</span></span></h2>
+        <label class="field">Câu mẫu
+          <select id="customerPreset">
+            <option>Bao giờ thì có sổ hồng em?</option>
+            <option>Dự án bên cạnh rẻ hơn ba giá, sao anh phải mua bên em?</option>
+            <option>Ngân hàng cho vay tối đa bao nhiêu phần trăm?</option>
+            <option>Tiến độ thanh toán thế nào, có ân hạn gốc lãi không?</option>
+          </select>
+        </label>
+        <label class="field">Câu khách nói <textarea id="customerText" rows="2"></textarea></label>
+        <div class="row">
+          <button class="btn primary" id="btnSpeak" disabled>▶ Khách nói</button>
+          <button class="btn danger" id="btnEnd" disabled>■ Kết thúc lượt <kbd>Space</kbd></button>
+        </div>
+        <p class="hint" id="voiceNote"></p>
+        <p class="hint">Chờ gửi lại (offline): <strong id="queueCount">0</strong></p>
+        <p class="notice" id="notice" hidden></p>
+      </section>
+
+      <section class="card">
+        <h2 id="resTitle">Kết quả lượt gần nhất</h2>
+        <p class="hint" id="resultEmpty">Chưa có lượt nào.</p>
+        <div id="resultBody" hidden>
+          <dl class="stats">
+            <div><dt>Độ trễ (VAD)</dt><dd id="resLatency">–</dd></div>
+            <div><dt>Thời lượng nói</dt><dd id="resSpeech">–</dd></div>
+            <div><dt>Khoảng dừng &gt;1s</dt><dd id="resPauses">–</dd></div>
+            <div><dt>Âm ngập ngừng</dt><dd id="resFillers">–</dd></div>
+            <div><dt>Nhìn vào khách</dt><dd id="resEye">–</dd></div>
+          </dl>
+          <div class="chips" id="resDegraded"></div>
+          <ul class="diagnostics" id="resDiagnostics"></ul>
+          <p class="transcript"><span class="label" id="resTranscriptLabel">Transcript</span> <span id="resSaleText"></span></p>
+          <details>
+            <summary>JSON đầy đủ (Payload #4)</summary>
+            <pre id="resRaw"></pre>
+          </details>
+        </div>
+        <table class="history" id="history" hidden>
+          <thead><tr><th>#</th><th>Trễ</th><th>Mắt</th><th>Dừng</th><th>Fallback</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </section>
+    </aside>
+  </main>
+
+  <div class="calib-dot" id="calibDot" hidden><span></span><p>Nhìn vào chấm này…</p></div>
+</body>
+</html>

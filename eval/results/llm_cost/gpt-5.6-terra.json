@@ -1,0 +1,312 @@
+{
+ "model": "gpt-5.6-terra",
+ "at": "2026-09-29T22:25:36",
+ "extract": {
+  "docs": 4,
+  "doc_chars": 2265,
+  "claims": 31
+ },
+ "build": {
+  "passed": true,
+  "verdict": "ĐẠT CÓ ĐIỀU KIỆN — 1 cảnh báo cần lead xem",
+  "attempts": 1,
+  "nodes": 23,
+  "edges": 46,
+  "errors": []
+ },
+ "coach": {
+  "tree": "20260929-173025-a12b",
+  "profile": {
+   "preset": "de_dat"
+  },
+  "turns": 8,
+  "scores": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   60,
+   60,
+   60
+  ],
+  "done": true,
+  "outcome": "khong_chot"
+ },
+ "calls": [
+  {
+   "role": "extract",
+   "model": "gpt-5.6-terra",
+   "effort": "low",
+   "ms": 8474,
+   "finish": "stop",
+   "prompt": 643,
+   "completion": 737,
+   "reasoning": 142
+  },
+  {
+   "role": "extract",
+   "model": "gpt-5.6-terra",
+   "effort": "low",
+   "ms": 6478,
+   "finish": "stop",
+   "prompt": 717,
+   "completion": 712
+  },
+  {
+   "role": "extract",
+   "model": "gpt-5.6-terra",
+   "effort": "low",
+   "ms": 7361,
+   "finish": "stop",
+   "prompt": 662,
+   "completion": 727,
+   "reasoning": 125
+  },
+  {
+   "role": "extract",
+   "model": "gpt-5.6-terra",
+   "effort": "low",
+   "ms": 5945,
+   "finish": "stop",
+   "prompt": 610,
+   "completion": 459,
+   "reasoning": 123
+  },
+  {
+   "role": "build",
+   "model": "gpt-5.6-terra",
+   "effort": "low",
+   "ms": 77069,
+   "finish": "stop",
+   "prompt": 3285,
+   "completion": 7392,
+   "cache_write": 3282,
+   "reasoning": 1108
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2486,
+   "finish": "stop",
+   "prompt": 992,
+   "completion": 78
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2563,
+   "finish": "stop",
+   "prompt": 535,
+   "completion": 59
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2821,
+   "finish": "stop",
+   "prompt": 498,
+   "completion": 38
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1932,
+   "finish": "stop",
+   "prompt": 1148,
+   "completion": 65,
+   "cache_write": 1145
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1191,
+   "finish": "stop",
+   "prompt": 556,
+   "completion": 27
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1670,
+   "finish": "stop",
+   "prompt": 764,
+   "completion": 58
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 3081,
+   "finish": "stop",
+   "prompt": 1229,
+   "completion": 86,
+   "cache_write": 1226
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1662,
+   "finish": "stop",
+   "prompt": 553,
+   "completion": 30
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1940,
+   "finish": "stop",
+   "prompt": 703,
+   "completion": 71
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2788,
+   "finish": "stop",
+   "prompt": 1477,
+   "completion": 75,
+   "cache_write": 1474
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1414,
+   "finish": "stop",
+   "prompt": 507,
+   "completion": 39
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1563,
+   "finish": "stop",
+   "prompt": 578,
+   "completion": 62
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2134,
+   "finish": "stop",
+   "prompt": 1414,
+   "completion": 74,
+   "cache_write": 1411
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1652,
+   "finish": "stop",
+   "prompt": 535,
+   "completion": 61
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1688,
+   "finish": "stop",
+   "prompt": 492,
+   "completion": 36
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1838,
+   "finish": "stop",
+   "prompt": 1209,
+   "completion": 77,
+   "cache_write": 1206
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1361,
+   "finish": "stop",
+   "prompt": 493,
+   "completion": 36
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2927,
+   "finish": "stop",
+   "prompt": 536,
+   "completion": 141
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2429,
+   "finish": "stop",
+   "prompt": 1152,
+   "completion": 77,
+   "cache_write": 1149
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1687,
+   "finish": "stop",
+   "prompt": 493,
+   "completion": 36
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2913,
+   "finish": "stop",
+   "prompt": 536,
+   "completion": 170
+  },
+  {
+   "role": "customer",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2250,
+   "finish": "stop",
+   "prompt": 1138,
+   "completion": 79,
+   "cache_write": 1135
+  },
+  {
+   "role": "router",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 1613,
+   "finish": "stop",
+   "prompt": 495,
+   "completion": 36
+  },
+  {
+   "role": "grader",
+   "model": "gpt-5.6-terra",
+   "effort": "none",
+   "ms": 2802,
+   "finish": "stop",
+   "prompt": 538,
+   "completion": 152
+  }
+ ],
+ "cost_usd": 0.19527
+}

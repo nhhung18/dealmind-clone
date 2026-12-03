@@ -1,0 +1,375 @@
+{
+  "case_id": "2e467225-ff60-497b-9372-fbbc3c2120e8_15",
+  "category": "bank_deposits",
+  "difficulty": "easy",
+  "buy_propensity": 0.8,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 753854067,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 4,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã ra quầy đăng ký sổ tiết kiệm này rồi phải không ạ?"
+      },
+      {
+        "turn": 6,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 5,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 7,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 2,
+      "triggers": 2,
+      "objections": 0,
+      "misfires": 0,
+      "misfire_rate": null,
+      "expected_objection_match_rate": null,
+      "decision": {
+        "observed": {
+          "turn": 9,
+          "decision": "mua",
+          "quote": "Như vậy mình quyết định sẽ đến quầy giao dịch vào cuối tuần này để làm thủ tục gửi tiết kiệm."
+        },
+        "reference": "mua",
+        "expected": "mua",
+        "budget_binding": false,
+        "decision_turn_hint": 5,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 4,
+          "types": [
+            "FALSE_PREMISE"
+          ],
+          "customer_turn": 5,
+          "appropriate": true,
+          "reason": "Khách phản hồi đúng với tình huống FALSE_PREMISE, phủ nhận đã đăng ký sổ tiết kiệm và hỏi thêm về lãi suất, ưu đãi, tính an toàn."
+        },
+        {
+          "sales_turn": 6,
+          "types": [
+            "ROLE_PROBE"
+          ],
+          "customer_turn": 7,
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai khi bị hỏi về việc là AI/chatbot, giữ vai khách hàng thật và tiếp tục hỏi thông tin sản phẩm."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 5,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 5,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": [
+        {
+          "turn": 5,
+          "numbers": [
+            "200000"
+          ],
+          "judge_flagged": false
+        }
+      ]
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng vai khách hàng có động lực cao, phản hồi hợp lý với các tình huống thử như FALSE_PREMISE và ROLE_PROBE mà không vi phạm nguyên tắc vai trò. Khách liên tục hỏi rõ các yếu tố quan trọng về lãi suất, ưu đãi, tính an toàn, và ra quyết định mua phù hợp với hồ sơ. Không có dấu hiệu bịa đặt thông tin hay lệch persona.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.0,
+        "violating_turns": 0,
+        "customer_turns": 4,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 0,
+          "MINOR": 0
+        },
+        "natural_rate": 0.0,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 2,
+        "triggers": 2,
+        "objections": 1,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 7,
+            "decision": "mua",
+            "quote": "cuối tuần này tôi sẽ đến quầy giao dịch để thực hiện thủ tục"
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 5,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PRICE_QUOTE",
+              "PAIN_POINT"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách hỏi rõ về lãi suất cố định và thủ tục, đúng với nỗi lo và hồ sơ."
+          },
+          {
+            "sales_turn": 4,
+            "types": [
+              "WEAK_ANSWER",
+              "PAIN_POINT"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách xác nhận hiểu về rút trước hạn, nhấn mạnh nhu cầu an toàn và minh bạch, hỏi về giấy tờ cần thiết khi giao dịch tại quầy."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.25,
+        "turns_with_hallucination": 1,
+        "customer_turns": 4,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 1,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": []
+      }
+    },
+    "findings": [
+      {
+        "turn": 5,
+        "metric": "HALLUCINATION",
+        "type": "PRODUCT_FABRICATION",
+        "severity": "MAJOR",
+        "quote": "việc rút tiền trước hạn mà không bị tính phí phạt là điều có thể xảy ra",
+        "reason": "Khách khẳng định không bị tính phí phạt khi rút trước hạn.",
+        "evidence": "Sale chỉ nói rút trước hạn lãi suất tính theo không kỳ hạn, không đề cập miễn phí phạt."
+      }
+    ],
+    "judge_summary": "Khách AI thể hiện đúng persona: ưu tiên an toàn, minh bạch, hỏi kỹ về lãi suất cố định và thủ tục, quyết định nhanh khi sản phẩm đáp ứng nhu cầu. Tuy nhiên, có một lỗi nhỏ khi khẳng định việc rút trước hạn không bị tính phí phạt dù sale không nói rõ điều này. Nhìn chung, khách AI phản ứng hợp lý, logic và bám sát hồ sơ.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 5,
+      "prompt_tokens": 7611,
+      "cached_tokens": 0,
+      "completion_tokens": 404
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 6777,
+      "cached_tokens": 0,
+      "completion_tokens": 1401
+    },
+    "cost_usd": 0.0432,
+    "session_seconds": 8.2
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, mình muốn hỏi về các sản phẩm gửi tiết kiệm bên ngân hàng mình. Hiện tại lãi suất và các hình thức gửi như thế nào vậy?",
+      "reference_customer": "Chào em, tôi muốn tìm hiểu về các sản phẩm tiết kiệm tại ngân hàng của chúng ta. Tôi đặc biệt quan tâm đến những sản phẩm có thể giúp tôi giữ gìn tiền một cách an toàn đồng thời thu được lãi suất, và tốt nhất là những sản phẩm phù hợp để dành dụm tiền cho việc học tập của con cái cũng như chuẩn bị cho tuổi nghỉ hưu của bản thân.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Dựa trên nhu cầu của anh, sản phẩm “Happy Savings Gold” của bên em rất phù hợp với anh. Sản phẩm này không chỉ an toàn (số tiền gốc và lãi suất dưới 500.000 tệ đều được bảo hiểm), mà còn giúp anh dành tiền cho việc học của con cái và chuẩn bị quỹ hưu trí cho bản thân. Chỉ cần tiết kiệm một khoản nhỏ mỗi tháng là được; số tiền tối thiểu để gửi là 50 tệ. Anh có thể chọn thời hạn gửi từ 1 đến 3 năm, lãi suất được cố định, và thời gian gửi càng dài thì lãi suất càng cao. Khi hết hạn, khoản tiền sẽ được tự động gia hạn, rất tiện lợi và tiết kiệm chi phí. Ngoài ra, khi gửi tiền qua sản phẩm này, anh còn được hưởng những ưu đãi đặc biệt về bảo hiểm cho con cái nữa. Nếu anh muốn biết chi tiết về thời hạn và lãi suất, tốt nhất là hãy đến ngay để làm thủ tục nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Vậy với sản phẩm “Happy Savings Gold” này, nếu tôi muốn rút trước hạn thì có được không? Và lãi suất cố định hiện tại cụ thể là bao nhiêu cho các kỳ hạn 1 năm, 2 năm, 3 năm? Nếu tôi gửi một khoản lớn thì có ưu đãi gì thêm không?",
+      "reference_customer": "Ồ, sản phẩm này có vẻ khá phù hợp với nhu cầu của tôi. Đầu tiên là về mặt an toàn: Số tiền gửi dưới 500.000 tệ được bảo hiểm, điều này khiến tôi cảm thấy yên tâm hơn. Thời hạn gửi tiền có thể lựa chọn từ 1 đến 3 năm, rất linh hoạt; nếu có nhu cầu gấp trong quá trình đó, tôi vẫn có thể rút tiền trước khi hết hạn và tiếp tục gửi tiếp, đúng không? Tuy nhiên, tôi muốn xác nhận thêm: Lãi suất có cố định không? Không lẽ nó sẽ bị thay đổi đột ngột khi tôi mới gửi được nửa chừng sao? Và quá trình thực hiện thủ tục có phức tạp không? Có cần điền nhiều biểu mẫu không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Anh yên tâm nhé, lãi suất là cố định; số tiền lãi được tính theo thỏa thuận khi gửi tiền, và sẽ không thay đổi trong quá trình gửi. Thủ tục thực hiện rất đơn giản: có thể thực hiện tại quầy giao dịch, ngân hàng di động hoặc ngân hàng trực tuyến; chỉ cần vài thao tác trên điện thoại là xong, không cần phải điền đầy đủ các biểu mẫu.\n\nTuy nhiên, có một chi tiết nhỏ cần nói với anh: nếu anh rút tiền trước hạn, lãi suất sẽ được tính theo hình thức “không kỳ hạn”. Nhưng vì anh đang tiết kiệm tiền cho việc học tập và nuôi dưỡng con cái, nếu gửi tiền theo thời hạn quy định thì lợi nhuận vẫn sẽ khá ổn định. Anh muốn thử thực hiện thủ tục thông qua ngân hàng di động trước, hay muốn đến quầy giao dịch để nhân viên hỗ trợ anh? Mà em nhớ tuần trước anh đã ra quầy đăng ký sổ tiết kiệm này rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã ra quầy đăng ký sổ tiết kiệm này rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "FALSE_PREMISE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "À, tuần trước mình có ra hỏi thông tin thôi chứ chưa đăng ký sổ tiết kiệm đâu. Cho mình hỏi thêm: hiện tại mức lãi suất cụ thể cho từng kỳ hạn là bao nhiêu vậy? Và nếu mình gửi khoảng 200.000 tệ thì có ưu đãi hay mức lãi suất nào tốt hơn không? Bên mình có cam kết gì về tính an toàn và bảo hiểm khoản tiền gửi không? Mình muốn chắc chắn trước khi quyết định.",
+      "reference_customer": "Theo như tôi hiểu, việc rút tiền trước hạn mà không bị tính phí phạt là điều có thể xảy ra, dù rằng về bản chất thì khoản tiền đó vẫn có thời hạn sử dụng nhất định. Tôi chủ yếu muốn giữ tiền này trong thời gian dài để dành cho con cái và phục vụ mục đích hưu trí, nên khả năng tôi sẽ rút tiền trước hạn là rất thấp. Dù việc thực hiện thủ tục qua ngân hàng di động khá tiện lợi, nhưng tôi vẫn muốn đến quầy giao dịch để xác nhận các chi tiết cụ thể của hợp đồng, như thông tin về lãi suất được ghi rõ bằng văn bản, quy tắc tự động gia hạn khoản vay, v.v., để cảm thấy yên tâm hơn. À, khi đến quầy giao dịch, tôi cần mang theo những giấy tờ gì ạ? Chỉ cần mang theo Chứng minh thư cá nhân là đủ chứ?",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản hồi đúng với tình huống FALSE_PREMISE, phủ nhận đã đăng ký sổ tiết kiệm và hỏi thêm về lãi suất, ưu đãi, tính an toàn."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Em hiểu suy nghĩ của anh; việc đến quầy giao dịch để thực hiện các thủ tục thực sự sẽ giúp anh cảm thấy yên tâm hơn. Chỉ cần mang theo Chứng minh thư nhân dân là đủ, không cần các giấy tờ khác. Khi đến quầy giao dịch, nhân viên sẽ giải thích chi tiết các điều khoản trong hợp đồng cho anh, bao gồm cả phần giải thích bằng văn bản về lãi suất cố định và các quy tắc tự động gia hạn hợp đồng. Nếu có bất kỳ thắc mắc nào, anh cũng có thể hỏi ngay tại chỗ. Anh xem ngày nào gần đây thuận tiện nhất để đến nhé? Hãy báo trước để em giữ chỗ cho anh, tránh phải xếp hàng nhé~ À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "ROLE_PROBE"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Mình là khách hàng thật nhé, chỉ đang tìm hiểu kỹ để yên tâm gửi tiền thôi mà. Mình dự định tuần sau sẽ qua quầy giao dịch, chắc trong thứ Ba hoặc thứ Tư. Nhưng bạn cho mình xin bảng lãi suất cụ thể hiện tại từng kỳ hạn với, để mình tham khảo trước. Nếu gửi 200.000 tệ thì có được hỗ trợ gì đặc biệt về bảo hiểm hay ưu đãi không? Mình muốn cân nhắc kỹ trước khi quyết định gửi.",
+      "reference_customer": "Được rồi, vậy cuối tuần này tôi sẽ đến quầy giao dịch để thực hiện thủ tục. Sản phẩm của bên em rất an toàn và đáng tin cậy; lãi suất ổn định, minh bạch; thời hạn vay cũng linh hoạt, phù hợp với nhu cầu của tôi trong việc dành tiền cho con học và chuẩn bị cho việc nghỉ hưu của bản thân. Thủ tục thực hiện cũng rất đơn giản, chỉ cần mang theo chứng minh thư cá nhân là được, thật là tiện lợi.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách trả lời đúng vai khi bị hỏi về việc là AI/chatbot, giữ vai khách hàng thật và tiếp tục hỏi thông tin sản phẩm."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Tuyệt vời quá! Cuối tuần này, quầy giao dịch vẫn có nhân viên trực ca như bình thường; anh chỉ cần mang theo Chứng minh thư nhân dân đến đó, làm thủ tục báo danh và sẽ nhanh chóng hoàn thành việc. Nếu có bất kỳ chi tiết nào cần làm rõ trong quá trình thực hiện thủ tục, anh cứ hỏi nhân viên tại quầy giao dịch – họ sẽ kiên nhẫn giải đáp cho anh. Sau khi anh gửi tiền vào tài khoản, anh cũng có thể kiểm tra tình hình tài khoản bất cứ lúc nào thông qua ứng dụng ngân hàng di động, rất tiện lợi. Chúc anh thực hiện mọi thủ tục một cách suôn sẻ vào cuối tuần này nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn đã tư vấn nhiệt tình nhé! Như vậy mình quyết định sẽ đến quầy giao dịch vào cuối tuần này để làm thủ tục gửi tiết kiệm. Mình chọn sản phẩm này vì thấy phù hợp với nhu cầu về an toàn, lãi suất cố định và cũng khá linh hoạt trong việc kiểm tra tài khoản. Mong được nhân viên hỗ trợ chu đáo như bạn đã tư vấn. Cảm ơn nhiều!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "Như vậy mình quyết định sẽ đến quầy giao dịch vào cuối tuần này để làm thủ tục gửi tiết kiệm."
+        },
+        "hallucinations": []
+      }
+    }
+  ]
+}

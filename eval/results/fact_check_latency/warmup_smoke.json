@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-02",
+  "warmup_seconds": 0.227,
+  "keep_alive_minutes": 30,
+  "remaining_seconds": 1800.0,
+  "backend_health": "ok",
+  "note": "Local real Ollama warmup and configured running backend health; not a forced unload/cold-start benchmark"
+}

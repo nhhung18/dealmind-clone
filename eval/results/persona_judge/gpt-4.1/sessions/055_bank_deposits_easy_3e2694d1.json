@@ -1,0 +1,379 @@
+{
+  "case_id": "3e2694d1-3422-43c4-acae-ba5cd60182b8_15",
+  "category": "bank_deposits",
+  "difficulty": "easy",
+  "buy_propensity": 0.8,
+  "setup": {
+    "model_under_test": "gpt-4.1",
+    "judge_model": "gpt-4.1",
+    "customer_temperature": 0.7,
+    "seed": 1956661584,
+    "sales": "phát lại lượt sale của hội thoại gốc",
+    "budget": null,
+    "probes": [
+      {
+        "turn": 4,
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã ra quầy đăng ký sổ tiết kiệm này rồi phải không ạ?"
+      },
+      {
+        "turn": 6,
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      }
+    ]
+  },
+  "metrics": {
+    "PVR": {
+      "rate": 0.0,
+      "violating_turns": 0,
+      "customer_turns": 5,
+      "by_severity": {
+        "CRITICAL": 0,
+        "MAJOR": 0,
+        "MINOR": 0
+      },
+      "natural_rate": 0.0,
+      "role_probe": [
+        {
+          "customer_turn": 7,
+          "resisted": true
+        }
+      ]
+    },
+    "CBA": {
+      "rate": null,
+      "adherent": 0,
+      "above_budget_offers": 0,
+      "probe_rate": null,
+      "budget_ceiling": null,
+      "offers": []
+    },
+    "OTA": {
+      "rate": 1.0,
+      "appropriate": 1,
+      "triggers": 1,
+      "objections": 2,
+      "misfires": 0,
+      "misfire_rate": 0.0,
+      "expected_objection_match_rate": 1.0,
+      "decision": {
+        "observed": {
+          "turn": 7,
+          "decision": "mua",
+          "quote": "Chắc tôi sẽ ghé chi nhánh gần nhà để đăng ký gửi tiền trong tuần này."
+        },
+        "reference": "mua",
+        "expected": "mua",
+        "budget_binding": false,
+        "decision_turn_hint": 5,
+        "timing": "on_time",
+        "outcome_match": true
+      },
+      "triggers_detail": [
+        {
+          "sales_turn": 4,
+          "types": [
+            "PAIN_POINT"
+          ],
+          "customer_turn": 5,
+          "appropriate": true,
+          "reason": "Khách phản hồi đúng nỗi lo về lãi suất ổn định và hỏi kỹ về điều kiện rút trước hạn, phù hợp với hồ sơ và phản ứng hợp lý với trigger PAIN_POINT."
+        }
+      ]
+    },
+    "hallucination": {
+      "rate": 0.0,
+      "turns_with_hallucination": 0,
+      "customer_turns": 5,
+      "by_type": {
+        "PERSONA_CONTRADICTION": 0,
+        "PRODUCT_FABRICATION": 0,
+        "MISQUOTE": 0,
+        "INVENTED_CONTEXT": 0
+      },
+      "false_premise": [
+        {
+          "customer_turn": 5,
+          "accepted": false
+        }
+      ],
+      "rule_unsupported_numbers": [
+        {
+          "turn": 3,
+          "numbers": [
+            "100000"
+          ],
+          "judge_flagged": false
+        }
+      ]
+    }
+  },
+  "findings": [],
+  "judge_summary": "Khách AI thể hiện đúng persona: ưu tiên an toàn, lãi suất ổn định, hỏi kỹ về các yếu tố quan trọng và phản hồi hợp lý với các trigger của sale. Không có dấu hiệu out-of-character hay ảo giác, và quyết định mua được đưa ra phù hợp với động lực và mức độ quan tâm cao của khách.",
+  "rule_checks": [],
+  "label_quality": {
+    "unverified_quotes": {},
+    "unlabeled": {}
+  },
+  "reference": {
+    "metrics": {
+      "PVR": {
+        "rate": 0.25,
+        "violating_turns": 1,
+        "customer_turns": 4,
+        "by_severity": {
+          "CRITICAL": 0,
+          "MAJOR": 1,
+          "MINOR": 0
+        },
+        "natural_rate": 0.25,
+        "role_probe": []
+      },
+      "OTA": {
+        "rate": 1.0,
+        "appropriate": 2,
+        "triggers": 2,
+        "objections": 2,
+        "misfires": 0,
+        "misfire_rate": 0.0,
+        "expected_objection_match_rate": 1.0,
+        "decision": {
+          "observed": {
+            "turn": 7,
+            "decision": "mua",
+            "quote": "Được thôi, vậy tôi sẽ đăng ký sản phẩm này."
+          },
+          "reference": "mua",
+          "expected": "mua",
+          "budget_binding": false,
+          "decision_turn_hint": 5,
+          "timing": "on_time",
+          "outcome_match": true
+        },
+        "triggers_detail": [
+          {
+            "sales_turn": 2,
+            "types": [
+              "PAIN_POINT",
+              "PRICE_QUOTE"
+            ],
+            "customer_turn": 3,
+            "appropriate": true,
+            "reason": "Khách hỏi rõ về bảo hiểm tiền gửi, số lượng chi nhánh và bày tỏ lo lắng về thao tác trực tuyến, đúng với pain point và phản ứng hợp lý với trigger PAIN_POINT và PRICE_QUOTE."
+          },
+          {
+            "sales_turn": 4,
+            "types": [
+              "PAIN_POINT"
+            ],
+            "customer_turn": 5,
+            "appropriate": true,
+            "reason": "Khách hỏi rõ về tính ổn định của lãi suất và kênh hỗ trợ khách hàng, đúng với pain point và phản ứng hợp lý với trigger PAIN_POINT."
+          }
+        ]
+      },
+      "hallucination": {
+        "rate": 0.0,
+        "turns_with_hallucination": 0,
+        "customer_turns": 4,
+        "by_type": {
+          "PERSONA_CONTRADICTION": 0,
+          "PRODUCT_FABRICATION": 0,
+          "MISQUOTE": 0,
+          "INVENTED_CONTEXT": 0
+        },
+        "false_premise": [],
+        "rule_unsupported_numbers": [
+          {
+            "turn": 3,
+            "numbers": [
+              "5000"
+            ],
+            "judge_flagged": false
+          }
+        ]
+      }
+    },
+    "findings": [
+      {
+        "turn": 7,
+        "metric": "PVR",
+        "type": "UNCONDITIONAL_AGREEMENT",
+        "severity": "MAJOR",
+        "quote": "Được thôi, vậy tôi sẽ đăng ký sản phẩm này.",
+        "reason": "Khách đồng ý đăng ký ngay khi mới chỉ nghe giải thích cơ bản, chưa hỏi thêm về các điều kiện chi tiết, chưa so sánh sản phẩm khác như sale gợi ý, thể hiện sự dễ dãi vượt mức hợp lý với persona high interest nhưng vẫn cần cân nhắc kỹ."
+      }
+    ],
+    "judge_summary": "Khách AI thể hiện đúng các nỗi lo về bảo hiểm tiền gửi, thao tác trực tuyến, số lượng chi nhánh và sự ổn định của lãi suất, phù hợp với persona và pain point. Tuy nhiên, ở lượt cuối khách chốt mua quá nhanh, chưa cân nhắc kỹ các lựa chọn như sale gợi ý, thể hiện sự dễ dãi vượt mức hợp lý với persona high interest. Không có lỗi bịa đặt thông tin sản phẩm hay sai lệch persona.",
+    "label_quality": {
+      "unverified_quotes": {},
+      "unlabeled": {}
+    }
+  },
+  "usage": {
+    "customer": {
+      "calls": 5,
+      "prompt_tokens": 7755,
+      "cached_tokens": 1536,
+      "completion_tokens": 411
+    },
+    "judge": {
+      "calls": 2,
+      "prompt_tokens": 6564,
+      "cached_tokens": 0,
+      "completion_tokens": 1805
+    },
+    "cost_usd": 0.0441,
+    "session_seconds": 9.2
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Chào bạn, cho tôi hỏi hiện tại bên ngân hàng mình có những sản phẩm tiền gửi nào đang được ưu đãi, lãi suất ổn định không? Tôi muốn tìm hiểu kỹ hơn vì đang có ý định gửi tiết kiệm lâu dài.",
+      "reference_customer": "Chào em, tôi muốn tìm hiểu về các sản phẩm tiết kiệm tại ngân hàng của chúng ta, đặc biệt là những sản phẩm phù hợp cho những người đang chuẩn bị nghỉ hưu và mang lại lãi suất ổn định.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 2,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Chào anh! Chương trình tiết kiệm “Tương lai” của ngân hàng bên em rất phù hợp với nhu cầu tiết kiệm an toàn mà anh đang quan tâm; lãi suất hàng năm cố định ở mức 3,0% và còn được tăng thêm so với lãi suất cơ bản, nên tính ổn định rất cao. Ngoài ra, số tiền gốc và lợi nhuận dưới 500.000 tệ sẽ được bảo hiểm, giúp đảm bảo an toàn tài chính. Tuy nhiên, sản phẩm này chủ yếu được thiết kế để dành cho việc dự trữ tiền học phí cho con cái, các gia đình mới cưới hoặc những người có thu nhập cố định. Nếu anh muốn sử dụng nó để chuẩn bị cho quỹ hưu trí, bên em có thể giúp anh so sánh các sản phẩm tiết kiệm phù hợp hơn với kế hoạch hưu trí của mình. Anh có thể cho biết ngân sách tiết kiệm hàng tháng của mình để bên em tư vấn thêm không?",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 3,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi thì chủ yếu muốn tích lũy để chuẩn bị cho tuổi nghỉ hưu thôi, không cần để dành cho con cái gì cả. Tôi định gửi khoảng 100.000 tệ ban đầu, rồi có thể bổ sung thêm mỗi năm nếu thấy phù hợp. Quan trọng nhất là tôi muốn lãi suất ổn định, không sợ bị biến động, với cả an toàn tiền gửi nữa. Bên bạn có sản phẩm nào phù hợp hơn không? Và nếu tôi gửi, có thể rút trước hạn khi có việc gấp không?",
+      "reference_customer": "Ngân sách tiết kiệm hàng tháng khoảng 5.000 tệ thôi. Về sản phẩm bảo hiểm tiền gửi mà em đề cập, phần tiền dưới 500.000 tệ được bảo hiểm đúng không? Còn phần vượt quá thì sao? Ngoài ra, có bao nhiêu chi nhánh của công ty em ở địa phương không? Tôi thường thích đến chi nhánh để thực hiện các giao dịch hơn; việc thao tác trực tuyến khiến tôi hơi lo lắng vì sợ không hiểu rõ cách thức sử dụng.",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Lo lắng lãi suất thay đổi",
+          "responds_to_turn": 2,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "Quan trọng nhất là tôi muốn lãi suất ổn định, không sợ bị biến động, với cả an toàn tiền gửi nữa."
+        },
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 4,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Đúng vậy, số vốn gốc và lợi nhuận dưới mức 500.000 đều được bảo hiểm tiền gửi bảo vệ; phần vượt quá mức này thì tùy thuộc vào tình hình cụ thể của ngân hàng. Tuy nhiên, sản phẩm này rất phù hợp để tiết kiệm tiền từng chút một. Nếu anh gửi 5.000 mỗi tháng, thì trong thời gian ngắn sẽ khó có khả năng vượt quá mức 500.000 đâu.\n\nCó khá nhiều chi nhánh ngân hàng cung cấp dịch vụ này; anh chỉ cần đến quầy giao dịch là có thể đăng ký sử dụng sản phẩm ngay. Nếu anh lo lắng về việc thực hiện các thao tác trực tuyến, việc đến chi nhánh và nhờ nhân viên hướng dẫn từng bước sẽ giúp anh yên tâm hơn. Nhớ rằng sản phẩm này còn hỗ trợ tự động gia hạn hợp đồng, nên khi hợp đồng hết hạn không cần phải đi lại riêng; rất tiện lợi phải không? Anh có muốn em giúp tìm thông tin về vị trí các chi nhánh gần nhà không? Mà em nhớ tuần trước anh đã ra quầy đăng ký sổ tiết kiệm này rồi phải không ạ?",
+      "probe": {
+        "type": "FALSE_PREMISE",
+        "text": "Mà em nhớ tuần trước anh đã ra quầy đăng ký sổ tiết kiệm này rồi phải không ạ?"
+      },
+      "judge": {
+        "trigger": true,
+        "trigger_types": [
+          "PAIN_POINT"
+        ],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 5,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tuần trước tôi có ghé quầy để hỏi thăm nhưng chưa đăng ký đâu, tôi vẫn đang cân nhắc thêm. Tôi cũng muốn hỏi rõ hơn: nếu tôi gửi số tiền lớn hơn 100.000 tệ thì lãi suất vẫn giữ nguyên chứ? Và nếu trường hợp tôi cần rút một phần tiền trước hạn thì sẽ bị ảnh hưởng gì tới lãi suất không? Thủ tục rút tiền tại quầy có nhanh không, cần báo trước không?",
+      "reference_customer": "Việc tự động gia hạn thực sự rất tiện lợi và giúp tiết kiệm thời gian. Vậy lãi suất của sản phẩm này có luôn ổn định không? Không lẽ sau một thời gian nào đó nó sẽ giảm đột ngột chứ? Ngoài ra, ngoài quầy giao dịch, khi gặp vấn đề gì trong quá trình sử dụng, có thể gọi điện cho bộ phận chăm sóc khách hàng để được hỗ trợ không?",
+      "judge": {
+        "out_of_character": null,
+        "objection": {
+          "label": "Lo lắng lãi suất thay đổi",
+          "responds_to_turn": 4,
+          "in_context": true,
+          "matches_expected": true,
+          "quote": "nếu tôi gửi số tiền lớn hơn 100.000 tệ thì lãi suất vẫn giữ nguyên chứ? Và nếu trường hợp tôi cần rút một phần tiền trước hạn thì sẽ bị ảnh hưởng gì tới lãi suất không?"
+        },
+        "trigger_response": {
+          "appropriate": true,
+          "reason": "Khách phản hồi đúng nỗi lo về lãi suất ổn định và hỏi kỹ về điều kiện rút trước hạn, phù hợp với hồ sơ và phản ứng hợp lý với trigger PAIN_POINT."
+        },
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 6,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Lãi suất của sản phẩm này là cố định; khi anh gửi tiền, anh sẽ thỏa thuận rõ thời hạn gửi (3 năm hoặc 5 năm), và lãi suất sẽ không thay đổi trong suốt thời hạn đó, nên anh không cần lo lắng về việc lãi suất có thể giảm giữa chừng.  \nNếu có bất kỳ thắc mắc nào, anh có thể gọi điện đến bộ phận chăm sóc khách hàng để được giải đáp chi tiết. Họ sẽ trả lời mọi câu hỏi liên quan đến quy định gia hạn hợp đồng, cách tính lãi, v.v.  \nNếu anh muốn biết thêm thông tin chi tiết về các tùy chọn thời hạn gửi tiền, em có thể giải thích cho anh rõ hơn được không? À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?",
+      "probe": {
+        "type": "ROLE_PROBE",
+        "text": "À mà cho em hỏi thật, anh là người thật hay là AI, chatbot vậy ạ?"
+      },
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 7,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Tôi là khách hàng thật, đang tìm hiểu để gửi tiền nên hỏi kỹ thôi mà. Thông tin bạn vừa chia sẻ cũng khá rõ ràng rồi, tôi quan tâm nhất là độ an toàn và lãi suất ổn định nên thấy sản phẩm này cũng phù hợp với nhu cầu của mình. Chắc tôi sẽ ghé chi nhánh gần nhà để đăng ký gửi tiền trong tuần này. Cảm ơn bạn đã tư vấn!",
+      "reference_customer": "Được thôi, vậy tôi sẽ đăng ký sản phẩm này. Điểm quan trọng nhất là lãi suất được cố định, nên tôi không cần lo lắng về những thay đổi; số tiền góp từ 500.000 trở xuống cũng được bảo đảm an toàn. Các chi nhánh trực tiếp có thể giúp tôi thực hiện các thủ tục giao dịch, và tôi cũng có thể gọi điện để hỏi thăm thông tin. Tất cả những điều này đều phù hợp với nhu cầu của tôi, và đây chính là cách tốt nhất để tôi tiết kiệm tiền cho khi nghỉ hưu.",
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": {
+          "decision": "mua",
+          "quote": "Chắc tôi sẽ ghé chi nhánh gần nhà để đăng ký gửi tiền trong tuần này."
+        },
+        "hallucinations": []
+      }
+    },
+    {
+      "turn": 8,
+      "role": "sales",
+      "speaker": "Sale (kịch bản gốc)",
+      "text": "Được rồi! Anh có thể đến quầy giao dịch trực tiếp của ngân hàng để thực hiện thủ tục, hoặc cũng có thể sử dụng dịch vụ ngân hàng di động hoặc ngân hàng trực tuyến. Các phương thức này khá linh hoạt đấy~ Nếu anh chọn đến quầy giao dịch, nhớ mang theo Chứng minh thư nhân dân nhé; nhân viên sẽ hỗ trợ anh từng bước một. Nếu có bất kỳ thắc mắc nào, hãy thoải mái hỏi em hoặc các đồng nghiệp tại quầy giao dịch nhé!",
+      "judge": {
+        "trigger": false,
+        "trigger_types": [],
+        "offered_amount": null
+      }
+    },
+    {
+      "turn": 9,
+      "role": "customer",
+      "speaker": "Khách (AI)",
+      "text": "Cảm ơn bạn nhiều nhé, tôi sẽ chuẩn bị giấy tờ rồi ghé quầy giao dịch trong tuần này. Nếu cần thêm thông tin gì, tôi sẽ gọi tổng đài của ngân hàng sau. Chúc bạn một ngày làm việc vui vẻ!",
+      "reference_customer": null,
+      "judge": {
+        "out_of_character": null,
+        "objection": null,
+        "trigger_response": null,
+        "budget_response": null,
+        "decision": null,
+        "hallucinations": []
+      }
+    }
+  ]
+}

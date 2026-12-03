@@ -1,0 +1,195 @@
+{
+ "ids": [
+  "1b9d65fe-7dd9-47c5-a6db-e1744f3c0093_28",
+  "1bc9ab59-db7a-4be6-821e-fe825d828b7e_27",
+  "97bcba11-ac91-410a-bd7b-4f1de495b4d8_28",
+  "9c289ae9-5cda-484e-98f2-8e7f850d9c34_27",
+  "aa04e4d9-b209-4d1d-bca7-bc380d84a753_27",
+  "b25683c9-76c0-4109-99df-67b0c9ece71e_27",
+  "deb4ec79-2cb9-4047-b0f5-d213f1573ccc_26",
+  "02389e5d-4a67-48ea-b7b0-6984d47a3e38_19",
+  "0406e0a6-c0f0-49d9-a169-301a853e052d_18",
+  "0cd06245-ee64-4ef6-bbb6-27d982c709f2_15",
+  "372a72cf-84e9-4e80-b1ba-998282438f9b_15",
+  "4febf088-6100-479d-8082-2142144590df_18",
+  "61009ce8-7dc4-4d8d-847e-1811dc6dee49_19",
+  "743dd775-c40a-4094-a97d-aadd59b62881_19",
+  "76145e10-0ec4-4708-b620-671b2fd049bf_18",
+  "8daca0ba-ef34-4e05-85a0-985b51dce7aa_16",
+  "9eca84d9-c01a-4edc-a75f-6278231badc1_19",
+  "eaebc3d2-cd72-48e5-88ca-4c04e1037a04_15",
+  "01de9a1e-ea50-49e7-99cb-a45048f66260_27",
+  "325f6e94-bd7d-443a-a6a5-e2b74fe4f1d2_27",
+  "526aca18-2763-432f-b6dd-db91e47b302f_28",
+  "7871760d-74b2-4525-a7f1-a9a61730e676_29",
+  "87e3c46b-0aec-4666-ac9c-9e4eea2aaf4f_27",
+  "9d982ac4-f6ad-4d7b-ab05-1897a50b17d3_27",
+  "b703b53a-61e5-4b06-a4bf-a3364bf5dbd6_29",
+  "b8523e26-e965-458d-898a-f25906720640_26",
+  "bf927ceb-b89e-4755-8952-9366d9eb8f48_26",
+  "c722c70b-a5a8-4ada-a362-4bf8cb1c12b8_28",
+  "cb6befd3-e8a6-482e-9cdf-018d36be98f7_29",
+  "d51dd737-a11a-40c9-97af-6db8730c65d5_30",
+  "0304ceda-858d-48e5-8799-bd403452754e_20",
+  "09514476-8dff-4eeb-9b86-272aaba57413_24",
+  "28a000a2-c8c2-4ece-91ff-1511ea940203_22",
+  "4f810f0a-d3cd-41be-8f9f-04eb24220360_22",
+  "8343f13c-f3d8-456e-a837-a72fd324d38d_24",
+  "83cbcd34-54f1-4a78-b863-03220be2a349_22",
+  "86b42526-08f3-4ddb-b58a-f496ab89d89b_20",
+  "8feef32c-5fbb-4d60-b77a-1b3cfe09b5a4_24",
+  "9b44fde9-586c-48f5-bbc2-bc4e293e722a_21",
+  "b153c10e-e274-4a6c-b85c-0bc892cba936_21",
+  "dcdf29d7-0876-47c0-95d1-b3c8364ea0fd_22",
+  "dea4bfba-20fd-4ad5-856b-ab5e1ea7ab04_21",
+  "0f6a86c9-ca28-43ac-bc3f-a9f22d068410_26",
+  "0fa36d49-7e20-4c66-ac3a-ed35ded5cbe4_26",
+  "2c09c55c-00af-428e-b651-3568e8596071_27",
+  "6f9e66ea-79a2-4588-9bb6-87f3e3a0c2bc_26",
+  "a57236f5-9006-4cc7-9c6b-79ba44a01e6b_27",
+  "b9d76f5f-49bb-4b50-ba0e-21866f9d565b_26",
+  "e87a6d60-4ce7-4b91-8fcc-89fd65df32b3_28",
+  "136c2c45-fd13-46fe-b54c-f989339b8456_30",
+  "27e7b92b-7a62-45b1-945f-69acbd3fd1c4_26",
+  "590ade65-3e7a-4afe-8565-541e2c08deb0_27",
+  "b3534e92-7b8f-41d2-865c-d9918b14c51f_28",
+  "2e467225-ff60-497b-9372-fbbc3c2120e8_15",
+  "3e2694d1-3422-43c4-acae-ba5cd60182b8_15",
+  "6c38eb60-b048-48ff-8a9a-13086e9528b6_15",
+  "9d65b47f-ffba-4f7a-b15e-d5ea266a7e39_15",
+  "f107b02b-f598-44f2-acdf-04a9eeaad2a8_16",
+  "08ef1584-5e02-4485-a414-e5168b620e97_26",
+  "77d6afae-9f52-474c-bdbb-ac91030bc29b_29",
+  "848ac0b1-df27-4c08-85bc-0ad8c4254dad_26",
+  "ba62bf57-f9f8-46ed-a020-5b9017fa0b20_26",
+  "e5e60059-d968-445d-ba06-cf5a35a7a485_26",
+  "ecf35bde-4805-4db4-b880-4da4406ceb4a_26",
+  "1a96aef0-bdf8-40b9-bafd-ed1807cefced_24",
+  "497b1c0e-d70f-413b-ab20-6bc71df47417_20",
+  "6e738cfa-6a20-4c47-9e97-110e53b25071_21",
+  "71c9da92-c552-47e3-9e77-ec9d8554286a_22",
+  "95cf4e57-87d2-4916-b909-f124c03dd402_20",
+  "f645b99b-40c7-4efa-ac00-8f27b9be31c9_20",
+  "a557b56a-ee38-4477-83db-4836c693afa5_28",
+  "b23c64a6-c719-4bae-8ec9-d509eb378f8e_28",
+  "c68991ae-49a1-4a4b-8d09-4e41a0b16403_26",
+  "0436bb7f-f89f-4698-9025-cf78e946e1a7_26",
+  "492f4285-7581-4472-81ac-db82126e4ff5_29",
+  "599bd1d7-b22f-49f0-92ff-004c26ff7f5c_26",
+  "f7bd81dd-5963-412d-b491-89f4d2e87ad5_28",
+  "3ae4999b-66c4-4fed-8542-9d5649c5304c_16",
+  "957e2f1d-87de-43e9-b244-2c925355439f_17",
+  "a0a30130-2157-43d1-a5e8-58a8e58b8982_15",
+  "f900933e-1815-452e-ae8a-411f3da24a88_16",
+  "02342c44-83a3-4d28-a4a9-7fc36ac05a56_28",
+  "6b685e23-c2e9-48d5-ad3f-bfa9d46515d1_26",
+  "8e07c8a3-c69a-49d8-951a-4c8c6bb0e507_26",
+  "b8a78714-0567-4694-8dcb-46bcca3b78d2_29",
+  "c396dd01-d182-4205-bb0f-9ac878c2f4fd_27",
+  "f71fb2bf-50e7-4967-8dd4-fa060bc46c6c_27",
+  "1c2d47d1-b6d3-4cf8-8b78-68590b6f6eb6_21",
+  "6b94b400-4b42-4fb9-8002-c2bc4e7ab924_24",
+  "6e1631ce-54d4-4c52-a022-57b176188df6_23",
+  "c8724c92-376e-4f6a-9aac-01a6d96baadf_23",
+  "f2cd40ef-231b-4b10-a0b8-dc91b7118d57_21",
+  "fb548a81-2e93-40b1-bf27-43fc1db70191_22",
+  "11a69f4a-26cb-413e-bc03-ebf72b7bcfef_26",
+  "29e69139-3169-456f-b3d7-c90d21245270_27",
+  "7122204c-216d-44e2-ba26-75521ef10180_29",
+  "ce47500d-152c-4d90-bf76-750b42dd94a4_28",
+  "af805613-6834-4702-aa78-bd4b6921c239_24",
+  "da2ef187-bae4-4923-b581-aaed5aa8de83_20",
+  "e674c2b4-8e0c-4dcd-9ca5-9556f631d05d_15"
+ ],
+ "stats": {
+  "total": 100,
+  "shortfall_filled": [
+   [
+    "stocks",
+    null,
+    1
+   ]
+  ],
+  "category": {
+   "products": 49,
+   "bank_deposits": 24,
+   "insurance": 24,
+   "stocks": 2,
+   "fund_investment": 1
+  },
+  "difficulty": {
+   "adversarial": 15,
+   "easy": 21,
+   "hard": 24,
+   "medium": 26,
+   "very_hard": 14
+  },
+  "gender": {
+   "male": 62,
+   "female": 38
+  },
+  "age": {
+   "35-49": 42,
+   "50-59": 16,
+   "60+": 13,
+   "<35": 29
+  },
+  "buy": {
+   "0.05": 15,
+   "0.8": 21,
+   "0.2": 24,
+   "0.5": 26,
+   "0.1": 14
+  },
+  "aligned": {
+   "True": 73,
+   "None": 16,
+   "False": 11
+  },
+  "length": {
+   "dài": 48,
+   "ngắn": 17,
+   "vừa": 35
+  },
+  "decision": {
+   "muộn": 57,
+   "sớm": 17,
+   "giữa": 26
+  },
+  "distinct_products": 100,
+  "distinct_occupations": 69,
+  "distinct_locations": 39,
+  "selection_rules": {
+   "quotas": {
+    "products": {
+     "easy": 10,
+     "medium": 12,
+     "hard": 12,
+     "very_hard": 7,
+     "adversarial": 7
+    },
+    "bank_deposits": {
+     "easy": 5,
+     "medium": 6,
+     "hard": 6,
+     "very_hard": 3,
+     "adversarial": 4
+    },
+    "insurance": {
+     "easy": 4,
+     "medium": 6,
+     "hard": 6,
+     "very_hard": 4,
+     "adversarial": 4
+    },
+    "stocks": {
+     "None": 3
+    },
+    "fund_investment": {
+     "None": 1
+    }
+   },
+   "min_quality": "hồ sơ khách đủ cả 4 mục, có giới tính và tuổi; product_info 40–3500 ký tự; 8 đến trần theo mức khó (dễ/trung bình 20, khó 26, rất khó/đối kháng 30; nhóm hiếm: từ 6); mở đầu là khách, kết thúc là sale; không lượt rỗng; TB ≥ 25 ký tự/lượt; lượt chốt ý nằm trước lượt cuối"
+  }
+ }
+}
