@@ -9,7 +9,9 @@ https://github.com/kleinlee/DH_live at commit
 are upstream files. `js/MiniLive2.js` is patched: it schedules frames with
 an elapsed-time timer, pauses rendering in hidden tabs, steers the male expression
 loops through mirrored hold poses in one continuous clip, crossfades expression
-changes over 200 ms without traversing unrelated expressions, and restores a 64×18
+changes over 200 ms without traversing unrelated expressions, steps the WASM mouth to the
+audible speech position supplied by `bridge.js` (the WASM consumes one 40 ms audio frame per
+`_updateBlendShape` call, so one call per rendered frame lagged the voice below 25 FPS), and restores a 64×18
 source rectangle at (100, 138) in the 184px model crop over the rendered logo.
 This display change was explicitly requested by the owner. Generated mouth
 pixels outside that rectangle remain intact. Recheck the bounds when upgrading

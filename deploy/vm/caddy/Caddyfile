@@ -9,7 +9,7 @@
 
 	# Route API của Next so Origin với request.url = https://localhost:3000 (next start không -H,
 	# PORT=3000), không theo domain thật. Chỉ đổi Origin khi nó đúng là domain này, nên request
-	# từ site khác vẫn bị chặn. Xem docs/DEPLOY_GCP.md mục 2.3.
+	# từ site khác vẫn bị chặn. Xem docs/operations/deploy-gcp.md mục 2.3.
 	@api_same_origin {
 		path /api/*
 		header Origin https://{$DOMAIN}
@@ -35,7 +35,7 @@
 	}
 }
 
-# Trang xem log container (Dozzle), bắt buộc đăng nhập. Biến LOGS_* ở .env, xem DEPLOY_GCP.md mục 9.1.
+# Trang xem log container (Dozzle), bắt buộc đăng nhập. Biến LOGS_* ở .env, xem docs/operations/deploy-gcp.md mục 9.1.
 {$LOGS_DOMAIN} {
 	basic_auth {
 		{$LOGS_USER} {$LOGS_PASSWORD_HASH}

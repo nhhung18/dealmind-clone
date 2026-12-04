@@ -18,5 +18,5 @@ USER node
 ARG APP_VERSION=dev
 ENV APP_VERSION=$APP_VERSION
 EXPOSE 3000
-# Không thêm -H: Caddyfile dựa vào request.url = https://localhost:3000 (docs/DEPLOY_GCP.md mục 2.3)
+# Không thêm -H: Caddyfile dựa vào request.url = https://localhost:3000 (docs/operations/deploy-gcp.md mục 2.3)
 CMD ["node_modules/.bin/next", "start"]

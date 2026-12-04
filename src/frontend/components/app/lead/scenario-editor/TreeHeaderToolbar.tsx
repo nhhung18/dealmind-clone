@@ -8,6 +8,7 @@ import {
   Save,
   CheckCircle2,
   AlertTriangle,
+  AlertCircle,
   Download,
   Upload,
   FileText,
@@ -15,9 +16,11 @@ import {
   RefreshCw,
   FolderOpen,
   SlidersHorizontal,
+  Wrench,
 } from "lucide-react";
 import type { GateReport, ScenarioTree } from "./types";
 import type { DocumentCatalog } from "../ProjectDocuments";
+import { getTreeStatusSummary } from "./utils";
 
 interface TreeHeaderToolbarProps {
   tree: ScenarioTree | null;
@@ -38,6 +41,7 @@ interface TreeHeaderToolbarProps {
   onCreateNew: () => void;
   onOpenLibrary: () => void;
   onRename: (title: string) => void;
+  onFocusIssueNode?: (nodeId: string) => void;
 }
 
 export function TreeHeaderToolbar({
@@ -59,6 +63,7 @@ export function TreeHeaderToolbar({
   onCreateNew,
   onOpenLibrary,
   onRename,
+  onFocusIssueNode,
 }: TreeHeaderToolbarProps) {
   const isApproved =
     !isDirty && (tree?.status === "approved" || Boolean(tree?.approval));
@@ -66,6 +71,8 @@ export function TreeHeaderToolbar({
   const gatePassed = gateReport?.passed ?? false;
   const blockerCount = gateReport?.counts.blocker ?? 0;
   const warningCount = gateReport?.counts.warning ?? 0;
+
+  const statusSummary = tree ? getTreeStatusSummary(tree, gateReport) : null;
 
   return (
     <header className="border-b border-line bg-paper px-5 py-3 shadow-sm sm:px-7">
@@ -148,7 +155,7 @@ export function TreeHeaderToolbar({
                 <b className="text-ink font-semibold">{tree.edges.length}</b> nhánh
               </span>
               <span className="rounded bg-canvas border border-line px-2 py-1">
-                <b className="text-ink font-semibold">{tree.claims.length}</b> claim
+                <b className="text-ink font-semibold">{tree.claims.length}</b> dữ kiện
               </span>
             </div>
           )}
@@ -172,12 +179,12 @@ export function TreeHeaderToolbar({
             )}
             <span>
               {gatePassed
-                ? "Cổng đo: Đạt"
+                ? "Chuẩn 100%"
                 : blockerCount > 0
-                ? `${blockerCount} lỗi chặn`
+                ? `${blockerCount} lỗi cần sửa`
                 : warningCount > 0
-                ? `${warningCount} cảnh báo`
-                : "Kiểm tra cổng đo"}
+                ? `${warningCount} điểm lưu ý`
+                : "Tiêu chuẩn"}
             </span>
           </button>
 
@@ -206,10 +213,10 @@ export function TreeHeaderToolbar({
             type="button"
             onClick={onOpenDocModal}
             className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-2.5 py-1.5 text-xs font-semibold text-ink2 hover:bg-mist transition-colors"
-            title="Quản lý tài liệu dự án, trích xuất Claim và sinh cây bằng AI"
+            title="Quản lý tài liệu dự án, trích xuất dữ kiện và sinh cây bằng AI"
           >
             <FileText className="h-3.5 w-3.5 text-muted" />
-            <span className="hidden sm:inline">Tài liệu &amp; Claim</span>
+            <span className="hidden sm:inline">Tài liệu &amp; Dữ kiện</span>
           </button>
 
           {/* Export / Import */}
@@ -266,6 +273,63 @@ export function TreeHeaderToolbar({
           </button>
         </div>
       </div>
+
+      {/* Prominent Overview Status Hero Banner */}
+      {statusSummary && (
+        <div className={`mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5 transition-all ${statusSummary.bannerClass}`}>
+          <div className="flex items-center gap-3 min-w-0">
+            <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${statusSummary.badgeClass}`}>
+              {statusSummary.icon === "check" ? (
+                <CheckCircle2 className="h-6 w-6 text-ok" />
+              ) : statusSummary.icon === "warn" ? (
+                <AlertTriangle className="h-6 w-6 text-warn" />
+              ) : (
+                <AlertCircle className="h-6 w-6 text-flag" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-display text-sm font-bold text-ink">
+                  Trạng thái kịch bản: <span className="underline decoration-2 underline-offset-2">{statusSummary.label}</span>
+                </span>
+                {statusSummary.fixCount > 0 ? (
+                  <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-bold ${statusSummary.badgeClass}`}>
+                    {statusSummary.status === "action_required" ? `Còn ${statusSummary.fixCount} chỗ cần sửa` : `${statusSummary.fixCount} điểm cần lưu ý`}
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center rounded-full border border-ok-edge bg-ok-soft px-2.5 py-0.5 text-xs font-bold text-ok">
+                    Sẵn sàng đưa vào phòng luyện
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 text-xs text-ink/80 leading-relaxed">
+                {statusSummary.description}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {statusSummary.status !== "ready" && statusSummary.problematicNodeIds.length > 0 && onFocusIssueNode && (
+              <button
+                type="button"
+                onClick={() => onFocusIssueNode(statusSummary.problematicNodeIds[0])}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-flag-edge bg-paper px-3 py-1.5 text-xs font-bold text-flag hover:bg-flag-soft shadow-xs transition-colors"
+              >
+                <Wrench className="h-3.5 w-3.5" />
+                <span>Sửa nhanh điểm lỗi</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onOpenGateReport}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-ink hover:bg-mist transition-colors"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-muted" />
+              <span>Chi tiết 16 tiêu chuẩn</span>
+            </button>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

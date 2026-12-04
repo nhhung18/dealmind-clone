@@ -173,3 +173,33 @@ export interface ToastMessage {
   type: "success" | "error" | "warn" | "info";
   message: string;
 }
+
+export type ScenarioRole =
+  | "mo_dau"
+  | "tu_van"
+  | "khach_hoi"
+  | "phan_bac"
+  | "cau_chot"
+  | "tu_choi";
+
+export type RoleFilter = ScenarioRole | "all";
+export type HealthFilter = "all" | "ok" | "warning" | "error";
+
+export interface TreeStatistics {
+  totalNodes: number;
+  totalEdges: number;
+  byStatus: {
+    ok: number;
+    warning: number;
+    error: number;
+  };
+  byRole: Record<ScenarioRole, number>;
+}
+
+export interface ConnectedPath {
+  ancestorNodeIds: Set<string>;
+  descendantNodeIds: Set<string>;
+  pathEdgeIds: Set<string>;
+  rootPathNodeIds: string[];
+}
+

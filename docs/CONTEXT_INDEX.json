@@ -1,119 +1,294 @@
 {
-  "version": "2026-10-09",
-  "generated": "2026-10-09T00:00:00Z",
+  "version": "2026-10-31",
+  "generated": "2026-10-31T00:00:00Z",
   "description": "Chỉ mục ngữ cảnh tra cứu tài liệu tự động cho Claude Code trong dự án DealMind",
   "documents": {
-    "docs/PRD.md": {
+    "docs/README.md": {
+      "title": "Mục lục điều hướng tài liệu tổng quan",
+      "type": "index",
+      "scope": "project",
+      "summary": "Bảng mục lục điều hướng toàn bộ kho tài liệu DealMind phân chia theo 5 domain nghiệp vụ và kỹ thuật",
+      "keywords": ["docs", "documentation", "index", "portal", "navigation", "overview"]
+    },
+    "docs/AI_RULES.md": {
+      "title": "Quy tắc làm việc cho AI (Alias)",
+      "type": "standard",
+      "scope": "governance",
+      "summary": "Điểm chuyển tiếp điều hướng tới hệ thống quy tắc modular trong .claude/rules/",
+      "keywords": ["ai-rules", "rules", "governance", "alias"]
+    },
+    ".claude/rules/git-workflow.md": {
+      "title": "Quy trình Git",
+      "type": "standard",
+      "scope": "governance",
+      "summary": "Quy định kiểm tra đồng bộ git fetch trước khi sửa file và không tự ý commit/push",
+      "keywords": ["git", "workflow", "git-fetch", "commit", "push", "governance"]
+    },
+    ".claude/rules/jira-workflow.md": {
+      "title": "Quy trình Quản lý Task & Đồng bộ Jira qua MCP",
+      "type": "standard",
+      "scope": "governance",
+      "summary": "Quy định bắt buộc gắn Jira Issue Key, quy trình 2 pha DoR (get_issue, In Progress, comment) và DoD (quality gates, nghiệm thu comment, In Review/Done) qua Jira MCP",
+      "keywords": ["jira", "mcp", "workflow", "issue", "transition", "status-sync", "dor", "dod", "governance"]
+    },
+    ".claude/rules/hard-constraints.md": {
+      "title": "Ràng buộc bất biến DealMind",
+      "type": "standard",
+      "scope": "governance",
+      "summary": "Ràng buộc bảo mật, tenant isolation trong RAG, trích dẫn chunk, phân quyền user, design tokens và anti-hallucination",
+      "keywords": ["constraints", "security", "tenant-isolation", "anti-hallucination", "design-tokens", "rbac"]
+    },
+    ".claude/rules/backend.md": {
+      "title": "Tiêu chuẩn phát triển Backend",
+      "type": "standard",
+      "scope": "backend",
+      "summary": "Tiêu chuẩn FastAPI, Pydantic v2, Ruff linting, code-first Alembic migrations, pgvector và Pytest",
+      "keywords": ["backend", "fastapi", "pydantic", "alembic", "ruff", "pytest", "postgres", "pgvector"]
+    },
+    ".claude/rules/frontend.md": {
+      "title": "Tiêu chuẩn phát triển Frontend",
+      "type": "standard",
+      "scope": "frontend",
+      "summary": "Tiêu chuẩn Next.js 15 App Router, React 19, TypeScript strict typecheck, Server/Client components và design tokens",
+      "keywords": ["frontend", "nextjs", "react", "typescript", "tailwind", "typecheck", "tokens"]
+    },
+    ".claude/skills/spec-writer/SKILL.md": {
+      "title": "Kỹ năng Viết Đặc tả Kỹ thuật (Spec Writer)",
+      "type": "standard",
+      "scope": "governance",
+      "summary": "Hướng dẫn viết đặc tả API FastAPI, Pydantic v2 schemas, SQLAlchemy 2.0 models, Alembic migrations, đồng bộ db-tables.md và NFRs",
+      "keywords": ["spec-writer", "spec", "fastapi", "pydantic", "alembic", "db-tables", "nfr", "discovery"]
+    },
+    ".claude/skills/quality-gates/SKILL.md": {
+      "title": "Cổng Kiểm soát Chất lượng (Quality Gates)",
+      "type": "standard",
+      "scope": "governance",
+      "summary": "Kiểm tra và thực thi tiêu chuẩn Definition of Ready (DoR) và Definition of Done (DoD) qua chuỗi kiểm thử 7 bước bắt buộc",
+      "keywords": ["quality-gates", "dor", "dod", "gatekeeper", "ruff", "pytest", "typecheck", "validation"]
+    },
+    ".claude/skills/bug-reporter/SKILL.md": {
+      "title": "Kỹ năng Khởi tạo Báo cáo Lỗi (Bug Reporter)",
+      "type": "standard",
+      "scope": "governance",
+      "summary": "Tạo báo cáo sự cố chuẩn hóa với đầy đủ ngữ cảnh multi-tenant, session chat/voice, token usage, latency và Langfuse traces",
+      "keywords": ["bug-reporter", "bug", "issue", "triage", "report", "observability", "langfuse", "multi-tenant"]
+    },
+    ".claude/skills/design-system-reviewer/SKILL.md": {
+      "title": "Kỹ năng Thẩm định Design System (Design System Reviewer)",
+      "type": "standard",
+      "scope": "frontend",
+      "summary": "Rà soát việc tuân thủ hệ thống Design Tokens SaasAble Enterprise trong globals.css, cấm hardcode hex và bảo vệ token F-08",
+      "keywords": ["design-system-reviewer", "design-tokens", "tailwind", "colors", "globals.css", "review"]
+    },
+    ".claude/agents/design-system-reviewer.md": {
+      "title": "Agent Thẩm định Design System Frontend",
+      "type": "standard",
+      "scope": "frontend",
+      "summary": "Agent chuyên trách quét mã nguồn JSX/TSX để phát hiện vi phạm màu sắc, padding, và bảo vệ carve-out F-08",
+      "keywords": ["design-system-agent", "agent", "design-tokens", "frontend-review"]
+    },
+    "docs/product/prd.md": {
       "title": "Tài liệu Yêu cầu Sản phẩm (PRD)",
       "type": "spec",
       "scope": "product",
-      "summary": "Yêu cầu nghiệp vụ, đối tượng người dùng (Trainee, Lead, Admin), bài toán luyện sale BĐS và phạm vi sản phẩm DealMind",
+      "summary": "Yêu cầu nghiệp vụ, đối tượng người dùng (Trainee, Lead, Admin), bài toán luyện sale BĐS và 20 tính năng (F-01 đến F-20)",
       "keywords": ["prd", "product", "requirements", "trainee", "lead", "admin", "sales", "real-estate", "scope"]
     },
-    "docs/STATUS.md": {
-      "title": "Trạng thái triển khai hệ thống",
-      "type": "status",
-      "scope": "project",
-      "summary": "Nguồn sự thật về trạng thái thực tế: tính năng đã chạy thật, tính năng demo mô phỏng, phần chưa triển khai và lịch sử thay đổi",
-      "keywords": ["status", "implementation", "progress", "working", "demo", "unreleased", "recent-changes"]
+    "docs/product/brief.md": {
+      "title": "Tóm tắt đề tài & Giải pháp DealMind",
+      "type": "spec",
+      "scope": "product",
+      "summary": "Tóm tắt bài toán luyện kỹ năng bán hàng BĐS, giải pháp huấn luyện hội thoại AI, kiến trúc tổng quát và giá trị cốt lõi",
+      "keywords": ["brief", "solution", "overview", "value-proposition", "problem-statement"]
     },
-    "docs/ARCHITECTURE.md": {
-      "title": "Kiến trúc tổng thể hệ thống DealMind",
-      "type": "architecture",
-      "scope": "platform",
-      "summary": "Kiến trúc backend FastAPI, frontend Next.js 15, RAG pipeline, LangGraph agent, MinIO và PostgreSQL/pgvector",
-      "keywords": ["architecture", "backend", "fastapi", "langgraph", "rag", "pgvector", "minio", "system-design"]
+    "docs/product/topic.md": {
+      "title": "Mô tả đề tài BDSO2O-08",
+      "type": "spec",
+      "scope": "product",
+      "summary": "Đặc tả đề tài BDSO2O-08: AI Agent huấn luyện kỹ năng tư vấn bán hàng đa doanh nghiệp",
+      "keywords": ["topic", "bdso2o-08", "spec", "academic"]
     },
-    "docs/architecture_diagram.md": {
-      "title": "Sơ đồ kiến trúc & luồng dữ liệu",
-      "type": "architecture",
-      "scope": "platform",
-      "summary": "Các sơ đồ biểu diễn service boundaries, tương tác giữa client, Next.js, FastAPI, AI models và database",
-      "keywords": ["architecture", "diagram", "data-flow", "boundary", "interaction"]
+    "docs/product/submission.md": {
+      "title": "Danh mục Deliverable bàn giao & Demo",
+      "type": "spec",
+      "scope": "product",
+      "summary": "Checklist 10 deliverable bàn giao cho BTC, tài khoản demo, live URL, link slide, video demo và hướng dẫn xem sản phẩm",
+      "keywords": ["submission", "deliverables", "demo", "accounts", "presentation", "video"]
     },
-    "docs/DB_SCHEMA.md": {
-      "title": "Quy trình & Thiết kế Schema Cơ sở dữ liệu",
-      "type": "architecture",
-      "scope": "database",
-      "summary": "Quy trình sửa database code-first, quản lý migration bằng Alembic, quan hệ giữa các entity",
-      "keywords": ["database", "schema", "alembic", "migration", "relationships", "sqlalchemy"]
-    },
-    "docs/DB_TABLES.md": {
-      "title": "Chi tiết từng bảng và cột trong Database",
-      "type": "reference",
-      "scope": "database",
-      "summary": "Mô tả chi tiết từng cột, kiểu dữ liệu, pgvector embedding, ràng buộc khóa ngoại và index",
-      "keywords": ["tables", "columns", "pgvector", "foreign-keys", "indexes", "models"]
-    },
-    "docs/AGENT_ScenarioBuilder.md": {
-      "title": "Đặc tả Agent Dựng kịch bản (Scenario Builder)",
-      "type": "architecture",
-      "scope": "ai",
-      "summary": "Thiết kế agent tự động sinh kịch bản hội thoại bán hàng BĐS, phân tích tài liệu dự án để tạo các nhánh phản đối",
-      "keywords": ["scenario-builder", "agent", "prompt", "generation", "objection", "conversation-tree"]
-    },
-    "docs/ARCH_ScenarioTree.md": {
-      "title": "Kiến trúc Cây kịch bản (Scenario Tree)",
-      "type": "architecture",
-      "scope": "ai",
-      "summary": "Cấu trúc dữ liệu cây hội thoại, node kịch bản, chuyển trạng thái persona và điều kiện kích hoạt phản đối",
-      "keywords": ["scenario-tree", "tree", "node", "persona", "state-machine", "transition"]
-    },
-    "docs/ai_evaluation_metrics.md": {
-      "title": "Khung đánh giá kỹ năng Sale & Metrics AI",
-      "type": "standard",
-      "scope": "ai",
-      "summary": "Bộ tiêu chí chấm điểm kỹ năng tư vấn BĐS, thang đo năng lực, công thức tính điểm và căn cứ bằng chứng",
-      "keywords": ["evaluation", "metrics", "scoring", "rubric", "assessment", "sales-skills"]
-    },
-    "docs/EVAL_EMBEDDING_QWEN.md": {
-      "title": "Đánh giá mô hình Embedding & Retrieval",
-      "type": "reference",
-      "scope": "ai",
-      "summary": "Thực nghiệm benchmark embedding giữa OpenAI và Qwen, độ chính xác truy xuất chunk và tối ưu tham số RAG",
-      "keywords": ["embedding", "retrieval", "benchmark", "qwen", "openai", "chunking", "rag-eval"]
-    },
-    "docs/EVAL_INDEX.md": {
-      "title": "Mục lục báo cáo đánh giá & thống kê",
-      "type": "reference",
-      "scope": "project",
-      "summary": "Danh sách link tới mọi báo cáo đo đạc, benchmark, smoke test và chứng từ trong docs/ và eval/results/, kèm con số chính và lưu ý khi dùng",
-      "keywords": ["eval", "benchmark", "results", "cost", "latency", "smoke", "report", "measurements"]
-    },
-    "docs/VISION_MEDIAPIPE.md": {
-      "title": "Tích hợp phân tích biểu cảm khuôn mặt (MediaPipe Face Landmarker)",
-      "type": "architecture",
-      "scope": "ai",
-      "summary": "MediaPipe JS/WASM chạy trong Web Worker trình duyệt, không upload video hoặc cần Kaggle; backend kiểm chỉ số và lưu báo cáo, không chấm điểm",
-      "keywords": ["vision", "mediapipe", "facial", "emotion", "camera", "webcam", "confidence"]
-    },
-    "docs/UI_FLOW.md": {
+    "docs/product/ui-flow.md": {
       "title": "Luồng giao diện người dùng (UI Flow)",
       "type": "guide",
       "scope": "frontend",
       "summary": "Luồng trải nghiệm người dùng từ phòng luyện tập (Text/Voice), bảng điều khiển học viên, trưởng nhóm và quản trị",
       "keywords": ["ui-flow", "trainee-room", "voice-room", "lead-dashboard", "admin-console", "screens"]
     },
-    "docs/INTEGRATION_MAP.md": {
+    "docs/architecture/overview.md": {
+      "title": "Kiến trúc tổng thể hệ thống DealMind",
+      "type": "architecture",
+      "scope": "platform",
+      "summary": "Kiến trúc backend FastAPI, frontend Next.js 15, RAG pipeline, LangGraph agent, MinIO và PostgreSQL/pgvector",
+      "keywords": ["architecture", "backend", "fastapi", "langgraph", "rag", "pgvector", "minio", "system-design"]
+    },
+    "docs/architecture/diagrams.md": {
+      "title": "Sơ đồ kiến trúc & luồng dữ liệu Mermaid",
+      "type": "architecture",
+      "scope": "platform",
+      "summary": "12 sơ đồ kiến trúc Mermaid biểu diễn service boundaries, tương tác giữa client, Next.js, FastAPI, AI models và database",
+      "keywords": ["architecture", "diagram", "mermaid", "data-flow", "boundary", "interaction"]
+    },
+    "docs/architecture/db-schema.md": {
+      "title": "Quy trình & Thiết kế Schema Cơ sở dữ liệu",
+      "type": "architecture",
+      "scope": "database",
+      "summary": "Quy trình sửa database code-first, quản lý migration bằng Alembic, quan hệ giữa các entity",
+      "keywords": ["database", "schema", "alembic", "migration", "relationships", "sqlalchemy"]
+    },
+    "docs/architecture/db-tables.md": {
+      "title": "Chi tiết từng bảng và cột trong Database (Data Dictionary)",
+      "type": "reference",
+      "scope": "database",
+      "summary": "Mô tả chi tiết 51 bảng, từng cột, kiểu dữ liệu, pgvector embedding, ràng buộc khóa ngoại và index",
+      "keywords": ["tables", "columns", "pgvector", "foreign-keys", "indexes", "models", "dictionary"]
+    },
+    "docs/architecture/api-integration.md": {
       "title": "Bản đồ tích hợp API (Frontend - Backend)",
       "type": "reference",
       "scope": "integration",
       "summary": "Danh sách các endpoint API giữa Next.js và FastAPI, contract payload, cơ chế xác thực và trạng thái kết nối",
       "keywords": ["api", "endpoints", "integration", "contract", "payload", "routes"]
     },
-    "docs/DEPLOY_GCP.md": {
+    "docs/architecture/scenario-builder.md": {
+      "title": "Đặc tả Agent Dựng kịch bản (Scenario Builder)",
+      "type": "architecture",
+      "scope": "ai",
+      "summary": "Thiết kế agent tự động sinh kịch bản hội thoại bán hàng BĐS, phân tích tài liệu dự án để tạo các nhánh phản đối",
+      "keywords": ["scenario-builder", "agent", "prompt", "generation", "objection", "conversation-tree"]
+    },
+    "docs/architecture/scenario-tree.md": {
+      "title": "Kiến trúc Cây kịch bản (Scenario Tree)",
+      "type": "architecture",
+      "scope": "ai",
+      "summary": "Cấu trúc dữ liệu cây hội thoại, node kịch bản, chuyển trạng thái persona và điều kiện kích hoạt phản đối",
+      "keywords": ["scenario-tree", "tree", "node", "persona", "state-machine", "transition"]
+    },
+    "docs/architecture/vision-mediapipe.md": {
+      "title": "Tích hợp phân tích biểu cảm khuôn mặt (MediaPipe Face Landmarker)",
+      "type": "architecture",
+      "scope": "ai",
+      "summary": "MediaPipe JS/WASM chạy trong Web Worker trình duyệt, không upload video; backend kiểm chỉ số và lưu báo cáo",
+      "keywords": ["vision", "mediapipe", "facial", "emotion", "camera", "webcam", "confidence"]
+    },
+    "docs/operations/deploy-gcp.md": {
       "title": "Hướng dẫn triển khai trên GCP & Docker",
       "type": "guide",
       "scope": "ops",
-      "summary": "Các bước đóng gói container, cấu hình hạ tầng Google Cloud Platform, biến môi trường và chạy production",
-      "keywords": ["deploy", "gcp", "docker", "cloud", "production", "container"]
+      "summary": "Các bước đóng gói container, cấu hình hạ tầng Google Cloud Platform, biến môi trường, Caddy reverse proxy và chạy production",
+      "keywords": ["deploy", "gcp", "docker", "cloud", "production", "container", "caddy"]
     },
-    "docs/AI_RULES.md": {
-      "title": "Quy tắc làm việc bắt buộc cho AI",
+    "docs/operations/deploy-manual.md": {
+      "title": "Quy trình triển khai thủ công (Manual Deploy)",
+      "type": "guide",
+      "scope": "ops",
+      "summary": "Hướng dẫn chạy script deploy-git.sh trên VM, sao lưu dữ liệu tự động, rollback phiên bản và xử lý sự cố",
+      "keywords": ["deploy-manual", "backup", "rollback", "deploy-git", "vm", "ops"]
+    },
+    "docs/operations/platform-admin.md": {
+      "title": "Vận hành Quản trị nền tảng (Platform Admin Operations)",
+      "type": "guide",
+      "scope": "ops",
+      "summary": "Hướng dẫn quản lý tenant công ty, hạn mức sử dụng (quotas), audit log, AI tracing và lịch bảo trì",
+      "keywords": ["platform-admin", "tenant-management", "quotas", "audit", "maintenance", "admin-console"]
+    },
+    "docs/operations/billing.md": {
+      "title": "Mô hình Gói dịch vụ & Thanh toán (Billing)",
+      "type": "guide",
+      "scope": "ops",
+      "summary": "Đặc tả các gói thuê bao (Free, Standard, Enterprise, Scale), bảng giá API models, Stripe webhook và FinOps",
+      "keywords": ["billing", "pricing", "subscriptions", "stripe", "finops", "plans", "quota"]
+    },
+    "docs/operations/release-readiness.md": {
+      "title": "Tiêu chí Sẵn sàng Phát hành (Release Readiness)",
+      "type": "reference",
+      "scope": "ops",
+      "summary": "Checklist kiểm tra tính toàn vẹn hệ thống trước khi release: database migrations, backup rehearsal, smoke tests",
+      "keywords": ["release", "readiness", "checklist", "acceptance", "rehearsal"]
+    },
+    "docs/eval/index.md": {
+      "title": "Mục lục báo cáo đánh giá & thống kê",
+      "type": "reference",
+      "scope": "project",
+      "summary": "Danh sách link tới mọi báo cáo đo đạc, benchmark, smoke test và chứng từ trong docs/ và eval/results/",
+      "keywords": ["eval", "benchmark", "results", "cost", "latency", "smoke", "report", "measurements"]
+    },
+    "docs/eval/project-metrics.md": {
+      "title": "Sổ số liệu tổng hợp dự án DealMind",
+      "type": "reference",
+      "scope": "project",
+      "summary": "Báo cáo chi tiết các số đo định lượng: dòng code, số test pass, API endpoints, schema tables, độ trễ và chi phí",
+      "keywords": ["metrics", "project-metrics", "statistics", "sloc", "coverage", "benchmark"]
+    },
+    "docs/eval/ai-cost-pricing.md": {
+      "title": "Báo cáo Chi phí AI & Định giá gói dịch vụ",
+      "type": "reference",
+      "scope": "ai",
+      "summary": "Đo lường chi phí LLM (OpenAI, Gemini, Qwen), STT (ElevenLabs) và TTS; bài toán định giá 4 gói dịch vụ SaaS",
+      "keywords": ["ai-cost", "pricing", "cost-report", "token-cost", "tts-cost", "stt-cost", "finops"]
+    },
+    "docs/eval/qwen-embedding.md": {
+      "title": "Đánh giá mô hình Embedding & Retrieval Qwen vs OpenAI",
+      "type": "reference",
+      "scope": "ai",
+      "summary": "Thực nghiệm benchmark embedding giữa OpenAI text-embedding-3-small và Qwen, Recall@k và độ chính xác RAG",
+      "keywords": ["embedding", "retrieval", "benchmark", "qwen", "openai", "chunking", "rag-eval"]
+    },
+    "docs/eval/persona-simulation.md": {
+      "title": "Khung đánh giá kỹ năng Sale & Metrics AI Persona",
       "type": "standard",
-      "scope": "governance",
-      "summary": "Quy định kiểm tra đồng bộ Git trước khi sửa file và bắt buộc cập nhật STATUS.md sau khi hoàn thành task",
-      "keywords": ["ai-rules", "git-check", "status-update", "workflow", "compliance"]
+      "scope": "ai",
+      "summary": "Bộ tiêu chí chấm điểm kỹ năng tư vấn BĐS, thang đo năng lực, công thức tính điểm và căn cứ bằng chứng",
+      "keywords": ["evaluation", "metrics", "scoring", "rubric", "assessment", "sales-skills", "persona-metrics"]
+    },
+    "docs/eval/rubric-customization.md": {
+      "title": "Hướng dẫn Tùy biến Rubric Chấm điểm",
+      "type": "guide",
+      "scope": "ai",
+      "summary": "Hướng dẫn Trưởng nhóm tạo, chỉnh sửa, nhập từ Excel và cấu hình trọng số cho rubric đánh giá sale",
+      "keywords": ["rubric", "rubric-customization", "scoring-guide", "excel-import", "lead-scoring"]
+    },
+    "docs/eval/rubric-report.md": {
+      "title": "Báo cáo Chức năng Chấm điểm theo Rubric",
+      "type": "reference",
+      "scope": "ai",
+      "summary": "Chứng từ nghiệm thu tính năng tùy biến rubric, kết quả chấm thử trên các phiên hội thoại và xử lý lỗi",
+      "keywords": ["rubric-report", "rubric-test", "evaluation-report", "scoring-verification"]
+    },
+    "docs/eval/avatar-lipsync.md": {
+      "title": "Khớp khẩu hình avatar khách AI (DH_live) trước/sau",
+      "type": "reference",
+      "scope": "frontend",
+      "summary": "WASM DH_live bước miệng 40 ms mỗi lần gọi; khóa miệng theo đồng hồ âm thanh, đo bằng WASM thật + video so sánh, dự phòng khi gỡ iframe, tải sẵn avatar",
+      "keywords": ["avatar", "dh-live", "lipsync", "deepfake", "video-call", "wasm", "customer-face"]
+    },
+    "docs/eval/expression-scoring.md": {
+      "title": "Nghiên cứu chấm thể hiện qua camera của Sale",
+      "type": "reference",
+      "scope": "ai",
+      "summary": "So sánh blendshape + luật với model nhận diện cảm xúc, tiêu chí và trọng số đề xuất, rủi ro pháp lý/thiên lệch, prototype trên phiên mô phỏng",
+      "keywords": ["expression-scoring", "facial", "emotion", "eye-contact", "mediapipe", "rubric", "camera"]
+    },
+    "docs/history/worklog.md": {
+      "title": "Lịch sử commit & Nhật ký công việc",
+      "type": "history",
+      "scope": "project",
+      "summary": "Lịch sử commit trích xuất từ Git và tổng hợp tiến độ công việc theo các mốc phát triển dự án",
+      "keywords": ["worklog", "commit-history", "git-log", "timeline"]
+    },
+    "docs/history/journal.md": {
+      "title": "Development Journal (Nhật ký phát triển)",
+      "type": "history",
+      "scope": "project",
+      "summary": "Nhật ký hồi cứu quá trình phát triển sản phẩm của nhóm P-048 qua các tuần",
+      "keywords": ["journal", "development-journal", "history", "retrospective"]
     },
     "src/frontend/README.md": {
       "title": "Kiến trúc Frontend Next.js 15",
@@ -140,10 +315,10 @@
         "tenant-isolation"
       ],
       "documents": [
-        "docs/ARCHITECTURE.md",
-        "docs/EVAL_EMBEDDING_QWEN.md",
-        "docs/DB_SCHEMA.md",
-        "docs/DB_TABLES.md"
+        "docs/architecture/overview.md",
+        "docs/eval/qwen-embedding.md",
+        "docs/architecture/db-schema.md",
+        "docs/architecture/db-tables.md"
       ]
     },
     "scenario-persona": {
@@ -161,9 +336,9 @@
         "state-machine"
       ],
       "documents": [
-        "docs/AGENT_ScenarioBuilder.md",
-        "docs/ARCH_ScenarioTree.md",
-        "docs/ARCHITECTURE.md"
+        "docs/architecture/scenario-builder.md",
+        "docs/architecture/scenario-tree.md",
+        "docs/architecture/overview.md"
       ]
     },
     "database-migrations": {
@@ -181,8 +356,9 @@
         "column"
       ],
       "documents": [
-        "docs/DB_SCHEMA.md",
-        "docs/DB_TABLES.md"
+        "docs/architecture/db-schema.md",
+        "docs/architecture/db-tables.md",
+        ".claude/rules/backend.md"
       ]
     },
     "frontend-nextjs": {
@@ -201,8 +377,9 @@
       ],
       "documents": [
         "src/frontend/README.md",
-        "docs/UI_FLOW.md",
-        "docs/INTEGRATION_MAP.md"
+        "docs/product/ui-flow.md",
+        "docs/architecture/api-integration.md",
+        ".claude/rules/frontend.md"
       ]
     },
     "evaluation-scoring": {
@@ -218,11 +395,14 @@
         "báo-cáo"
       ],
       "documents": [
-        "docs/ai_evaluation_metrics.md",
-        "docs/PRD.md"
+        "docs/eval/persona-simulation.md",
+        "docs/eval/rubric-customization.md",
+        "docs/eval/rubric-report.md",
+        "docs/eval/expression-scoring.md",
+        "docs/product/prd.md"
       ]
     },
-    "vision-pyfeat": {
+    "vision-mediapipe": {
       "description": "Ngữ cảnh tích hợp phân tích biểu cảm khuôn mặt qua camera dùng MediaPipe Face Landmarker",
       "trigger_keywords": [
         "vision",
@@ -234,7 +414,8 @@
         "face"
       ],
       "documents": [
-        "docs/VISION_MEDIAPIPE.md"
+        "docs/architecture/vision-mediapipe.md",
+        "docs/eval/expression-scoring.md"
       ]
     },
     "deployment-infra": {
@@ -249,11 +430,31 @@
         "dev.sh",
         "minio",
         "environment",
-        "env"
+        "env",
+        "caddy"
       ],
       "documents": [
-        "docs/DEPLOY_GCP.md",
-        "docs/ARCHITECTURE.md"
+        "docs/operations/deploy-gcp.md",
+        "docs/operations/deploy-manual.md",
+        "docs/architecture/overview.md"
+      ]
+    },
+    "operations-billing": {
+      "description": "Ngữ cảnh cho quản trị nền tảng, gói dịch vụ, hạn mức và thanh toán",
+      "trigger_keywords": [
+        "platform-admin",
+        "billing",
+        "subscription",
+        "pricing",
+        "quota",
+        "tenant-admin",
+        "stripe",
+        "finops"
+      ],
+      "documents": [
+        "docs/operations/platform-admin.md",
+        "docs/operations/billing.md",
+        "docs/eval/ai-cost-pricing.md"
       ]
     },
     "core-business": {
@@ -272,30 +473,64 @@
         "trainee"
       ],
       "documents": [
-        "docs/PRD.md",
-        "docs/STATUS.md",
-        "docs/AI_RULES.md"
+        "docs/product/prd.md",
+        "docs/product/brief.md",
+        ".claude/rules/hard-constraints.md"
+      ]
+    },
+    "skills-agents": {
+      "description": "Ngữ cảnh bộ công cụ Claude Code Skills và Subagents cho quy trình DoR, DoD, đặc tả kỹ thuật và báo cáo lỗi",
+      "trigger_keywords": [
+        "skill",
+        "agent",
+        "spec-writer",
+        "quality-gates",
+        "bug-reporter",
+        "design-system-reviewer",
+        "dor",
+        "dod",
+        "gatekeeper",
+        "code-reviewer"
+      ],
+      "documents": [
+        ".claude/skills/spec-writer/SKILL.md",
+        ".claude/skills/quality-gates/SKILL.md",
+        ".claude/skills/bug-reporter/SKILL.md",
+        ".claude/skills/design-system-reviewer/SKILL.md",
+        ".claude/agents/code-reviewer.md",
+        ".claude/agents/design-system-reviewer.md"
       ]
     }
   },
   "keyword_index": {
-    "rag": ["docs/ARCHITECTURE.md", "docs/EVAL_EMBEDDING_QWEN.md", "docs/DB_SCHEMA.md"],
-    "fact-check": ["docs/ARCHITECTURE.md", "docs/DB_SCHEMA.md", "docs/STATUS.md"],
-    "embedding": ["docs/EVAL_EMBEDDING_QWEN.md", "docs/DB_TABLES.md"],
-    "scenario": ["docs/AGENT_ScenarioBuilder.md", "docs/ARCH_ScenarioTree.md"],
-    "persona": ["docs/ARCH_ScenarioTree.md", "docs/AGENT_ScenarioBuilder.md"],
-    "database": ["docs/DB_SCHEMA.md", "docs/DB_TABLES.md"],
-    "migration": ["docs/DB_SCHEMA.md"],
-    "frontend": ["src/frontend/README.md", "docs/UI_FLOW.md", "docs/INTEGRATION_MAP.md"],
-    "nextjs": ["src/frontend/README.md", "docs/UI_FLOW.md"],
-    "fastapi": ["docs/ARCHITECTURE.md", "docs/INTEGRATION_MAP.md"],
-    "evaluation": ["docs/ai_evaluation_metrics.md", "docs/PRD.md"],
-    "mediapipe": ["docs/VISION_MEDIAPIPE.md"],
-    "vision": ["docs/VISION_MEDIAPIPE.md"],
-    "deploy": ["docs/DEPLOY_GCP.md"],
-    "docker": ["docs/DEPLOY_GCP.md", "docs/ARCHITECTURE.md"],
-    "rules": ["docs/AI_RULES.md"],
-    "benchmark": ["docs/EVAL_INDEX.md"],
-    "eval-results": ["docs/EVAL_INDEX.md"]
+    "rag": ["docs/architecture/overview.md", "docs/eval/qwen-embedding.md", "docs/architecture/db-schema.md"],
+    "fact-check": ["docs/architecture/overview.md", "docs/architecture/db-schema.md"],
+    "embedding": ["docs/eval/qwen-embedding.md", "docs/architecture/db-tables.md"],
+    "scenario": ["docs/architecture/scenario-builder.md", "docs/architecture/scenario-tree.md"],
+    "persona": ["docs/architecture/scenario-tree.md", "docs/architecture/scenario-builder.md", "docs/eval/persona-simulation.md"],
+    "database": ["docs/architecture/db-schema.md", "docs/architecture/db-tables.md"],
+    "migration": ["docs/architecture/db-schema.md", ".claude/rules/backend.md"],
+    "frontend": ["src/frontend/README.md", "docs/product/ui-flow.md", "docs/architecture/api-integration.md", ".claude/rules/frontend.md"],
+    "nextjs": ["src/frontend/README.md", "docs/product/ui-flow.md", ".claude/rules/frontend.md"],
+    "fastapi": ["docs/architecture/overview.md", "docs/architecture/api-integration.md", ".claude/rules/backend.md"],
+    "evaluation": ["docs/eval/persona-simulation.md", "docs/product/prd.md", "docs/eval/index.md"],
+    "rubric": ["docs/eval/rubric-customization.md", "docs/eval/rubric-report.md", "docs/eval/persona-simulation.md"],
+    "mediapipe": ["docs/architecture/vision-mediapipe.md", "docs/eval/expression-scoring.md"],
+    "vision": ["docs/architecture/vision-mediapipe.md", "docs/eval/expression-scoring.md"],
+    "avatar": ["docs/eval/avatar-lipsync.md", "src/frontend/README.md"],
+    "dh-live": ["docs/eval/avatar-lipsync.md", "src/frontend/README.md"],
+    "expression-scoring": ["docs/eval/expression-scoring.md", "docs/architecture/vision-mediapipe.md"],
+    "deploy": ["docs/operations/deploy-gcp.md", "docs/operations/deploy-manual.md"],
+    "docker": ["docs/operations/deploy-gcp.md", "docs/architecture/overview.md"],
+    "billing": ["docs/operations/billing.md", "docs/eval/ai-cost-pricing.md"],
+    "platform-admin": ["docs/operations/platform-admin.md"],
+    "rules": [".claude/rules/git-workflow.md", ".claude/rules/jira-workflow.md", ".claude/rules/hard-constraints.md", ".claude/rules/backend.md", ".claude/rules/frontend.md"],
+    "jira": [".claude/rules/jira-workflow.md"],
+    "benchmark": ["docs/eval/index.md", "docs/eval/project-metrics.md", "docs/eval/ai-cost-pricing.md"],
+    "history": ["docs/history/worklog.md", "docs/history/journal.md"],
+    "spec-writer": [".claude/skills/spec-writer/SKILL.md"],
+    "quality-gates": [".claude/skills/quality-gates/SKILL.md"],
+    "bug-reporter": [".claude/skills/bug-reporter/SKILL.md"],
+    "design-system": [".claude/skills/design-system-reviewer/SKILL.md", ".claude/agents/design-system-reviewer.md", ".claude/rules/frontend.md"]
   }
 }

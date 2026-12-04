@@ -892,7 +892,9 @@ export default function CallRoom({
     setCallCheckType("video");
     setCallCheckPhase("checking");
     if (mic.state !== "ok") void mic.start();
-  }, [audioConsent, imageConsent, working, callCheckPhase, mic]);
+    // Tải sẵn khuôn mặt khách trong lúc kiểm tra thiết bị; không chờ, mạng chậm vẫn mở phòng gọi như cũ.
+    avatar.prefetch(isFemale);
+  }, [audioConsent, imageConsent, working, callCheckPhase, mic, avatar, isFemale]);
 
   const beginAudio = useCallback(() => {
     if (!audioConsent || working || callCheckPhase) return;

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>So sánh khẩu hình DH_live</title>
+<style>
+  body { margin: 0; background: #111; color: #eee; font: 14px system-ui; }
+  #stage { display: flex; gap: 8px; padding: 8px; }
+  iframe { width: 720px; height: 404px; border: 0; background: #000; }
+  #panel { padding: 8px; }
+</style>
+</head>
+<body>
+<!--
+  Hai renderer DH_live thật chạy cạnh nhau, nhận cùng một WAV như phòng gọi gửi: before/ là bản cũ, after/ là bản mới
+  (record_compare.py dựng hai thư mục). Trang này làm "phòng gọi": chờ ready, gửi speak, đếm khung vẽ và ghi lại
+  canvas ghép + tiếng bằng MediaRecorder. load_ms > 0 chiếm CPU mỗi 40 ms để giả lập máy yếu (cùng một luồng chính).
+-->
+<div id="stage">
+  <iframe id="before"></iframe>
+  <iframe id="after"></iframe>
+</div>
+<div id="panel"><button id="go">Ghi so sánh</button> <span id="status"></span></div>
+<script>
+const params = new URLSearchParams(location.search);
+const clips = (params.get("clips") || "").split(",").filter(Boolean);
+const loadMs = Number(params.get("load_ms") || 0);
+const sides = ["before", "after"];
+const frames = {}, channels = {};
+const status = text => { document.getElementById("status").textContent = text; };
+
+function wait(type, side) {
+  return new Promise(resolve => {
+    const listener = event => {
+      if (event.data?.channel !== channels[side] || event.data.type !== type) return;
+      window.removeEventListener("message", listener);
+      resolve(performance.now());
+    };
+    window.addEventListener("message", listener);
+  });
+}
+
+async function open(side) {
+  channels[side] = `${side}-${Date.now()}`;
+  const frame = document.getElementById(side);
+  const ready = wait("ready", side);
+  frame.src = `${side}/index.html?gender=male&expression=neutral&channel=${channels[side]}`;
+  await ready;
+  // Đếm khung đã vẽ: processDataSet chạy đúng một lần mỗi khung (bản cũ gọi _updateBlendShape tại đó).
+  const win = frame.contentWindow, original = win.processDataSet;
+  frames[side] = 0;
+  win.processDataSet = (...args) => { frames[side]++; return original(...args); };
+}
+
+// Số khung âm 40 ms đã hiện trên miệng: bản cũ = số khung vẽ kể từ khi nói, bản mới = speechFrames của renderer.
+function mouthFrames(side, since) {
+  return side === "after" ? document.getElementById(side).contentWindow.eval("speechFrames") : frames[side] - since;
+}
+
+async function record() {
+  await Promise.all(sides.map(open));
+  if (loadMs > 0) setInterval(() => { const end = performance.now() + loadMs; while (performance.now() < end); }, 40);
+  const audio = new AudioContext();
+  await audio.resume();
+  const out = audio.createMediaStreamDestination();
+  const canvas = Object.assign(document.createElement("canvas"), { width: 1448, height: 480 });
+  const ctx = canvas.getContext("2d");
+  const stream = canvas.captureStream(25);
+  stream.addTrack(out.stream.getAudioTracks()[0]);
+  const recorder = new MediaRecorder(stream, { mimeType: "video/webm", videoBitsPerSecond: 1_200_000 });
+  const chunks = [];
+  recorder.ondataavailable = event => chunks.push(event.data);
+  const state = { speaking: null, fps: { before: 0, after: 0 }, lag: { before: 0, after: 0 }, worst: { before: 0, after: 0 } };
+  let lastCount = { ...frames }, lastTime = performance.now();
+  const draw = () => {
+    const now = performance.now();
+    if (now - lastTime >= 1000) {
+      for (const side of sides) state.fps[side] = Math.round((frames[side] - lastCount[side]) * 1000 / (now - lastTime));
+      lastCount = { ...frames }; lastTime = now;
+    }
+    ctx.fillStyle = "#111"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    sides.forEach((side, i) => {
+      const x = 8 + i * 728;
+      ctx.drawImage(document.getElementById(side).contentDocument.getElementById("canvas_video"), x, 68, 712, 400);
+      if (state.speaking) {
+        const heard = (now - state.speaking.at) / 1000;
+        state.lag[side] = Math.max(0, heard - mouthFrames(side, state.speaking.since[side]) * 0.04);
+        state.worst[side] = Math.max(state.worst[side], state.lag[side]);
+      }
+      ctx.fillStyle = "#fff"; ctx.font = "bold 22px system-ui";
+      ctx.fillText(side === "before" ? "TRƯỚC: 1 khung âm mỗi khung vẽ" : "SAU: khóa theo đồng hồ âm thanh", x, 28);
+      ctx.font = "18px system-ui"; ctx.fillStyle = "#ccc";
+      ctx.fillText(`${state.fps[side]} FPS · miệng chậm hơn tiếng ${state.lag[side].toFixed(2)} s (lớn nhất ${state.worst[side].toFixed(2)} s)`, x, 56);
+    });
+    if (recorder.state === "recording") requestAnimationFrame(draw);
+  };
+  recorder.start(1000);
+  requestAnimationFrame(draw);
+  const log = [];
+  for (const clip of clips) {
+    const wav = await (await fetch(clip)).arrayBuffer();
+    const buffer = await audio.decodeAudioData(wav.slice(0));
+    const started = wait("started", "after");
+    const since = { ...frames };
+    for (const side of sides) {
+      const copy = wav.slice(0);
+      document.getElementById(side).contentWindow.postMessage({ channel: channels[side], type: "speak", id: 1, wav: copy }, location.origin, [copy]);
+    }
+    await started;
+    const source = audio.createBufferSource();
+    source.buffer = buffer; source.connect(out);
+    // Tiếng trong video trễ bằng độ trễ đầu ra như tiếng thật ra loa mà bản mới bám theo.
+    const latency = audio.outputLatency || 0;
+    source.start(audio.currentTime + latency);
+    state.speaking = { at: performance.now() + latency * 1000, since };
+    await new Promise(resolve => { source.onended = resolve; });
+    log.push({ clip, seconds: +buffer.duration.toFixed(2), fps: { ...state.fps }, end_lag_s: { before: +state.lag.before.toFixed(2), after: +state.lag.after.toFixed(2) } });
+    state.speaking = null;
+    await new Promise(resolve => setTimeout(resolve, 1200));
+  }
+  const stopped = new Promise(resolve => { recorder.onstop = resolve; });
+  recorder.stop();
+  await stopped;
+  const blob = new Blob(chunks, { type: "video/webm" });
+  return { log, load_ms: loadMs, output_latency_s: audio.outputLatency || 0, blob };
+}
+
+document.getElementById("go").onclick = async () => {
+  status("Đang ghi…");
+  const result = await record();
+  const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(result.blob), download: "avatar-lipsync-compare.webm" });
+  link.click();
+  status(JSON.stringify(result.log));
+};
+// Cho script tự động: trả video dạng base64 kèm số đo.
+window.recordForDriver = async () => {
+  const result = await record();
+  const bytes = new Uint8Array(await result.blob.arrayBuffer());
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return { ...result, blob: undefined, webm_base64: btoa(binary) };
+};
+</script>
+</body>
+</html>

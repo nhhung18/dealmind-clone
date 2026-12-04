@@ -15,10 +15,11 @@ function setup({ microphoneReady = true, requestMicrophone, onLeave, startHint =
   const navigations = [];
   const router = { push: (href) => navigations.push(href) };
   let cursor = 0, tree, recordingCount = 0, cameraRequests = 0, micStops = 0, briefingStatus = "loading";
-  const avatarCalls = [], audios = [];
+  const avatarCalls = [], audios = [], prefetches = [];
   let finishAvatar, startAvatar;
   const avatar = {
     state: "off",
+    prefetch(female) { prefetches.push(female); },
     async start(id, female, ...args) { avatarCalls.push(["start", id, female, ...args]); if (avatarStartup) { this.state = "connecting"; await avatarStartup(); } this.state = avatarReady ? "ready" : "off"; return avatarReady; },
     setExpression(value) { avatarCalls.push(["expression", value]); return this.state === "ready"; },
     interrupt() { avatarCalls.push(["interrupt"]); finishAvatar?.(); finishAvatar = null; },
@@ -216,7 +217,7 @@ function setup({ microphoneReady = true, requestMicrophone, onLeave, startHint =
         if (cameraLabel) nodes(cameraLabel).find(c => c.type === "input").props?.onChange?.({ target: { checked: false } });
       }
       await settle();
-    }, micStarts: () => micStarts, micStops: () => micStops, avatarCalls, audios, calls, speech, render, text: () => text(tree), nodes: () => nodes(tree), button, click, tick, say, settle, camera, cameraTrack, videoRecorders, recordingCount: () => recordingCount,
+    }, micStarts: () => micStarts, micStops: () => micStops, avatarCalls, prefetches, audios, calls, speech, render, text: () => text(tree), nodes: () => nodes(tree), button, click, tick, say, settle, camera, cameraTrack, videoRecorders, recordingCount: () => recordingCount,
     setBriefingStatus(value) { briefingStatus = value; },
     keydown(event) { listeners.get("keydown")?.(event); },
     async startAvatarSpeech() { startAvatar?.(); await settle(); },
@@ -500,6 +501,7 @@ test("live call shows customer and sale video tiles side by side, ringing whoeve
   const ui = setup();
   try {
     await ui.click("Gọi thường");
+    assert.deepEqual(ui.prefetches, [], "voice-only call never shows the face, so it downloads nothing");
     const tiles = () => ui.nodes().filter((n) => n.type === "figure");
     assert.equal(tiles().length, 2);
     assert.equal(ui.nodes().filter((n) => n.type === "video").length, 0);
@@ -515,6 +517,7 @@ test("live call shows customer and sale video tiles side by side, ringing whoeve
     const videos = cam.nodes().filter((n) => n.type === "video");
     assert.equal(videos.length, 1, "camera renders once, inside the sale tile");
     assert.ok(nodesOf(cam.nodes().filter((n) => n.type === "figure")[1]).includes(videos[0]));
+    assert.deepEqual(cam.prefetches, [false], "video call warms the male face while devices are checked");
   } finally { cam.close(); }
 });
 

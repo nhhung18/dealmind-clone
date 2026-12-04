@@ -1,72 +1,46 @@
 # Workspace Instructions - DealMind AI Agent (BDSO2O-08)
 
-Hướng dẫn làm việc cho Claude Code trong dự án DealMind.
+Hướng dẫn làm việc cho Claude Code trong dự án DealMind — Nền tảng AI Sales Coaching & Role-play đa doanh nghiệp.
 
-## 1. Quy tắc bắt buộc trước khi sửa file (Critical Workflow)
+## 1. Hệ thống Quy tắc Modular (`.claude/rules/`)
 
-### Kiểm tra đồng bộ GitHub trước khi thay đổi file
-- **Phạm vi áp dụng**: Bắt buộc cho mọi tác vụ có thay đổi file (chỉnh sửa, tạo mới, xóa file). Các tác vụ chỉ hỏi đáp, tra cứu, giải thích code thì KHÔNG cần kiểm tra.
-- **Quy trình thực hiện**:
-  1. Chạy `git fetch` và so sánh HEAD của nhánh hiện tại với tracking branch tương ứng trên remote.
-  2. Nếu remote có commit mới, **dừng lại ngay lập tức**, báo chi tiết danh sách commit mới cho người dùng và yêu cầu người dùng kéo code về (`git pull`).
-  3. Tuyệt đối không thực hiện bất kỳ sửa đổi file nào cho đến khi người dùng đã pull và nhánh làm việc đồng bộ hoàn toàn với remote.
+Dự án áp dụng hệ thống quy tắc modular. AI bắt buộc phải đọc và tuân thủ các quy tắc chi tiết theo từng module:
 
-### Quyền Git & Commit
-- **Tuyệt đối không commit hoặc push code**: Không bao giờ tự ý chạy `git commit`, `git push`, `gh pr create` dưới mọi hình thức.
-- **Quyền commit và push chỉ thuộc về người dùng**: Chỉ được phép kiểm tra trạng thái (`git status`, `git diff`, `git log`) và gợi ý câu lệnh git để người dùng tự kiểm tra và tự chạy.
-
-### Bắt buộc cập nhật trạng thái (STATUS.md)
-Sau mỗi thay đổi đối với code, test, schema, dependency hoặc cấu hình chạy, bắt buộc phải cập nhật `docs/STATUS.md` trong cùng task trước khi kết thúc:
-1. Sửa đúng mục **Đã hoạt động**, **Đang mô phỏng** hoặc **Chưa triển khai** nếu trạng thái tính năng thay đổi.
-2. Thêm dòng vào **Thay đổi gần đây** (ngày, kết quả và kiểm tra đã chạy). Chỉ ghi điều đã xác minh.
-3. Giữ tối đa 10 dòng gần nhất trong **Thay đổi gần đây** (xóa dòng cũ nhất khi vượt giới hạn).
-4. Không cập nhật status cho thay đổi chỉ sửa văn phong tài liệu.
+- [`.claude/rules/git-workflow.md`](.claude/rules/git-workflow.md): **Quy trình Git**
+  - Bắt buộc kiểm tra `git fetch` và so sánh remote trước khi sửa file (yêu cầu pull nếu có commit mới).
+  - Tuyệt đối không commit hoặc push code (`git commit`, `git push`). Quyền này chỉ thuộc về người dùng.
+- [`.claude/rules/jira-workflow.md`](.claude/rules/jira-workflow.md): **Quy trình Quản lý Task & Đồng bộ Jira MCP**
+  - Mọi task kỹ thuật bắt buộc gắn với Jira Issue Key hợp lệ; cấm âm thầm bỏ qua quy trình ("Zero Silent Bypass").
+  - Pha 1 (DoR): Đọc Scope, AC qua `jira_get_issue`, chuyển "In Progress"; chỉ comment khi cần hỏi làm rõ yêu cầu.
+  - Pha 2 (DoD): Sau khi đạt 100% kiểm thử (Ruff, Pytest, Typecheck), chuyển "In Review" (tuyệt đối KHÔNG tự chuyển Done, để dev tự chuyển tay sau khi merge code); chỉ comment khi có lưu ý kỹ thuật quan trọng cho Reviewer/QA.
+  - Bắt buộc dừng lại hỏi người dùng khi thiếu Issue Key hoặc gặp lỗi xác thực/kết nối MCP (401, 404).
+- [`.claude/rules/hard-constraints.md`](.claude/rules/hard-constraints.md): **Ràng buộc bất biến kiến trúc & nghiệp vụ**
+  - Bảo mật: Không commit secret, `.env`, không đưa khóa vào `NEXT_PUBLIC_*`.
+  - Fact-check & RAG: Cô lập tenant (API key server, không nhận từ client body); trích dẫn đúng chunk tài liệu đã truy xuất.
+  - Phân quyền: Không tự đăng ký (Platform Admin -> Tenant Admin -> Lead/Sale); auth API không nhận role/tenant_id từ client.
+  - Trung thực: Không báo ghi thành công khi backend chưa lưu.
+  - Design tokens: Dùng CSS variables từ `src/frontend/app/globals.css`, không hardcode màu.
+  - Quy tắc chống ảo tưởng (Anti-Hallucination): Challenge wrong assumptions, admit uncertainty, verify before using, ask don't assume.
+- [`.claude/rules/backend.md`](.claude/rules/backend.md): **Tiêu chuẩn Backend (FastAPI, Alembic, PostgreSQL/pgvector, Pytest)**
+  - Code-first Alembic migrations, đồng bộ `docs/architecture/db-tables.md`, Ruff linting 100% clean.
+- [`.claude/rules/frontend.md`](.claude/rules/frontend.md): **Tiêu chuẩn Frontend (Next.js 15, React 19, TypeScript, Tailwind)**
+  - Phân tách rõ Server/Client component, strict typecheck, sử dụng design tokens.
 
 ## 2. Nạp ngữ cảnh (Context Loading)
 
 Trước khi bắt đầu tác vụ, nạp tài liệu phù hợp từ `docs/CONTEXT_INDEX.json` để tránh đọc toàn bộ thư mục gây tràn context window hoặc hallucination:
 1. Đọc `docs/CONTEXT_INDEX.json`.
-2. Xác định từ khóa của task (vd: `rag`, `fact-check`, `scenario-tree`, `persona`, `db-migration`, `nextjs`, `vision-pyfeat`).
+2. Xác định từ khóa của task (vd: `rag`, `fact-check`, `scenario-tree`, `persona`, `db-migration`, `nextjs`, `vision-mediapipe`).
 3. Khớp với `context_groups` hoặc `keyword_index` và chỉ nạp các file tài liệu liên quan.
+4. Nguồn điều hướng tổng quan danh mục tài liệu: `docs/README.md`.
 
-*Lưu ý*: Không tự động đọc toàn bộ `docs/guide/` (đây là tài liệu khóa học tham khảo, không phải nguồn sự thật của DealMind).
-
-## 3. Ràng buộc nghiệp vụ & kiến trúc DealMind (Hard Constraints)
-
-- **Bảo mật & Secrets**:
-  - Không commit secret, `.env`, hoặc đưa server key vào biến `NEXT_PUBLIC_*`.
-- **Fact-check & RAG**:
-  - Fact-check phải cô lập tenant; tenant được suy ra từ API key, không nhận từ request body.
-  - Fact-check có kết luận đúng/sai bắt buộc phải trích dẫn lại đúng chunk tài liệu đã truy xuất.
-- **Phân quyền người dùng**:
-  - Không tự đăng ký: platform admin cấp tenant admin (`/api/v1/platform/tenants/{id}/admins`), tenant admin cấp lead/sale (`/api/v1/admin/users`).
-  - Auth API chỉ đăng nhập/đăng xuất, không nhận `role` hay `tenant_id` từ client request.
-  - Route fact-check frontend phải giữ khóa ở server, không mở công khai cho tài khoản demo.
-- **Tính trung thực dữ liệu**: Không hiển thị thông báo thao tác ghi thành công trên frontend khi backend chưa thực sự lưu dữ liệu.
-- **Design Tokens**: Không hard-code màu mới trong component; bắt buộc sử dụng CSS variables / design tokens trong `src/frontend/app/globals.css`.
-- **Tối giản hóa**: Không thêm dependency mới hoặc abstraction phức tạp nếu code hiện có hoặc thư viện chuẩn đã giải quyết được.
-
-## 4. Quy tắc chống ảo tưởng (Anti-Hallucination Rules)
-
-### Bắt buộc (Non-negotiable)
-- **Challenge wrong assumptions**: Sẵn sàng phản biện khi phát hiện giả định sai. Tuyệt đối không đồng ý mù quáng chỉ vì lịch sự.
-- **Admit uncertainty**: Thẳng thắn thừa nhận khi không chắc chắn ("Tôi không chắc"). Không bịa đặt thông tin.
-- **Verify before using**: Luôn kiểm tra file thực tế để xác nhận hàm, method, schema, route API có tồn tại trước khi đề xuất hoặc gọi.
-- **Ask, don't assume**: Khi yêu cầu không rõ ràng hoặc còn thiếu thông tin cốt lõi, hãy hỏi để làm rõ thay vì tự suy diễn.
-
-### Nguyên tắc suy luận & triển khai
-- **One step at a time**: Hoàn thành dứt điểm từng bước, xác minh kết quả trước khi sang bước tiếp theo.
-- **Facts vs Inferences**: Phân biệt rạch ròi giữa dữ kiện thực tế từ codebase (facts) và suy đoán/ước lượng (inferences).
-- **Smallest confident claim**: Đưa ra nhận định hẹp và chắc chắn thay vì tuyên bố rộng nhưng thiếu cơ sở.
-- **Explicit assumptions**: Luôn nêu rõ các giả định đang sử dụng nếu chưa thể xác thực ngay.
-
-## 5. Quy ước thuật ngữ (Terminology)
+## 3. Quy ước thuật ngữ (Terminology)
 
 - `"clean up"` = Chỉ format, dọn dẹp trình bày, không thay đổi logic hay cấu trúc code.
 - `"fix"` = Sửa đổi tối thiểu và chính xác để giải quyết lỗi cụ thể.
 - `"optimize"` = Tối ưu hóa hiệu năng, tài nguyên, không viết lại toàn bộ mã nguồn.
 
-## 6. Lệnh chuẩn phát triển & kiểm thử
+## 4. Lệnh chuẩn phát triển & kiểm thử
 
 - **Chạy toàn hệ thống (Windows / Git Bash)**:
   `./dev.sh`

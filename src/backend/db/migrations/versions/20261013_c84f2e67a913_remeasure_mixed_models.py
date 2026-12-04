@@ -85,7 +85,7 @@ def upgrade():
         op.execute(insert(AUDIT).values(id=owned_id("audit"), action="catalog.reprice",
             target_id=revision, reason="Paid mixed-model benchmark; owner selected current-sample pricing",
             changes={"plans": changed, "rates_added": inserted,
-                     "report": "docs/AI_COST_AND_PRICING_REPORT.md",
+                     "report": "docs/eval/ai-cost-pricing.md",
                      "terra_build_request_id": "req_7c88e0ff82b149738ac5c3883196e251"}).on_conflict_do_nothing(
                          index_elements=["id"]))
 

@@ -5,8 +5,16 @@ const send = (type, id) => parent.postMessage({ channel, type, id }, location.or
 let context, source, utterance, revision = 0, ready = false;
 const enableAudio = document.getElementById('enableAudio');
 
+// Context time now leaving the speakers; getOutputTimestamp includes the device output latency.
+function audibleTime() {
+    const stamp = context.getOutputTimestamp?.();
+    if (stamp?.performanceTime > 0) return stamp.contextTime + (performance.now() - stamp.performanceTime) / 1000;
+    return context.currentTime - (context.outputLatency || 0);
+}
+
 function interrupt() {
     revision++;
+    speechStopped();
     if (source) { source.onended = null; source.stop(); source.disconnect(); source = null; }
     if (ready) Module._clearAudio();
     enableAudio.hidden = true;
@@ -56,7 +64,9 @@ window.addEventListener('message', async (event) => {
         source.buffer = audio;
         source.connect(context.destination);
         source.onended = () => interrupt();
-        source.start();
+        const startAt = context.currentTime;
+        source.start(startAt);
+        speechStarted(() => audibleTime() - startAt);
         send('started', id);
     } catch (error) { if (current === revision) { console.error('DH_live audio failed:', error); fail(); } }
 });

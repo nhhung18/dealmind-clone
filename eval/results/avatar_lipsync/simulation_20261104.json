@@ -1,0 +1,177 @@
+{
+  "generated_at": "2026-11-04T05:10:37.795Z",
+  "wasm": "DHLiveMini.wasm (vendored, commit 4467e97)",
+  "avatar": "assets (male)",
+  "clips": [
+    {
+      "name": "s01_tts.wav",
+      "seconds": 4.85
+    },
+    {
+      "name": "s02_tts.wav",
+      "seconds": 2.95
+    },
+    {
+      "name": "s03_tts.wav",
+      "seconds": 2.59
+    },
+    {
+      "name": "s04_tts.wav",
+      "seconds": 5.02
+    },
+    {
+      "name": "s05_tts.wav",
+      "seconds": 6.02
+    },
+    {
+      "name": "s06_tts.wav",
+      "seconds": 5.98
+    },
+    {
+      "name": "s07_tts.wav",
+      "seconds": 3.94
+    },
+    {
+      "name": "s08_tts.wav",
+      "seconds": 5.02
+    },
+    {
+      "name": "s09_tts.wav",
+      "seconds": 12.6
+    },
+    {
+      "name": "s10_tts.wav",
+      "seconds": 9.89
+    },
+    {
+      "name": "s11_tts.wav",
+      "seconds": 9.7
+    },
+    {
+      "name": "s12_tts.wav",
+      "seconds": 9.43
+    }
+  ],
+  "mouth_channel": {
+    "index": 5,
+    "r_by_channel_at_25fps": [
+      0.269,
+      0.138,
+      0.184,
+      0.378,
+      -0.021,
+      0.42
+    ]
+  },
+  "method": "Renderer vẽ đều ở mỗi mức FPS; audio thời gian thực, dừng khi hết câu. lip_sync_r: tương quan Pearson giữa hệ số miệng hiện trên khung và RMS 40 ms của tiếng tại cùng thời điểm. lag: thời điểm hiện khung trừ tâm khung âm đang hiện trên miệng (dương = miệng chậm hơn tiếng).",
+  "rows": [
+    {
+      "fps": 25,
+      "policy": "before",
+      "lip_sync_r": 0.422,
+      "lag_mean_ms": -20,
+      "lag_p95_ms": -20,
+      "lag_end_max_ms": -20,
+      "speech_shown_pct": 100
+    },
+    {
+      "fps": 25,
+      "policy": "after",
+      "lip_sync_r": 0.42,
+      "lag_mean_ms": -18,
+      "lag_p95_ms": 20,
+      "lag_end_max_ms": -20,
+      "speech_shown_pct": 100
+    },
+    {
+      "fps": 20,
+      "policy": "before",
+      "lip_sync_r": 0.088,
+      "lag_mean_ms": 766,
+      "lag_p95_ms": 1860,
+      "lag_end_max_ms": 2490,
+      "speech_shown_pct": 80
+    },
+    {
+      "fps": 20,
+      "policy": "after",
+      "lip_sync_r": 0.435,
+      "lag_mean_ms": -5,
+      "lag_p95_ms": 10,
+      "lag_end_max_ms": 10,
+      "speech_shown_pct": 100
+    },
+    {
+      "fps": 18,
+      "policy": "before",
+      "lip_sync_r": 0.149,
+      "lag_mean_ms": 1080,
+      "lag_p95_ms": 2609,
+      "lag_end_max_ms": 3496,
+      "speech_shown_pct": 72
+    },
+    {
+      "fps": 18,
+      "policy": "after",
+      "lip_sync_r": 0.441,
+      "lag_mean_ms": -1,
+      "lag_p95_ms": 18,
+      "lag_end_max_ms": 16,
+      "speech_shown_pct": 100
+    },
+    {
+      "fps": 15,
+      "policy": "before",
+      "lip_sync_r": 0.049,
+      "lag_mean_ms": 1552,
+      "lag_p95_ms": 3740,
+      "lag_end_max_ms": 4993,
+      "speech_shown_pct": 60
+    },
+    {
+      "fps": 15,
+      "policy": "after",
+      "lip_sync_r": 0.432,
+      "lag_mean_ms": -6,
+      "lag_p95_ms": 7,
+      "lag_end_max_ms": 7,
+      "speech_shown_pct": 100
+    },
+    {
+      "fps": 12,
+      "policy": "before",
+      "lip_sync_r": 0.031,
+      "lag_mean_ms": 2024,
+      "lag_p95_ms": 4877,
+      "lag_end_max_ms": 6523,
+      "speech_shown_pct": 49
+    },
+    {
+      "fps": 12,
+      "policy": "after",
+      "lip_sync_r": 0.443,
+      "lag_mean_ms": -2,
+      "lag_p95_ms": 17,
+      "lag_end_max_ms": 17,
+      "speech_shown_pct": 100
+    },
+    {
+      "fps": 8,
+      "policy": "before",
+      "lip_sync_r": 0.02,
+      "lag_mean_ms": 2642,
+      "lag_p95_ms": 6355,
+      "lag_end_max_ms": 8480,
+      "speech_shown_pct": 32
+    },
+    {
+      "fps": 8,
+      "policy": "after",
+      "lip_sync_r": 0.437,
+      "lag_mean_ms": -3,
+      "lag_p95_ms": 15,
+      "lag_end_max_ms": 15,
+      "speech_shown_pct": 99
+    }
+  ]
+}

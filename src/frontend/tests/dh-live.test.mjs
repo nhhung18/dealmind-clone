@@ -194,10 +194,11 @@ function renderer({ suspended = false, audioFailure = false, gender = "female", 
   let resume;
   const button = { hidden: true, addEventListener(_event, fn) { this.click = fn; } };
   const parent = { postMessage: (message, origin) => messages.push({ ...message, origin }) };
-  const context = { state: suspended ? "suspended" : "running", destination: {},
+  const clock = [];
+  const context = { state: suspended ? "suspended" : "running", destination: {}, currentTime: 2, outputLatency: .05,
     resume: () => suspended ? new Promise(resolve => { resume = resolve; }) : Promise.resolve(),
     decodeAudioData: async () => ({}), close: async () => {},
-    createBufferSource() { const source = { connect() {}, disconnect() {}, start() { this.started = true; }, stop() { this.stopped = true; } }; sources.push(source); return source; },
+    createBufferSource() { const source = { connect() {}, disconnect() {}, start(at) { this.started = true; this.at = at; }, stop() { this.stopped = true; } }; sources.push(source); return source; },
   };
   const model = { HEAPU8: new Uint8Array(1000), _clearAudio() {}, _malloc: () => 4,
     _free: pointer => pointers.push(pointer), _setAudioBuffer() { if (audioFailure) throw new Error("invalid WAV"); } };
@@ -208,11 +209,12 @@ function renderer({ suspended = false, audioFailure = false, gender = "female", 
     document: { getElementById: () => button }, window: { addEventListener: (type, fn) => { listeners[type] = fn; } },
     isSecureContext: true, gl: {}, CONFIG: config, isPaused: false,
     Module: model, createQtAppInstance: async () => {}, newVideoTask: async () => {}, videoProcessor: { pause() {}, setExpression: value => expressions.push(value) },
-    AudioContext: class { constructor() { return context; } },
+    AudioContext: class { constructor() { return context; } }, performance: { now: () => 1000 },
+    speechStarted: fn => clock.push(fn), speechStopped: () => clock.push(null),
   });
   const send = (type, overrides = {}) => listeners.message({ source: parent, origin: "http://localhost:3000",
     data: { channel: "test", type, id: 1, wav: new ArrayBuffer(52) }, ...overrides });
-  return { config, messages, sources, pointers, button, send, expressions, resume: () => resume?.() };
+  return { config, messages, sources, pointers, button, send, expressions, context, clock, resume: () => resume?.() };
 }
 
 test("both supplied customer avatars retain their backgrounds and version their asset pair together", async () => {
@@ -277,6 +279,20 @@ test("iframe validates sender and plays/frees model audio, then stops audio on i
   assert.equal(ui.messages.at(-1).type, "ended");
 });
 
+test("speech clock starts with the audio and follows what the speakers are playing", async () => {
+  const ui = renderer(); await tick();
+  await ui.send("speak");
+  assert.equal(ui.sources[0].at, 2, "audio starts at the context time the mouth clock counts from");
+  const speech = ui.clock.at(-1);
+  assert.equal(typeof speech, "function");
+  ui.context.currentTime = 2.5;
+  assert.ok(Math.abs(speech() - .45) < 1e-9, "without an output timestamp, subtract the output latency");
+  ui.context.getOutputTimestamp = () => ({ contextTime: 2.3, performanceTime: 900 });
+  assert.ok(Math.abs(speech() - .4) < 1e-9, "extrapolate the device timestamp to now");
+  await ui.send("interrupt");
+  assert.equal(ui.clock.at(-1), null, "an interrupted voice releases the mouth back to idle");
+});
+
 test("iframe cancels pending autoplay; model failure signals error before completion", async () => {
   const waiting = renderer({ suspended: true }); await tick();
   const speech = waiting.send("speak");
@@ -315,6 +331,24 @@ test("logo restoration keeps generated mouth pixels and only restores the source
     const restored = x >= 100 && x < 164 && y >= 138 && y < 156;
     assert.equal(pixels[(y * size + x) * 4], restored ? 41 : 200);
   }
+});
+
+test("mouth steps one WASM audio frame per 40 ms of audible speech, not one per rendered frame", () => {
+  const code = readFileSync(new URL("../public/dh-live/js/MiniLive2.js", import.meta.url), "utf8");
+  let calls = 0;
+  const scope = { VIDEO_FPS: 25, bsPtr: 0, Module: { _updateBlendShape() { calls++; } } };
+  vm.runInNewContext(code.slice(code.indexOf("let speechClock")), scope);
+  const step = () => { calls = 0; scope.updateMouth(); return calls; };
+  assert.equal(step(), 1, "idle face keeps its per-frame motion");
+  let position = -.03;
+  scope.speechStarted(() => position);
+  assert.equal(step(), 0, "hold while the voice is still in the output buffer");
+  position = 0; assert.equal(step(), 1);
+  position = .5; assert.equal(step(), 12, "a slow frame catches up to 0.5 s of speech");
+  assert.equal(step(), 0, "a fast frame never runs ahead of the voice");
+  position = 30; assert.equal(step(), 50, "a long hidden tab catches up over several frames");
+  scope.speechStopped();
+  assert.equal(step(), 1);
 });
 
 test("renderer scheduler pauses hidden tabs and accounts for elapsed work", async () => {
@@ -395,6 +429,42 @@ test("five expression holds skip unrelated poses, loop both bounds and crossfade
   assert.equal(processor.updateExpressionFrame(), true, "female/default playback stays unchanged");
 });
 
+
+test("turning the camera off mid-call unmounts the renderer; speech falls back to plain audio at once", async () => {
+  const ui = setup(); await ui.start();
+  const speech = ui.avatar.speak("blob:tts", new AbortController().signal, () => {});
+  await tick();
+  ui.avatar.attach(null);
+  const stalled = new Promise(resolve => setTimeout(resolve, 1000, "stalled"));
+  assert.equal(await Promise.race([speech, stalled]), false, "the caller replays this chunk without the face instead of waiting 45 s");
+  assert.equal(ui.avatar.state, "error");
+  assert.equal(await ui.avatar.speak("blob:tts", new AbortController().signal, () => {}), false);
+  assert.equal(ui.listeners.size, 0);
+  const strict = setup(); await strict.start();
+  strict.avatar.attach(null); strict.avatar.attach(strict.frame);
+  await new Promise(resolve => setTimeout(resolve));
+  assert.equal(strict.avatar.state, "ready", "Strict Mode ref detach/reattach keeps the face");
+  strict.avatar.stop();
+});
+
+test("prefetch warms exactly the renderer's own asset URLs once per gender and retries failures", async () => {
+  for (const [female, gender] of [[false, "male"], [true, "female"]]) {
+    const ui = renderer({ gender }); await tick();
+    const requested = [];
+    let fail = true;
+    const module = { exports: {} };
+    vm.runInNewContext(source, { module, exports: module.exports, require: () => ({ trackAvatar: async () => () => {} }),
+      fetch: async url => { requested.push(url); if (fail) throw new Error("offline"); return { arrayBuffer: async () => new ArrayBuffer(1) }; } });
+    const avatar = new module.exports.CustomerAvatar(() => {});
+    avatar.prefetch(female); await tick();
+    const html = readFileSync(new URL("../public/dh-live/index.html", import.meta.url), "utf8");
+    assert.deepEqual(requested, ["/dh-live/DHLiveMini.wasm", "/dh-live/js/DHLiveMini.js",
+      `/dh-live/${ui.config.videoSrc}`, `/dh-live/${ui.config.dataSrc}`]);
+    assert.match(html, /src="js\/DHLiveMini\.js"/);
+    fail = false; avatar.prefetch(female); avatar.prefetch(female); await tick();
+    assert.equal(requested.length, 8, "a failed prefetch is retried, a successful one is not repeated");
+  }
+});
 
 test("avatar stays ready when telemetry fails and closes a late receipt after stop", async () => {
   const failed = setup({ trackAvatar: async () => { throw new Error("telemetry offline"); } });

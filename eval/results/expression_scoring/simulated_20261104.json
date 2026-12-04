@@ -1,0 +1,295 @@
+{
+  "affects_score": false,
+  "rows": [
+    {
+      "session": "chu_dong",
+      "mo_ta": "Nhìn màn hình phần lớn thời gian, liếc ngắn khi nghĩ; cười khi chào và chốt; bình tĩnh khi bị phản đối.",
+      "du_lieu": "mo_phong",
+      "muc_a": {
+        "status": "ok",
+        "criteria": {
+          "huong_nhin": 100,
+          "mo_dau_ket": 100,
+          "on_dinh": 100
+        },
+        "block_score": 100,
+        "block_share": 0.1,
+        "rubric_points_of_100": 10.0,
+        "notes": [],
+        "quality": {
+          "samples": 102,
+          "turns": 8,
+          "face_presence": 0.961,
+          "baseline_yaw": 1.9,
+          "baseline_pitch": -3.6,
+          "toward_ratio": 0.827,
+          "pressure_turns": 3
+        },
+        "affects_score": false
+      },
+      "muc_b": {
+        "status": "ok",
+        "criteria": {
+          "huong_nhin": 100,
+          "mo_dau_ket": 100,
+          "on_dinh": 100
+        },
+        "block_score": 100,
+        "block_share": 0.1,
+        "rubric_points_of_100": 10.0,
+        "notes": [
+          "Mức B: ngưỡng tuyệt đối, chưa hiệu chỉnh theo camera."
+        ],
+        "quality": {
+          "turns": 8,
+          "face_presence": 0.964
+        },
+        "affects_score": false
+      },
+      "khoi_qua_seed": {
+        "muc_a": {
+          "seeds": 20,
+          "min": 90,
+          "max": 100
+        },
+        "muc_b": {
+          "seeds": 20,
+          "min": 100,
+          "max": 100
+        }
+      }
+    },
+    {
+      "session": "doc_kich_ban",
+      "mo_ta": "Cúi đọc ghi chú thành từng đoạn dài; ít cười.",
+      "du_lieu": "mo_phong",
+      "muc_a": {
+        "status": "ok",
+        "criteria": {
+          "huong_nhin": 37,
+          "mo_dau_ket": 0,
+          "on_dinh": 100
+        },
+        "block_score": 45,
+        "block_share": 0.1,
+        "rubric_points_of_100": 4.5,
+        "notes": [
+          "5 đoạn nhìn ra khỏi màn hình liên tục từ 3 giây trở lên."
+        ],
+        "quality": {
+          "samples": 98,
+          "turns": 8,
+          "face_presence": 1.0,
+          "baseline_yaw": 1.7,
+          "baseline_pitch": -3.8,
+          "toward_ratio": 0.347,
+          "pressure_turns": 3
+        },
+        "affects_score": false
+      },
+      "muc_b": {
+        "status": "ok",
+        "criteria": {
+          "huong_nhin": 59,
+          "mo_dau_ket": 0,
+          "on_dinh": 100
+        },
+        "block_score": 54,
+        "block_share": 0.1,
+        "rubric_points_of_100": 5.4,
+        "notes": [
+          "Mức B: ngưỡng tuyệt đối, chưa hiệu chỉnh theo camera."
+        ],
+        "quality": {
+          "turns": 8,
+          "face_presence": 1.0
+        },
+        "affects_score": false
+      },
+      "khoi_qua_seed": {
+        "muc_a": {
+          "seeds": 20,
+          "min": 32,
+          "max": 52
+        },
+        "muc_b": {
+          "seeds": 20,
+          "min": 49,
+          "max": 58
+        }
+      }
+    },
+    {
+      "session": "cang_khi_bi_phan_doi",
+      "mo_ta": "Bình thường, nhưng hạ chân mày kéo dài và đầu dao động ở lượt đáp phản đối.",
+      "du_lieu": "mo_phong",
+      "muc_a": {
+        "status": "ok",
+        "criteria": {
+          "huong_nhin": 100,
+          "mo_dau_ket": 100,
+          "on_dinh": 0
+        },
+        "block_score": 70,
+        "block_share": 0.1,
+        "rubric_points_of_100": 7.0,
+        "notes": [],
+        "quality": {
+          "samples": 105,
+          "turns": 8,
+          "face_presence": 0.952,
+          "baseline_yaw": 2.4,
+          "baseline_pitch": -4.1,
+          "toward_ratio": 0.82,
+          "pressure_turns": 3
+        },
+        "affects_score": false
+      },
+      "muc_b": {
+        "status": "ok",
+        "criteria": {
+          "huong_nhin": 100,
+          "mo_dau_ket": 100,
+          "on_dinh": 0
+        },
+        "block_score": 70,
+        "block_share": 0.1,
+        "rubric_points_of_100": 7.0,
+        "notes": [
+          "Mức B: ngưỡng tuyệt đối, chưa hiệu chỉnh theo camera."
+        ],
+        "quality": {
+          "turns": 8,
+          "face_presence": 0.951
+        },
+        "affects_score": false
+      },
+      "khoi_qua_seed": {
+        "muc_a": {
+          "seeds": 20,
+          "min": 70,
+          "max": 70
+        },
+        "muc_b": {
+          "seeds": 20,
+          "min": 70,
+          "max": 90
+        }
+      }
+    },
+    {
+      "session": "camera_lech",
+      "mo_ta": "Như chu_dong, nhưng camera rời đặt lệch (đầu quay 18°, ngẩng 22° so với camera).",
+      "du_lieu": "mo_phong",
+      "muc_a": {
+        "status": "ok",
+        "criteria": {
+          "huong_nhin": 100,
+          "mo_dau_ket": 100,
+          "on_dinh": 100
+        },
+        "block_score": 100,
+        "block_share": 0.1,
+        "rubric_points_of_100": 10.0,
+        "notes": [],
+        "quality": {
+          "samples": 104,
+          "turns": 8,
+          "face_presence": 0.942,
+          "baseline_yaw": 17.8,
+          "baseline_pitch": 22.0,
+          "toward_ratio": 0.857,
+          "pressure_turns": 3
+        },
+        "affects_score": false
+      },
+      "muc_b": {
+        "status": "ok",
+        "criteria": {
+          "huong_nhin": 0,
+          "mo_dau_ket": 100,
+          "on_dinh": 100
+        },
+        "block_score": 60,
+        "block_share": 0.1,
+        "rubric_points_of_100": 6.0,
+        "notes": [
+          "Mức B: ngưỡng tuyệt đối, chưa hiệu chỉnh theo camera."
+        ],
+        "quality": {
+          "turns": 8,
+          "face_presence": 0.934
+        },
+        "affects_score": false
+      },
+      "khoi_qua_seed": {
+        "muc_a": {
+          "seeds": 20,
+          "min": 90,
+          "max": 100
+        },
+        "muc_b": {
+          "seeds": 20,
+          "min": 60,
+          "max": 60
+        }
+      }
+    },
+    {
+      "session": "thieu_sang",
+      "mo_ta": "Như chu_dong, nhưng phòng tối: chỉ nhận ra mặt khoảng 45% khung.",
+      "du_lieu": "mo_phong",
+      "muc_a": {
+        "status": "khong_du_du_lieu",
+        "criteria": {
+          "huong_nhin": null,
+          "mo_dau_ket": null,
+          "on_dinh": null
+        },
+        "block_score": null,
+        "block_share": 0.1,
+        "rubric_points_of_100": null,
+        "notes": [
+          "Không đủ khung hình rõ mặt để chấm; không trừ điểm."
+        ],
+        "quality": {
+          "samples": 94,
+          "turns": 8,
+          "face_presence": 0.436
+        },
+        "affects_score": false
+      },
+      "muc_b": {
+        "status": "khong_du_du_lieu",
+        "criteria": {
+          "huong_nhin": null,
+          "mo_dau_ket": null,
+          "on_dinh": null
+        },
+        "block_score": null,
+        "block_share": 0.1,
+        "rubric_points_of_100": null,
+        "notes": [
+          "Không đủ lượt có mặt rõ để chấm; không trừ điểm."
+        ],
+        "quality": {
+          "turns": 8,
+          "face_presence": 0.405
+        },
+        "affects_score": false
+      },
+      "khoi_qua_seed": {
+        "muc_a": {
+          "seeds": 20,
+          "min": null,
+          "max": null
+        },
+        "muc_b": {
+          "seeds": 20,
+          "min": null,
+          "max": null
+        }
+      }
+    }
+  ]
+}

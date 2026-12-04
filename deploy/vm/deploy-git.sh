@@ -84,7 +84,7 @@ main() {
       *) ref="$arg" ;;
     esac
   done
-  [[ -f "$ROOT/.env" ]] || die "Missing $ROOT/.env (docs/DEPLOY_GCP.md section 6.3)"
+  [[ -f "$ROOT/.env" ]] || die "Missing $ROOT/.env (docs/operations/deploy-gcp.md section 6.3)"
   cd "$ROOT"
   cur="$(sed -n 's/^TAG=//p' .env)"
 

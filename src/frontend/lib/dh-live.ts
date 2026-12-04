@@ -7,6 +7,12 @@ type Connection = {
   endActivity?: () => void; channel: string; abort: AbortController; revision: number; failed?: boolean;
   message: (event: MessageEvent) => void; finish?: (success: boolean) => void;
 };
+// The renderer page requests these exact URLs (public/dh-live/index.html, bridge.js): ~98% of its bytes.
+const RENDERER_ASSETS = ["/dh-live/DHLiveMini.wasm", "/dh-live/js/DHLiveMini.js"];
+const FACE_ASSETS = {
+  male: ["/dh-live/assets/01.mp4?v=expressions-4", "/dh-live/assets/combined_data.json.gz?v=expressions-4"],
+  female: ["/dh-live/assets2/01.mp4?v=female-4ad66e78-1", "/dh-live/assets2/combined_data.json.gz?v=female-4ad66e78-1"],
+};
 
 /** DH_live's audio model consumes a PCM16 mono WAV at 16 kHz. */
 export function avatarWav(audio: AudioBuffer): ArrayBuffer {
@@ -38,13 +44,27 @@ export class CustomerAvatar {
   private load: (() => void) | null = null;
   private connection: Connection | null = null;
   private isFemale = false;
+  private prefetched = new Set<string>();
   state: AvatarState = "off";
   constructor(private readonly update: (state: AvatarState, error: string) => void) {}
+
+  /** Warms the HTTP cache while the Sale checks devices; a failed prefetch only means the renderer downloads later. */
+  prefetch = (isFemale: boolean) => {
+    for (const url of [...RENDERER_ASSETS, ...FACE_ASSETS[isFemale ? "female" : "male"]]) {
+      if (this.prefetched.has(url)) continue;
+      this.prefetched.add(url);
+      void fetch(url).then(response => response.arrayBuffer()).catch(() => { this.prefetched.delete(url); });
+    }
+  };
 
   attach = (frame: HTMLIFrameElement | null) => {
     // React Strict Mode detaches refs temporarily; session/hook cleanup owns stopping.
     this.frame = frame;
-    if (frame) this.load?.();
+    if (frame) { this.load?.(); return; }
+    // Still detached after this task: React unmounted the renderer (camera turned off mid-call). Fail now so
+    // pending and later speech fall back to plain audio instead of waiting for the speech timeout.
+    const c = this.connection;
+    if (c && this.state === "ready") setTimeout(() => { if (!this.frame) this.fail(c); });
   };
   private setState(state: AvatarState, error = "") { this.state = state; this.update(state, error); }
   private send(type: string, extra: Record<string, unknown> = {}, transfer: Transferable[] = []) {

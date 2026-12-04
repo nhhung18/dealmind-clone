@@ -1,0 +1,33 @@
+{
+  "log": [
+    {
+      "clip": "s05_tts.wav",
+      "seconds": 6.02,
+      "fps": {
+        "before": 15,
+        "after": 15
+      },
+      "end_lag_s": {
+        "before": 1.97,
+        "after": 0
+      }
+    },
+    {
+      "clip": "s09_tts.wav",
+      "seconds": 12.6,
+      "fps": {
+        "before": 18,
+        "after": 18
+      },
+      "end_lag_s": {
+        "before": 3.95,
+        "after": 0
+      }
+    }
+  ],
+  "load_ms": 30,
+  "output_latency_s": 0.048541666,
+  "before_rev": "0624e96",
+  "browser": "Firefox headless",
+  "recorded_at": "2026-11-04T12:15:20+0700"
+}

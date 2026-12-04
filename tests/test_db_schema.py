@@ -39,8 +39,8 @@ def test_models_compile_to_postgres_ddl():
 
 
 def test_data_dictionary_matches_models():
-    """docs/DB_TABLES.md phải liệt kê đúng bảng, cột và NOT NULL như model — sửa model thì sửa cả tài liệu."""
-    path = Path(__file__).resolve().parents[1] / "docs" / "DB_TABLES.md"
+    """docs/architecture/db-tables.md phải liệt kê đúng bảng, cột và NOT NULL như model — sửa model thì sửa cả tài liệu."""
+    path = Path(__file__).resolve().parents[1] / "docs" / "architecture" / "db-tables.md"
     documented: dict[str, dict[str, bool]] = {}
     table = None
     for line in path.read_text(encoding="utf-8").splitlines():

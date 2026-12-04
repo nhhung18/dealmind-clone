@@ -21,7 +21,7 @@ services:
       # Domain thứ hai (tùy chọn) trỏ cùng IP; Caddy xin chứng chỉ và phục vụ như DOMAIN
       DOMAIN_ALIAS: ${DOMAIN_ALIAS:-}
       # Trang xem log (Dozzle) sau basic auth. Chưa đặt trong .env thì chỉ ở logs.localhost và
-      # hash mặc định khóa kín (không ai đăng nhập được). Hash dạng base64, xem DEPLOY_GCP.md mục 6.3.
+      # hash mặc định khóa kín (không ai đăng nhập được). Hash dạng base64, xem docs/operations/deploy-gcp.md mục 6.3.
       LOGS_DOMAIN: ${LOGS_DOMAIN:-logs.localhost}
       LOGS_USER: ${LOGS_USER:-admin}
       LOGS_PASSWORD_HASH: ${LOGS_PASSWORD_HASH:-JDJhJDE0JDkuc3hmZVUuc2l0eWhQQkdZeElVaGVsZGRZQkNJVHZiaVFyZno5a091aWJoOXRKVlRpdnhT}

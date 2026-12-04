@@ -10,13 +10,16 @@ import {
   RefreshCw,
   ArrowRight,
   Share2,
+  Check,
 } from "lucide-react";
-import type { GateReport, MetricResult } from "./types";
+import type { GateReport, MetricResult, ScenarioTree } from "./types";
+import { METRIC_FRIENDLY_NAMES } from "./utils";
 
 interface GateReportModalProps {
   isOpen: boolean;
   gateReport: GateReport | null;
   isValidating: boolean;
+  tree?: ScenarioTree | null;
   onClose: () => void;
   onReevaluate: () => void;
   onJumpToNode: (nodeId: string) => void;
@@ -24,8 +27,8 @@ interface GateReportModalProps {
 }
 
 const GROUP_NAMES: Record<MetricResult["group"], string> = {
-  A_cau_truc: "A · Cấu trúc cây kịch bản",
-  B_can_cu: "B · Căn cứ & Dữ liệu sự thật",
+  A_cau_truc: "A · Cấu trúc & Đường đi hội thoại",
+  B_can_cu: "B · Căn cứ & Dữ liệu thực tế",
   C_an_toan: "C · An toàn nội dung & Vùng cấm",
 };
 
@@ -33,6 +36,7 @@ export function GateReportModal({
   isOpen,
   gateReport,
   isValidating,
+  tree,
   onClose,
   onReevaluate,
   onJumpToNode,
@@ -82,10 +86,10 @@ export function GateReportModal({
             </span>
             <div>
               <h2 id="gate-modal-title" className="font-display text-base font-bold text-ink">
-                Báo cáo Cổng đo chất lượng kịch bản
+                Bảng kiểm tra 16 tiêu chuẩn kịch bản
               </h2>
               <p className="text-xs text-muted">
-                16 chỉ số kiểm tra tự động về cấu trúc phân nhánh, dữ kiện claim và an toàn
+                Tự động đánh giá cấu trúc phân nhánh, dữ kiện kiểm chứng và an toàn nội dung
               </p>
             </div>
           </div>
@@ -112,11 +116,11 @@ export function GateReportModal({
           <div>
             <span className="font-bold">
               {passed
-                ? "✓ ĐẠT CỔNG ĐO CHẤT LƯỢNG"
-                : `${counts.blocker} LỖI CHẶN · ${counts.warning} CẢNH BÁO`}
+                ? "✓ ĐẠT 100% TIÊU CHUẨN ĐƯA VÀO LUYỆN TẬP"
+                : `${counts.blocker} LỖI CẦN SỬA · ${counts.warning} ĐIỂM LƯU Ý`}
             </span>
             <p className="mt-0.5 font-normal text-ink2">
-              {gateReport?.verdict || "Chưa có báo cáo cổng đo."}
+              {gateReport?.verdict || "Chưa có báo cáo kiểm tra."}
             </p>
           </div>
 
@@ -132,7 +136,7 @@ export function GateReportModal({
                   isValidating ? "animate-spin" : ""
                 }`}
               />
-              {isValidating ? "Đang đo…" : "Đo lại"}
+              {isValidating ? "Đang kiểm tra…" : "Kiểm tra lại"}
             </button>
             <button
               type="button"
@@ -159,65 +163,74 @@ export function GateReportModal({
                 Các điểm cần hoàn thiện ({allFindings.length} mục)
               </h3>
               <div className="space-y-2">
-                {allFindings.map((f, i) => (
-                  <div
-                    key={i}
-                    className={`flex items-start justify-between gap-3 rounded-xl border p-3 text-xs ${
-                      f.severity === "blocker"
-                        ? "border-flag-edge bg-flag-soft/40 text-flag"
-                        : f.severity === "warning"
-                        ? "border-warn-edge bg-warn-soft/40 text-warn"
-                        : "border-line bg-canvas text-ink2"
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
-                            f.severity === "blocker"
-                              ? "bg-flag text-paper"
-                              : f.severity === "warning"
-                              ? "bg-warn text-paper"
-                              : "bg-mist text-muted"
-                          }`}
-                        >
-                          {f.severity === "blocker"
-                            ? "Chặn"
-                            : f.severity === "warning"
-                            ? "Cảnh báo"
-                            : "Ghi chú"}
-                        </span>
-                        <span className="font-mono font-bold text-ink">
-                          {f.where}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-ink">{f.detail}</p>
-                    </div>
+                {allFindings.map((f, i) => {
+                  const targetNode = tree?.nodes.find((n) => n.id === f.where);
+                  const locationName = targetNode
+                    ? `Bước: ${targetNode.title}`
+                    : f.where === "tree" || !f.where
+                    ? "Toàn bộ kịch bản"
+                    : `Vị trí: ${f.where}`;
 
-                    {f.where && f.where.startsWith("N") && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onClose();
-                          onJumpToNode(f.where);
-                        }}
-                        className="inline-flex items-center gap-1 rounded border border-line bg-paper px-2 py-1 text-xs font-semibold text-blue hover:bg-mist shrink-0"
-                      >
-                        Sửa bước
-                        <ArrowRight className="h-3 w-3" />
-                      </button>
-                    )}
-                  </div>
-                ))}
+                  return (
+                    <div
+                      key={i}
+                      className={`flex items-start justify-between gap-3 rounded-xl border p-3 text-xs ${
+                        f.severity === "blocker"
+                          ? "border-flag-edge bg-flag-soft/40 text-flag"
+                          : f.severity === "warning"
+                          ? "border-warn-edge bg-warn-soft/40 text-warn"
+                          : "border-line bg-canvas text-ink2"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
+                              f.severity === "blocker"
+                                ? "bg-flag text-paper"
+                                : f.severity === "warning"
+                                ? "bg-warn text-paper"
+                                : "bg-mist text-muted"
+                            }`}
+                          >
+                            {f.severity === "blocker"
+                              ? "Cần sửa"
+                              : f.severity === "warning"
+                              ? "Lưu ý"
+                              : "Ghi chú"}
+                          </span>
+                          <span className="font-semibold text-ink">
+                            {locationName}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-ink">{f.detail}</p>
+                      </div>
+
+                      {targetNode && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onClose();
+                            onJumpToNode(targetNode.id);
+                          }}
+                          className="inline-flex items-center gap-1 rounded border border-line bg-paper px-2.5 py-1 text-xs font-semibold text-blue hover:bg-mist shrink-0 shadow-xs"
+                        >
+                          Sửa bước này
+                          <ArrowRight className="h-3 w-3" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
 
-          {/* Metrics Groups Table */}
+          {/* Metrics Groups Checklist */}
           {gateReport?.metrics && (
             <div className="space-y-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-ink2">
-                Bảng 16 chỉ số chi tiết
+                Danh sách kiểm tra tiêu chuẩn chi tiết
               </h3>
 
               {(["A_cau_truc", "B_can_cu", "C_an_toan"] as const).map((groupKey) => {
@@ -229,48 +242,70 @@ export function GateReportModal({
                 return (
                   <div
                     key={groupKey}
-                    className="overflow-hidden rounded-xl border border-line bg-paper"
+                    className="overflow-hidden rounded-xl border border-line bg-paper shadow-xs"
                   >
-                    <div className="bg-canvas px-4 py-2 border-b border-line text-xs font-bold text-ink2">
-                      {GROUP_NAMES[groupKey]}
+                    <div className="bg-canvas px-4 py-2.5 border-b border-line text-xs font-bold text-ink flex items-center justify-between">
+                      <span>{GROUP_NAMES[groupKey]}</span>
+                      <span className="text-[11px] font-normal text-muted">
+                        {groupMetrics.filter((m) => m.passed).length}/{groupMetrics.length} tiêu chuẩn đạt
+                      </span>
                     </div>
-                    <table className="w-full text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-line text-[11px] text-muted uppercase">
-                          <th className="py-2 px-4 w-10">Kết quả</th>
-                          <th className="py-2 px-4">Tên chỉ số</th>
-                          <th className="py-2 px-4 w-32">Giá trị đo</th>
-                          <th className="py-2 px-4 w-28">Ngưỡng chuẩn</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-line-soft">
-                        {groupMetrics.map((m, idx) => (
-                          <tr
+                    <div className="divide-y divide-line-soft">
+                      {groupMetrics.map((m, idx) => {
+                        const code = m.name.match(/^([A-C]\d+)/)?.[1] || "";
+                        const friendly = (code && METRIC_FRIENDLY_NAMES[code])
+                          ? METRIC_FRIENDLY_NAMES[code]
+                          : { title: m.name, hint: "" };
+
+                        return (
+                          <div
                             key={idx}
-                            className={`transition-colors hover:bg-mist/50 ${
-                              !m.passed ? "bg-flag-soft/20" : ""
+                            className={`flex items-center justify-between gap-4 px-4 py-2.5 text-xs transition-colors ${
+                              !m.passed ? "bg-flag-soft/20" : "hover:bg-mist/30"
                             }`}
                           >
-                            <td className="py-2 px-4">
-                              {m.passed ? (
-                                <span className="text-ok font-bold">✓</span>
-                              ) : (
-                                <span className="text-flag font-bold">✗</span>
-                              )}
-                            </td>
-                            <td className="py-2 px-4 font-medium text-ink">
-                              {m.name}
-                            </td>
-                            <td className="py-2 px-4 font-mono text-ink2">
-                              {m.value} {m.unit}
-                            </td>
-                            <td className="py-2 px-4 font-mono text-muted">
-                              {m.threshold}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                            <div className="flex items-start gap-2.5 min-w-0">
+                              <span
+                                className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
+                                  m.passed
+                                    ? "bg-ok-soft text-ok border border-ok-edge"
+                                    : "bg-flag-soft text-flag border border-flag-edge"
+                                }`}
+                              >
+                                {m.passed ? (
+                                  <Check className="h-2.5 w-2.5 stroke-[3]" />
+                                ) : (
+                                  <X className="h-2.5 w-2.5 stroke-[3]" />
+                                )}
+                              </span>
+                              <div className="min-w-0">
+                                <p className="font-semibold text-ink leading-tight">
+                                  {friendly.title}
+                                </p>
+                                {friendly.hint && (
+                                  <p className="mt-0.5 text-[11px] text-muted">
+                                    {friendly.hint}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="text-right shrink-0">
+                              <span
+                                className={`font-semibold ${
+                                  m.passed ? "text-ink" : "text-flag"
+                                }`}
+                              >
+                                {m.value} {m.unit}
+                              </span>
+                              <span className="block text-[10px] text-muted">
+                                Chuẩn: {m.threshold}
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
                 );
               })}

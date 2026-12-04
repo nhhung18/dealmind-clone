@@ -99,7 +99,7 @@ SUBJECT_WORDS = {
     "vehicle": ("xe đang bán", "mẫu xe, phiên bản, giá lăn bánh, thông số, bảo hành…"),
     "general": ("sản phẩm đang bán", "sản phẩm, giá bán, chính sách, bảo hành…"),
 }
-# Nền cho kiểm chứng giá, chính sách và thông tin dễ nói sai nhất của từng loại sản phẩm (docs/PRD.md: F-08, F-18)
+# Nền cho kiểm chứng giá, chính sách và thông tin dễ nói sai nhất của từng loại sản phẩm (docs/product/prd.md: F-08, F-18)
 REQUIRED_KINDS = {
     "real_estate": ("price_list", "sales_policy", "legal"),
     "vehicle": ("price_list", "sales_policy", "specs"),

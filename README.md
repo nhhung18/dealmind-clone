@@ -13,12 +13,12 @@ Mã đề tài: `BDSO2O-08`.
 - **Đăng nhập dành cho BTC:** [Mở trang đăng nhập](https://dealmind.nvtai24.cloud/login) ·
   [Tài khoản tenant DEMO ngay bên dưới](#tai-khoan-demo).
 - **Các tenant khác:** [Danh sách tài khoản và mật khẩu](https://docs.google.com/document/d/1HS8TzXhKGnDemRzeO7arFzGn4rklQA72QpWzBAA3rco/edit?tab=t.0).
-- **Danh sách 10 deliverable và hướng dẫn xem demo:** [docs/SUBMISSION.md](docs/SUBMISSION.md).
-- **Sơ đồ kiến trúc:** [Mermaid](docs/architecture_diagram.md).
+- **Danh sách 10 deliverable và hướng dẫn xem demo:** [docs/product/submission.md](docs/product/submission.md).
+- **Sơ đồ kiến trúc:** [Mermaid](docs/architecture/diagrams.md).
 - **AI Logs:** [bằng chứng và cách đọc](eval/AI_LOGS.md), gồm bản xuất Langfuse thật.
-- **Development Journal:** [JOURNAL.md](JOURNAL.md).
-- **Worklog:** [tổng hợp theo ngày](WORKLOG.md) · [lịch sử commit](docs/worklog.md).
-- **Evaluation Evidence:** [mục lục](docs/EVAL_INDEX.md) · [báo cáo tổng hợp](eval/results/report.md).
+- **Development Journal:** [docs/history/journal.md](docs/history/journal.md).
+- **Worklog:** [lịch sử commit & tổng hợp](docs/history/worklog.md).
+- **Evaluation Evidence:** [mục lục](docs/eval/index.md) · [báo cáo tổng hợp](eval/results/report.md).
 - **Slide thuyết trình:** [Google Drive](https://drive.google.com/file/d/1EXVKb9n4zzRtxbBkwIHOOZq__lyphCEN/view?usp=drive_link).
 - **Video demo cuối:** [Google Drive](https://drive.google.com/file/d/1zWIXLOQyioyK6RrsIs7gaOibXcxbn_zm/view?usp=drive_link).
   Xem thêm [tài liệu thuyết trình](presentation/README.md).
@@ -112,8 +112,6 @@ Multi-tenant hỗ trợ mọi loại công ty (B2B, bán lẻ, dịch vụ, tài
 - Website đã deploy; phiên bản deploy được ghi riêng trong chứng từ Live URL.
   Chưa nghiệm thu lại toàn bộ luồng xưởng → trainee sau merge rubric, micro/camera
   thật hoặc tải đồng thời. Các phép đo lịch sử không mặc nhiên áp dụng cho bản hiện tại.
-
-Xem trạng thái chi tiết tại [`docs/STATUS.md`](docs/STATUS.md).
 
 ## Chạy nhanh trên Windows
 
@@ -277,20 +275,17 @@ curl -X POST http://localhost:8000/api/v1/fact-check/verify \
 
 ## Tài liệu
 
+- [`docs/README.md`](docs/README.md): mục lục điều hướng toàn bộ tài liệu theo domain.
 - [`AGENTS.md`](AGENTS.md): điểm vào và ràng buộc dành cho AI.
-- [`docs/STATUS.md`](docs/STATUS.md): đã làm, đang mô phỏng và chưa làm.
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): kiến trúc và luồng dữ liệu.
-- [`docs/architecture_diagram.md`](docs/architecture_diagram.md): sơ đồ Mermaid xem trực tiếp trên GitHub.
-- [`docs/diagrams/architecture.html`](docs/diagrams/architecture.html): 12 sơ đồ kiến trúc (mở trong browser).
-- [`docs/PRD.md`](docs/PRD.md): yêu cầu sản phẩm.
-- [`docs/UI_FLOW.md`](docs/UI_FLOW.md): luồng giao diện.
+- [`docs/architecture/overview.md`](docs/architecture/overview.md): kiến trúc và luồng dữ liệu.
+- [`docs/architecture/diagrams.md`](docs/architecture/diagrams.md): sơ đồ Mermaid xem trực tiếp trên GitHub.
+- [`docs/architecture/diagrams/architecture.html`](docs/architecture/diagrams/architecture.html): 12 sơ đồ kiến trúc (mở trong browser).
+- [`docs/product/prd.md`](docs/product/prd.md): yêu cầu sản phẩm.
+- [`docs/product/ui-flow.md`](docs/product/ui-flow.md): luồng giao diện.
 - [`src/frontend/README.md`](src/frontend/README.md): chi tiết frontend.
 - [`eval/results/report.md`](eval/results/report.md): báo cáo đánh giá.
 - [`eval/results/manual_test_cases.md`](eval/results/manual_test_cases.md): 5 ca kiểm thử thủ công.
-- [`docs/EVAL_INDEX.md`](docs/EVAL_INDEX.md): mục lục số liệu, ngày đo và giới hạn kiểm chứng.
-
-`docs/guide/` là tài liệu tham khảo của khóa học, không phải nguồn sự thật của
-DealMind.
+- [`docs/eval/index.md`](docs/eval/index.md): mục lục số liệu, ngày đo và giới hạn kiểm chứng.
 
 ## Bảo mật
 

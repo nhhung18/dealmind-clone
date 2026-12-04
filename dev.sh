@@ -7,6 +7,7 @@
 # Windows: chạy trong Git Bash (`./dev.sh`). Từ PowerShell:
 #   & "C:\Program Files\Git\bin\bash.exe" ./dev.sh
 set -euo pipefail
+export PYTHONUTF8=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FRONTEND="$ROOT/src/frontend"
@@ -210,11 +211,18 @@ if [[ ! -x "$PY" ]]; then
   { if command -v python >/dev/null; then python -m venv .venv; else python3 -m venv .venv; fi; } \
     || die "Could not create .venv. Install Python 3.11+ (python.org, tick 'Add to PATH'), then run ./dev.sh again."
 fi
+if ! "$PY" -m pip --version >/dev/null 2>&1; then
+  "$PY" -m ensurepip >/dev/null 2>&1 || true
+fi
 if cmp -s requirements.txt .venv/requirements.installed; then
   ok "Up to date"
 else
   info "requirements.txt changed, installing (this can take a few minutes the first time)..."
-  "$PY" -m pip install -q -r requirements.txt
+  if command -v uv >/dev/null 2>&1; then
+    uv pip install --python "$PY" -q -r requirements.txt
+  else
+    "$PY" -m pip install -q -r requirements.txt
+  fi
   cp requirements.txt .venv/requirements.installed
   ok "Installed"
 fi
@@ -252,6 +260,7 @@ if ! MIGRATE_LOG="$("$PY" -m alembic upgrade head 2>&1)"; then
 fi
 # Chỉ in các migration vừa áp; bỏ hai dòng INFO cố định của Alembic.
 printf '%s\n' "$MIGRATE_LOG" | grep "Running upgrade" | prefix "  ${DIM}[alembic]${RESET}" || true
+"$PY" -m backend.db.demo_seed >/dev/null 2>&1 || "$PY" -m backend.db.seed >/dev/null 2>&1 || true
 ok "Database at revision $("$PY" -m alembic current 2>/dev/null | tail -1 | cut -d' ' -f1)"
 
 BACKEND_PID=""

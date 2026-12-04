@@ -262,7 +262,8 @@ export function ScenarioTreeStudio({ catalog, loadError, initial }: {
         onOpenPublish={() => { if (isDirty) showToast("warn", "Lưu nháp trước khi duyệt và công bố."); else setShowPublishModal(true); }}
         onOpenDocModal={() => setShowClaims(true)} onExportJson={exportJson} onImportJson={() => fileInputRef.current?.click()}
         onCreateNew={() => { if (discard()) setShowNewModal(true); }} onOpenLibrary={() => setShowLibrary(true)}
-        onRename={title => { if (tree) editTree({ ...tree, title }); }} />
+        onRename={title => { if (tree) editTree({ ...tree, title }); }}
+        onFocusIssueNode={nodeId => selectNode(nodeId)} />
       <div className="flex flex-wrap items-center gap-2 border-b border-line bg-paper px-5 py-2 text-xs">
         <button className={BTN_SECONDARY} disabled={!past.length} onClick={undo}>Hoàn tác</button>
         <button className={BTN_SECONDARY} disabled={!future.length} onClick={redo}>Làm lại</button>
@@ -275,8 +276,10 @@ export function ScenarioTreeStudio({ catalog, loadError, initial }: {
     <main inert={isSaving || isPublishing} aria-busy={isBuilding} className="relative min-h-0 flex-1 overflow-hidden">
       <div inert={isBuilding} className={`relative h-full ${isBuilding ? "pointer-events-none select-none opacity-40 blur-[2px]" : ""}`}>
       {isLoading ? <div role="status" className="flex h-full items-center justify-center text-muted">Đang nạp kịch bản…</div> : <TreeCanvas
-        key={`${tree?.id}-${tree?.version}`} tree={tree} selectedNodeId={selectedNodeId} selectedEdgeId={selectedEdgeId} collapsedSubtrees={collapsedSubtrees}
+        key={`${tree?.id}-${tree?.version}`} tree={tree} gateReport={gateReport} selectedNodeId={selectedNodeId} selectedEdgeId={selectedEdgeId} collapsedSubtrees={collapsedSubtrees}
         onSelectNode={selectNode} onSelectEdge={selectEdge} onToggleCollapse={id => setCollapsedSubtrees(current => { const next = new Set(current); if (next.has(id)) next.delete(id); else next.add(id); return next; })}
+        onCollapseAll={() => { if (!tree) return; const parentNodeIds = new Set(tree.edges.map(e => e.source)); setCollapsedSubtrees(parentNodeIds); }}
+        onExpandAll={() => setCollapsedSubtrees(new Set())}
         onAddNode={() => addNode()} onAddBranch={addNode} onOpenDocModal={() => setShowNewModal(true)}
         onMoveNode={(id, pos) => { if (tree) editTree({ ...tree, editor_positions: { ...tree.editor_positions, [id]: pos } }); }} onAutoLayout={() => { if (tree) editTree({ ...tree, editor_positions: {} }); }} />}
       <NodeInspectorDrawer key={selectedNodeId} node={tree?.nodes.find(n => n.id === selectedNodeId) || null} isOpen={!!selectedNodeId} claims={tree?.claims || []} allNodes={tree?.nodes || []} edges={tree?.edges || []} isRoot={tree?.root === selectedNodeId}
@@ -292,7 +295,7 @@ export function ScenarioTreeStudio({ catalog, loadError, initial }: {
         </div>
       </div>}
     </main>
-    <GateReportModal isOpen={showGateModal} gateReport={gateReport} isValidating={isValidating} onClose={() => setShowGateModal(false)} onReevaluate={reevaluate} onJumpToNode={selectNode} onOpenPublish={() => { setShowGateModal(false); if (isDirty) showToast("warn", "Lưu nháp trước khi duyệt."); else setShowPublishModal(true); }} />
+    <GateReportModal isOpen={showGateModal} gateReport={gateReport} isValidating={isValidating} tree={tree} onClose={() => setShowGateModal(false)} onReevaluate={reevaluate} onJumpToNode={selectNode} onOpenPublish={() => { setShowGateModal(false); if (isDirty) showToast("warn", "Lưu nháp trước khi duyệt."); else setShowPublishModal(true); }} />
     {showTestRunModal && tree && <TestRunModal isOpen tree={tree} onClose={() => setShowTestRunModal(false)} />}
     <PublishApprovalModal isOpen={showPublishModal} version={tree?.version || ""} gatePassed={gateReport?.passed || false} isPublishing={isPublishing} onClose={() => setShowPublishModal(false)} onPublish={publish} />
     {showNewModal && <NewScenarioModal catalog={catalog} projectId={selectedProjectId} initial={initial.project === selectedProjectId ? initial : {}} onClose={() => setShowNewModal(false)} onCreate={saveDraft} onBuild={startBuild} />}

@@ -1,7 +1,7 @@
 """Nền cho model code-first: Base, quy ước đặt tên constraint, engine.
 
 Schema do model quyết định; Alembic so model với database để sinh migration
-(`alembic revision --autogenerate`). Xem docs/DB_SCHEMA.md.
+(`alembic revision --autogenerate`). Xem docs/architecture/db-schema.md.
 """
 
 from collections.abc import Iterator

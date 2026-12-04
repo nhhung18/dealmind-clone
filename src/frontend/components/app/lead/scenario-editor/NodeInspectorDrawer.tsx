@@ -155,14 +155,14 @@ export function NodeInspectorDrawer({
             <span
               className={`rounded-lg border px-2 py-1 text-xs font-bold ${kindConfig.badgeClass}`}
             >
-              {node.id}
+              {kindConfig.label}
             </span>
             <div className="min-w-0">
               <h2 className="truncate font-display text-base font-bold text-ink">
                 {node.title || "Chưa đặt tên bước"}
               </h2>
               <p className="text-xs text-muted">
-                {kindConfig.label} · {isRoot ? "Bước mở đầu (Root)" : "Bước trong luồng"}
+                {isRoot ? "Bước mở đầu kịch bản" : "Bước trong luồng hội thoại"}
               </p>
             </div>
           </div>
@@ -176,6 +176,43 @@ export function NodeInspectorDrawer({
             <X className="h-4 w-4" />
           </button>
         </div>
+
+        {/* In-place Quick Fix Alert Strip for Node Issues */}
+        {(outgoingEdges.length === 0 && !node.is_terminal) && (
+          <div className="flex items-center justify-between gap-2 border-b border-flag-edge bg-flag-soft px-5 py-2.5 text-xs text-flag">
+            <div className="flex items-center gap-2 min-w-0">
+              <AlertCircle className="h-4 w-4 shrink-0 text-flag" />
+              <span className="font-semibold truncate">
+                Bước này là nút cụt (chưa có nhánh đi tiếp).
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleFieldChange("is_terminal", true)}
+              className="shrink-0 rounded-md bg-flag px-2.5 py-1 text-[11px] font-bold text-paper hover:opacity-90"
+            >
+              Đặt làm nút kết
+            </button>
+          </div>
+        )}
+
+        {(!node.utterance_template || node.utterance_template.trim().length < 5) && (
+          <div className="flex items-center justify-between gap-2 border-b border-flag-edge bg-flag-soft px-5 py-2.5 text-xs text-flag">
+            <div className="flex items-center gap-2 min-w-0">
+              <AlertCircle className="h-4 w-4 shrink-0 text-flag" />
+              <span className="font-semibold truncate">
+                Chưa có câu trả lời chuẩn cho Sale.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveTab("dialogue")}
+              className="shrink-0 rounded-md bg-flag px-2.5 py-1 text-[11px] font-bold text-paper hover:opacity-90"
+            >
+              Thêm câu chuẩn
+            </button>
+          </div>
+        )}
 
         {/* Tab Navigation */}
         <div className="flex border-b border-line bg-paper px-5">
@@ -199,7 +236,7 @@ export function NodeInspectorDrawer({
                 : "border-transparent text-muted hover:text-ink"
             }`}
           >
-            Lời thoại & Claim ({node.allowed_claims.length})
+            Lời thoại &amp; Dữ liệu ({node.allowed_claims.length})
           </button>
           <button
             type="button"
@@ -473,21 +510,19 @@ export function NodeInspectorDrawer({
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-mono font-bold text-blue">
-                                {cid}
+                              <span className="rounded bg-blue-soft border border-blue-edge px-1.5 py-0.5 text-[10px] font-bold text-blue">
+                                {c?.category || "Dữ kiện"}
                               </span>
-                              {c && (
-                                <span className="rounded bg-mist px-1.5 py-0.5 text-[10px] text-ink2">
-                                  {c.category}
-                                </span>
-                              )}
+                              <span className="font-mono text-[10px] text-muted">
+                                {`{{${cid}}}`}
+                              </span>
                               {c?.is_forbidden_to_promise && (
                                 <span className="rounded bg-flag-soft px-1.5 py-0.5 text-[10px] font-bold text-flag">
                                   Cấm hứa
                                 </span>
                               )}
                             </div>
-                            <p className="mt-1 text-ink">{c ? c.text : "Claim không tồn tại"}</p>
+                            <p className="mt-1 text-ink">{c ? c.text : "Dữ kiện không tồn tại"}</p>
                             {c?.source_span && (
                               <p className="mt-0.5 italic text-muted line-clamp-1">
                                 “{c.source_span}” — {c.source_doc}
@@ -642,8 +677,8 @@ export function NodeInspectorDrawer({
                           className="rounded-xl border border-line bg-paper p-3.5 space-y-2.5 shadow-sm"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-xs font-bold text-blue">
-                              Nhánh {idx + 1} · {edge.id}
+                            <span className="text-xs font-bold text-blue">
+                              Nhánh rẽ {idx + 1}
                             </span>
                             <button
                               type="button"
@@ -710,7 +745,7 @@ export function NodeInspectorDrawer({
                               >
                                 {allNodes.map((n) => (
                                   <option key={n.id} value={n.id}>
-                                    {n.id} - {n.title}
+                                    {n.title || n.id}
                                   </option>
                                 ))}
                               </select>
@@ -755,8 +790,7 @@ export function NodeInspectorDrawer({
                           className="flex items-center justify-between rounded-lg border border-line bg-canvas p-2 text-xs"
                         >
                           <span className="truncate">
-                            Từ <b className="text-ink">{srcNode?.title || e.source}</b>{" "}
-                            ({e.intent})
+                            Từ <b className="text-ink">{srcNode?.title || "Bước trước"}</b>
                           </span>
                           <button
                             type="button"

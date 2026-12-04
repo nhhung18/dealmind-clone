@@ -50,7 +50,7 @@ export function EdgeInspectorDrawer({
             </span>
             <div>
               <h2 className="font-display text-sm font-bold text-ink">
-                Nhánh rẽ {edge.id}
+                Nhánh rẽ hội thoại
               </h2>
               <p className="text-xs text-muted">Điều kiện phản hồi của khách hàng</p>
             </div>
@@ -79,7 +79,7 @@ export function EdgeInspectorDrawer({
                 onClick={() => onJumpToNode(edge.source)}
                 className="block w-full whitespace-normal text-left font-bold leading-relaxed text-ink [overflow-wrap:anywhere] hover:text-blue"
               >
-                {sourceNode ? `${sourceNode.id} - ${sourceNode.title}` : edge.source}
+                {sourceNode ? sourceNode.title : "Bước mở đầu"}
               </button>
             </div>
 
@@ -94,7 +94,7 @@ export function EdgeInspectorDrawer({
                 onClick={() => onJumpToNode(edge.target)}
                 className="block w-full whitespace-normal text-right font-bold leading-relaxed text-ink [overflow-wrap:anywhere] hover:text-blue"
               >
-                {targetNode ? `${targetNode.id} - ${targetNode.title}` : edge.target}
+                {targetNode ? targetNode.title : "Bước đích"}
               </button>
             </div>
           </div>
@@ -102,7 +102,7 @@ export function EdgeInspectorDrawer({
           <label className="block text-xs font-semibold text-ink2">Bước nguồn của nhánh
             <select aria-label="Bước nguồn của nhánh" value={edge.source} onChange={e => onUpdateEdge({ ...edge, source: e.target.value })}
               className="mt-1 min-w-0 w-full max-w-full rounded-lg border border-line bg-paper p-2 text-xs text-ink">
-              {allNodes.map(n => <option key={n.id} value={n.id}>{n.id} - {n.title}</option>)}
+              {allNodes.map(n => <option key={n.id} value={n.id}>{n.title || n.id}</option>)}
             </select>
           </label>
           {/* Intent */}
@@ -174,7 +174,7 @@ export function EdgeInspectorDrawer({
               >
                 {allNodes.map((n) => (
                   <option key={n.id} value={n.id}>
-                    {n.id} - {n.title}
+                    {n.title || n.id}
                   </option>
                 ))}
               </select>

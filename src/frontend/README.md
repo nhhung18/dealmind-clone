@@ -327,7 +327,7 @@ Trình duyệt chụp JPEG tối đa 320 px khi Sale nói, khoảng 2 khung/giâ
 trên CPU server, lưu chỉ số/ghi chú rồi dọn ảnh; không dùng kết quả camera để chấm điểm.
 Model ở `models/face_landmarker.task`; frontend không tải model hoặc chạy Web Worker.
 Camera cần HTTPS/localhost; backend cần MediaPipe Python và object storage sẵn sàng.
-Xem [VISION_MEDIAPIPE.md](../../docs/VISION_MEDIAPIPE.md).
+Xem [vision-mediapipe.md](../../docs/architecture/vision-mediapipe.md).
 
 Hai phòng dùng **DH_live_mini** (`CustomerFace.tsx`, `lib/dh-live.ts`,
 `lib/use-dh-live.ts`). Model WebAssembly, video mẫu và dữ liệu avatar được
@@ -339,6 +339,9 @@ và heartbeat quan sát, không tính phí từ thời gian client tự khai.
 
 Giọng TTS thật của DealMind được giải mã/resample thành WAV PCM16 mono 16 kHz,
 chuyển bằng `postMessage` sang renderer để đồng bộ môi và phát Web Audio.
+WASM bước miệng 40 ms mỗi lần gọi; renderer bắt kịp đồng hồ tiếng đang ra loa
+(`getOutputTimestamp`) thay vì một bước mỗi khung vẽ, nên vẽ dưới 25 FPS không làm miệng trễ
+([đo trước/sau](../../docs/eval/avatar-lipsync.md)). Gỡ iframe giữa cuộc gọi chuyển ngay sang audio thường.
 Kiểm origin, nguồn iframe, mã kết nối và mã câu; không gửi micro/camera,
 API key hoặc nội dung chat tới dịch vụ DH_live. Cắt lời dừng cả tiếng lẫn môi;
 dừng/rời trang huỷ fetch, gỡ listener và unload iframe để giải phóng model.
@@ -348,7 +351,8 @@ Nếu trình duyệt chặn autoplay, bấm **Bật âm thanh** trong khung khá
 Mẫu nam/nữ chọn theo xưng hô persona. Khách nam hiện dùng clip mới do chủ máy cung cấp,
 khách nữ dùng `gemini_generated_video_4ad66e78.mp4` do chủ máy cung cấp, xử lý
 cả cặp video/landmark với nền gốc và bỏ audio nguồn. Chỉ tải model
-và một mẫu lúc mở phiên; không có giới hạn phút API cho renderer local.
+và một mẫu; chọn "Gọi video" thì tải sẵn vào cache trong lúc kiểm tra thiết bị, không chờ.
+Không có giới hạn phút API cho renderer local.
 Upstream ghim tại commit `4467e97cd97194c2c54762043cf121c6d313db12`,
 nguồn và điều khoản ở `public/dh-live/NOTICE.md` / `UPSTREAM_README.md`.
 Theo yêu cầu chủ máy, renderer ghép lại vùng logo MatesX từ pixel video gốc
@@ -566,8 +570,8 @@ Nói theo lợi ích và nghiệp vụ: sale được gì, trưởng nhóm đỡ
 biết thêm điều gì. Số liệu cam kết thì giữ nguyên và nói rõ cách đo — đó là
 điểm bán hàng, không phải khoe kỹ thuật.
 
-Nguồn nội dung gốc: [`docs/PRD_DealMind.md`](../docs/PRD_DealMind.md) và
-[`docs/BRIEF.md`](../docs/BRIEF.md).
+Nguồn nội dung gốc: [`docs/product/prd.md`](../../docs/product/prd.md) và
+[`docs/product/brief.md`](../../docs/product/brief.md).
 
 
 ## Quản trị nền tảng
@@ -580,7 +584,7 @@ lọc công ty/phiên/request ID/trạng thái/ngày; không chuyển key LangSm
 Các trang đọc API backend qua
 server; quyền ghi owner/support/billing/viewer vẫn được kiểm ở backend.
 `/<khu-vuc>/bao-mat` cho mật khẩu và phiên cá nhân; `/activate` nhận liên kết
-kích hoạt một lần. Xem [hướng dẫn vận hành](../../docs/PLATFORM_ADMIN_OPERATIONS.md).
+kích hoạt một lần. Xem [hướng dẫn vận hành](../../docs/operations/platform-admin.md).
 
 
 `NotificationProvider` trong app layout truyền danh sách thông báo từ API server xuống

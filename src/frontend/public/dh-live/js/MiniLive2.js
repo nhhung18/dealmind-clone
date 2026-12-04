@@ -835,7 +835,7 @@ async function processDataSet(currentDataSetIndex) {
     matrix.set(currentpoints.slice(0, 16));
 
     const subPoints = currentpoints.slice(16);
-    Module._updateBlendShape(bsPtr, 12 * 4);
+    updateMouth();
     const bsArray = new Float32Array(Module.HEAPU8.buffer, bsPtr, 12);
 
     render(matrix, subPoints, bsArray);
@@ -857,4 +857,24 @@ async function processDataSet(currentDataSetIndex) {
     resizedCtx.putImageData(imageData, 0, 0);
     resizedCtx.putImageData(cleanLogo, 100, 138);
     ctx_video.drawImage(resizedCanvas, 0, 0, model_size, model_size, rect[0], rect[1], rect[2] - rect[0], rect[3] - rect[1]);
+}
+
+// DealMind: each _updateBlendShape call consumes one 40 ms audio frame, whatever the clock, so one call per
+// rendered frame made the mouth lag the voice whenever this loop ran below 25 FPS. bridge.js sets
+// speechClock to the audible speech position (seconds); the mouth catches up to it, or holds while ahead.
+let speechClock = null;
+let speechFrames = 0;
+const MAX_MOUTH_CATCH_UP = 50; // ~7 ms of WASM per rendered frame; a long hidden tab catches up over a few frames
+
+function speechStarted(clock) { speechClock = clock; speechFrames = 0; }
+function speechStopped() { speechClock = null; }
+
+function updateMouth() {
+    if (!speechClock) { Module._updateBlendShape(bsPtr, 12 * 4); return; }
+    const position = speechClock();
+    // Frame k covers [k, k + 1) × 40 ms of speech; its blendshape is ready after k + 1 calls.
+    const due = position < 0 ? 0 : Math.floor(position * VIDEO_FPS) + 1;
+    for (let n = 0; speechFrames < due && n < MAX_MOUTH_CATCH_UP; n++, speechFrames++) {
+        Module._updateBlendShape(bsPtr, 12 * 4);
+    }
 }
